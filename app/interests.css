@@ -1,0 +1,498 @@
+.welcome {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 50% 28%, #f1edff00 45%, #f3efff80), #fbfaff;
+  padding: calc(env(safe-area-inset-top) + 26px) 28px
+    calc(env(safe-area-inset-bottom) + 34px);
+}
+.welcomeBar {
+  margin: auto;
+  max-width: 1110px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+}
+.welcomeBar .brand {
+  font-size: 1.94rem;
+  gap: 6px;
+}
+.welcomeBar .brand img {
+  width: 41px;
+  height: 41px;
+}
+.progressDots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.progressDots span {
+  background: #e1ddec;
+  height: 6px;
+  border-radius: 8px;
+  width: 64px;
+}
+.progressDots .done {
+  background: var(--purple);
+}
+.progressDots small {
+  color: #716a85;
+  font-weight: 630;
+  margin-left: 6px;
+  font-size: 0.86rem;
+}
+.welcome .quiet {
+  color: #635c74;
+  font-size: 0.978rem;
+  font-weight: 610;
+  padding: 10px 14px;
+  border-radius: 30px;
+}
+.welcomeBar .quiet {
+  justify-self: end;
+}
+.welcome .quiet:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+main.pickContent {
+  margin: clamp(48px, 8vh, 103px) auto 0;
+  max-width: 864px;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+}
+.pickTitle {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.pickTitle h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1.12;
+  font-weight: 810;
+  letter-spacing: -0.055em;
+  outline: none;
+  text-wrap: balance;
+}
+.pickTitle h1 em {
+  color: var(--purple);
+  font-style: normal;
+}
+.pickTitle p {
+  font-size: 1.1rem;
+  margin-top: 12px;
+  font-weight: 460;
+  color: #655f77;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.pickGrid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+.pickCard {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  aspect-ratio: 1.25;
+  border-radius: 21px;
+  padding: 16px 18px;
+  width: 100%;
+  border: none;
+  background: #2c2448;
+  color: white;
+  box-shadow: 0 3px 7px #2813490c;
+}
+.pickCard > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  z-index: -2;
+  transition: filter 0.2s;
+}
+.pickCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #0200160c 35%,
+    #08061f18 48%,
+    #060519c9 100%
+  );
+  border-radius: inherit;
+}
+.pickCard strong {
+  font-weight: 720;
+  line-height: 1.25;
+  font-size: 1.21rem;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 5px #0d08348c;
+}
+.pickMark {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffffff0;
+  color: #2a233d;
+  box-shadow: 0 1px 5px #15142b17;
+  flex-shrink: 0;
+}
+.pickMark svg {
+  stroke-width: 2.6;
+}
+.pickCard .pickMark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+.pickCard[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--purple);
+}
+.welcome [aria-pressed="true"] .pickMark {
+  color: #fff;
+  background: var(--purple);
+  box-shadow: 0 0 0 2px #fff;
+}
+.pickCard.pickAll {
+  background: #e6deff;
+  color: #2e1d5a;
+}
+.pickAll strong {
+  text-shadow: none;
+}
+.pickCard.pickAll img {
+  width: 64%;
+  height: 68%;
+  top: 4%;
+  left: 14%;
+  object-fit: contain;
+  transform: rotate(-17deg);
+}
+.pickCard.pickAll::after {
+  display: none;
+}
+.pickActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 34px auto 10px;
+}
+.pickActions .primary,
+.pickActions .outline {
+  min-height: 52px;
+  font-size: 1.04rem;
+  font-weight: 680;
+  padding: 0 34px;
+}
+.pickActions .primary {
+  min-width: 220px;
+  box-shadow: 0 4px 12px #4c21ba21;
+}
+.pickActions .primary:disabled {
+  opacity: 1;
+  background: #e6e2ef;
+  color: #7b7589;
+  box-shadow: none;
+}
+.pickCounter {
+  border-radius: 100%;
+  background: #ffffff36;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  font-size: 0.89rem;
+  margin-left: 3px;
+}
+.questionList {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 584px);
+}
+.questionRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px 14px 16px;
+  background: #fff;
+  border: 2px solid #ebe8f1;
+  box-shadow: 0 1px 4px #2f284006;
+  border-radius: 19px;
+  font-size: 1.065rem;
+  font-weight: 630;
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+}
+.questionEmoji {
+  font-size: 1.6rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #f5f0ff;
+}
+.questionRow:nth-child(even) .questionEmoji {
+  background: #fff0e1;
+}
+.questionRow:nth-child(3) .questionEmoji {
+  background: #e1f7ed;
+}
+.questionRow .pickMark {
+  margin-left: auto;
+  background: transparent;
+  border: 2px solid #dcd6eb;
+  width: 23px;
+  height: 23px;
+  box-shadow: none;
+}
+.questionRow[aria-pressed="true"] {
+  border-color: var(--purple);
+  background: #f3efff;
+}
+.questionRow[aria-pressed="true"] .pickMark {
+  border: 0;
+}
+.interestSettings {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: space-between;
+  background: #f5f2ff;
+  padding: 15px;
+  border-radius: 14px;
+}
+.interestSettings .textLink {
+  flex: none;
+  align-self: center;
+}
+.interestSettings p {
+  margin-top: 3px;
+}
+@media (hover: hover) {
+  .pickCard:hover img {
+    filter: brightness(1.09);
+  }
+  .pickCard:hover {
+    transform: translateY(-3px);
+  }
+  .questionRow:hover {
+    border-color: #b49aff;
+  }
+}
+@media (max-height: 820px) and (min-width: 701px) {
+  main.pickContent {
+    margin-top: clamp(24px, 5vh, 48px);
+    max-width: min(850px, 108vh);
+  }
+  .pickTitle {
+    margin-bottom: 26px;
+  }
+  .pickTitle h1 {
+    font-size: 2.55rem;
+  }
+  .pickActions {
+    margin-top: 27px;
+  }
+}
+@media (max-width: 790px) {
+  .pickCard {
+    padding: 13px;
+    aspect-ratio: 1.12;
+    border-radius: 17px;
+  }
+  .pickGrid {
+    gap: 14px;
+  }
+  .pickCard strong {
+    font-size: 1.123rem;
+  }
+}
+@media (max-width: 700px) {
+  .welcome {
+    padding: calc(env(safe-area-inset-top) + 16px) 19px
+      calc(19px + env(safe-area-inset-bottom));
+  }
+  .welcomeBar .brand {
+    font-size: 1.48rem;
+    gap: 4px;
+  }
+  .welcomeBar .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .welcomeBar .quiet {
+    font-size: 0.89rem;
+    padding: 10px 4px 10px 10px;
+  }
+  .progressDots {
+    gap: 4px;
+  }
+  .progressDots small {
+    margin-left: 3px;
+    font-size: 0.77rem;
+  }
+  .progressDots span {
+    width: 26px;
+    height: 5px;
+  }
+  main.pickContent {
+    margin-top: clamp(18px, 3.5svh, 42px);
+    max-width: 480px;
+  }
+  .pickGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+  .pickCard {
+    aspect-ratio: auto;
+    height: clamp(94px, 14svh, 154px);
+    padding: 12px 13px;
+  }
+  .pickCard[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 0 5px var(--purple);
+  }
+  .pickCard .pickMark {
+    top: 9px;
+    right: 9px;
+    width: 24px;
+    height: 24px;
+  }
+  .pickCard.pickAll img {
+    left: 23%;
+    top: 3%;
+    height: 63%;
+    width: 56%;
+  }
+  .pickCard strong {
+    font-size: 1.05rem;
+  }
+  .pickTitle {
+    margin-bottom: 20px;
+  }
+  .pickTitle h1 {
+    font-size: 2.02rem;
+  }
+  .pickTitle p {
+    font-size: 0.94rem;
+    margin-top: 9px;
+    line-height: 1.36;
+  }
+  .pickActions {
+    width: 100%;
+    margin: 22px auto 0;
+    gap: 10px;
+  }
+  .pickActions .primary,
+  .pickActions .outline {
+    padding-inline: 19px;
+    min-height: 48px;
+  }
+  .pickActions .primary {
+    flex: 1;
+    min-width: 0;
+  }
+  .questionRow {
+    font-size: 1rem;
+    gap: 11px;
+    padding: 14px 12px;
+    min-height: 86px;
+  }
+  .questionEmoji {
+    font-size: 1.34rem;
+    width: 41px;
+    height: 41px;
+    border-radius: 13px;
+  }
+  .questionRow .pickMark {
+    width: 21px;
+    height: 21px;
+  }
+  .questionList {
+    gap: 11px;
+  }
+  .interestSettings {
+    gap: 12px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .interestSettings .textLink {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 365px) {
+  .welcome {
+    padding-inline: 14px;
+  }
+  .progressDots small {
+    display: none;
+  }
+  .pickTitle h1 {
+    font-size: 1.77rem;
+  }
+  .pickCard strong {
+    font-size: 1rem;
+  }
+  .pickActions .primary,
+  .pickActions .outline {
+    font-size: 0.96rem;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 700px) and (max-height: 795px) {
+  .welcome {
+    padding-top: calc(env(safe-area-inset-top) + 9px);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+  }
+  main.pickContent {
+    margin-top: 14px;
+  }
+  .pickTitle {
+    margin-bottom: 15px;
+  }
+  .pickTitle h1 {
+    font-size: 1.83rem;
+  }
+  .pickTitle p {
+    margin-top: 6px;
+    font-size: 0.9rem;
+  }
+  .pickActions {
+    margin-top: 17px;
+  }
+  .pickCard {
+    height: clamp(
+      78px,
+      calc(
+        (
+            100svh - 318px - env(safe-area-inset-bottom) -
+              env(safe-area-inset-top)
+          ) /
+          4
+      ),
+      117px
+    );
+    padding-block: 9px;
+  }
+  .pickGrid .pickCard:first-child img {
+    object-position: 50% 26%;
+  }
+  .questionRow {
+    min-height: 76px;
+  }
+}

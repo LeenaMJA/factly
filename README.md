@@ -2,6 +2,12 @@
 
 Factly is a responsive social site and an installable Progressive Web App. It uses React, Vinext, a Cloudflare Worker and D1 through Sites. It requires a live connection for content and social actions. The service worker caches only the offline screen and public brand assets.
 
+## First visit
+
+The interest quiz opens on a first visit to Home. The first step chooses favorite topics. The second chooses which question to answer first. The For you feed alternates between these topics and other discoveries. Following and Popular keep their usual ordering. Open Feed preferences or the account menu to retake the quiz.
+
+Signed-in preferences are private to the account and sync across devices. Skipping saves an empty list. Guests use this browser’s local storage. The question itself is only used to lead the current feed. Quiz photo credits are in `public/interests/credits.json`.
+
 ## Accounts and review
 
 Visitors sign in with ChatGPT. A new user starts with an editable pseudonym. The server maps the private Site identity to a random public profile ID. Bookmarks, pending submissions and returned work are private to the member, except that the reviewer can see pending submissions. Comments and bios are unverified community text.
@@ -18,6 +24,7 @@ Use Node.js 22.13 or later and npm. From the extracted app directory, run the fo
 npm run install:ci
 npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_colossal_epoch.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_nebulous_mac_gargan.sql
 npm run dev -- --hostname 127.0.0.1
 ```
 

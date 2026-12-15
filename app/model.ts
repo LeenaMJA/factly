@@ -52,6 +52,7 @@ export type Reply = Omit<Activity, "kind"> & { id: string; text: string };
 export type Feed = {
   me: string;
   editor: boolean;
+  interests: string[] | null;
   seen: number;
   people: Person[];
   posts: Fact[];
@@ -156,6 +157,7 @@ const starterActions = starter.flatMap((p, i) =>
 export const sample: Feed = {
   me: "",
   editor: false,
+  interests: null,
   seen: 0,
   people: authors,
   posts: starter,

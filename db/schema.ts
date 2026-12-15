@@ -13,6 +13,7 @@ export const members = sqliteTable("members", {
   handle: text().notNull().unique(),
   bio: text().notNull(),
   avatar: text().notNull(),
+  interests: text({ mode: "json" }).$type<string[]>(),
   seen: integer().notNull().default(0),
 });
 export const posts = sqliteTable(

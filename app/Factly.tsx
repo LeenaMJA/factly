@@ -1,4 +1,5 @@
 "use client";
+import Interests, { personalize } from "./Interests";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   House,
@@ -96,10 +97,39 @@ export default function Factly({
   initial: Feed;
   now: number;
 }) {
+  const [route, setRoute] = useState("home");
   const [data, setData] = useState(initial);
+  const [guestPicks, setGuestPicks] = useState<string[] | null>(null);
+  const [firstAnswer, setFirstAnswer] = useState<string>();
+  const interests = data.me ? data.interests : guestPicks;
+  const [retake, setRetake] = useState(false);
+  const quizActive = retake || (interests === null && route === "home");
+  function editInterests() {
+    close();
+    setRetake(true);
+    window.scrollTo(0, 0);
+  }
+  async function saveInterests(picks: string[], first?: string) {
+    if (data.me) {
+      if (!(await send({ kind: "interests", interests: picks }))) return;
+    } else {
+      try {
+        localStorage.setItem("factly-guest-interests", JSON.stringify(picks));
+      } catch {}
+      setGuestPicks(picks);
+    }
+    setRetake(false);
+    setFirstAnswer(first);
+    setTab("For you");
+    setFilter("");
+    setPhotos(false);
+    setError("");
+    if (route !== "home") go("home");
+    window.scrollTo(0, 0);
+  }
+
   const [clock, setClock] = useState(now);
   const [popup, pop] = useState<Popup | null>(null);
-  const [route, setRoute] = useState("home");
   const [tab, setTab] = useState("For you");
   const [profileTab, setProfileTab] = useState("Facts");
   const [filter, setFilter] = useState("");
@@ -220,6 +250,7 @@ export default function Factly({
         history.replaceState({ ...(history.state || {}), factly: true }, "");
       setReturnTo(location.pathname + location.hash);
       setRoute(path);
+      setRetake(false);
       setProfileTab(path === "profile/submissions" ? "Submissions" : "Facts");
       setQuery("");
       pop(null);
@@ -242,6 +273,16 @@ export default function Factly({
       e.preventDefault();
       setInstall(e as AppInstallEvent);
     };
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem("factly-guest-interests") || "null",
+      );
+      if (
+        Array.isArray(saved) &&
+        saved.every((t) => typeof t === "string" && Object.hasOwn(topics, t))
+      )
+        setGuestPicks([...new Set<string>(saved)]);
+    } catch {}
     navigate();
     window.addEventListener("hashchange", navigate);
     window.addEventListener("beforeinstallprompt", install);
@@ -541,6 +582,9 @@ export default function Factly({
     );
   }
   const quiz = <Quiz now={clock} me={data.me} hidden={data.hidden} />;
+  const favorites = new Set(
+    posts.filter((p) => interests?.includes(p.topic)).map((p) => p.author),
+  );
   const recommended = people.filter(
     (u) =>
       u.id !== data.me &&
@@ -986,7 +1030,13 @@ export default function Factly({
           </div>
         </>
       );
-    const displayed = (tab === "Popular" ? ranked : posts).filter(
+    const feed =
+      tab === "Popular"
+        ? ranked
+        : tab === "For you"
+          ? personalize(posts, interests || [], firstAnswer)
+          : posts;
+    const displayed = feed.filter(
       (p) =>
         (tab !== "Following" ||
           has("follow", p.author) ||
@@ -1053,6 +1103,10 @@ export default function Factly({
           </button>
         </>
       )}
+      <button onClick={editInterests}>
+        <SlidersHorizontal />
+        Interest quiz
+      </button>
       {me && (
         <button onClick={() => open("edit")}>
           <Settings2 />
@@ -1161,6 +1215,13 @@ export default function Factly({
             <a className="textLink" href="/people/credits.json" target="_blank">
               Portrait credits
             </a>
+            <a
+              className="textLink"
+              href="/interests/credits.json"
+              target="_blank"
+            >
+              Interest quiz photos
+            </a>
           </div>
         );
       case "filter":
@@ -1175,6 +1236,21 @@ export default function Factly({
               close();
             }}
           >
+            <div className="interestSettings">
+              <div>
+                <strong>Your interests</strong>
+                <p className="muted">
+                  {interests?.length ? interests.join(" · ") : "All topics"}
+                </p>
+              </div>
+              <button
+                className="textLink"
+                type="button"
+                onClick={editInterests}
+              >
+                {interests?.length ? "Retake quiz" : "Interest quiz"}
+              </button>
+            </div>
             <label>
               Topic
               <span className="field">
@@ -1353,6 +1429,24 @@ export default function Factly({
       {title}
     </a>
   ));
+  if (quizActive)
+    return (
+      <Interests
+        current={interests}
+        save={saveInterests}
+        cancel={() => {
+          if (interests === null) void saveInterests([]);
+          else {
+            setRetake(false);
+            setError("");
+          }
+        }}
+        error={error}
+        expired={popup?.type === "sign"}
+        busy={busy}
+        posts={posts}
+      />
+    );
   return (
     <div className="shell">
       <aside className="left">
@@ -1453,12 +1547,13 @@ export default function Factly({
             {[...recommended]
               .sort(
                 (a, b) =>
+                  Number(favorites.has(b.id)) - Number(favorites.has(a.id)) ||
                   Number(
                     ["editorial4", "editorial3", "editorial5"].includes(b.id),
                   ) -
-                  Number(
-                    ["editorial4", "editorial3", "editorial5"].includes(a.id),
-                  ),
+                    Number(
+                      ["editorial4", "editorial3", "editorial5"].includes(a.id),
+                    ),
               )
               .slice(0, 3)
               .map((u) => personRow(u))}

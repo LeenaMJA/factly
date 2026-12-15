@@ -58,7 +58,7 @@ const profileFields = {
 };
 export async function session() {
   const identity = await getChatGPTUser();
-  if (!identity) return { me: "", editor: false, seen: 0 };
+  if (!identity) return { me: "", editor: false, seen: 0, interests: null };
   const db = getDb();
   const editor =
     !!env.FACTLY_EDITOR &&
@@ -83,7 +83,12 @@ export async function session() {
     member = await db.select().from(members).where(own).get();
   }
   if (!member) throw new Error("Could not load profile");
-  return { me: member.id, editor, seen: member.seen };
+  return {
+    me: member.id,
+    editor,
+    seen: member.seen,
+    interests: member.interests,
+  };
 }
 type Session = Awaited<ReturnType<typeof session>>;
 export async function readFeed(s: Session): Promise<Feed> {
@@ -143,6 +148,22 @@ export async function change(s: Session, body: Record<string, unknown>) {
     time = Date.now(),
     id = crypto.randomUUID();
   check(user, "Sign in to continue.");
+  if (kind === "interests") {
+    const picks = body.interests;
+    check(
+      Array.isArray(picks) &&
+        picks.length <= Object.keys(topics).length &&
+        picks.every((t) => typeof t === "string" && Object.hasOwn(topics, t)) &&
+        new Set(picks).size === picks.length,
+      "Choose topics from the list.",
+    );
+    await db
+      .update(members)
+      .set({ interests: picks })
+      .where(eq(members.id, user))
+      .run();
+    return;
+  }
   if (kind === "profile") {
     const handle = plain(body.handle, 20, 3).toLowerCase();
     check(

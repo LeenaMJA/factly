@@ -1,0 +1,34 @@
+{
+  "history": {
+    "credit": "Martijn Vonk / Unsplash",
+    "url": "https://unsplash.com/photos/a-large-pyramid-in-the-middle-of-a-desert-LNiNzjKipEY",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1738512155094-1a76533fd4e5?fit=crop&w=700&h=540&q=86&fm=jpg"
+  },
+  "science": {
+    "credit": "Jacob Stephens / Unsplash",
+    "url": "https://unsplash.com/photos/plasma-ball-with-glowing-tendrils-of-light-mqTOg8YI4NQ",
+    "license": "https://unsplash.com/license",
+    "image": "https://images.unsplash.com/photo-1755763601095-6bcab46e1451?fit=crop&w=700&h=540&q=86&fm=jpg"
+  },
+  "moon": {
+    "credit": "Mateusz Klein / Unsplash",
+    "url": "https://unsplash.com/photos/a-full-moon-rising-over-a-snowy-mountain-a1BlhTu0lMI"
+  },
+  "otter": {
+    "credit": "nader saremi / Unsplash",
+    "url": "https://unsplash.com/photos/a-wet-otter-swimming-in-a-pool-of-water-0-JQHr1vhAQ"
+  },
+  "popcorn": {
+    "credit": "Corina Rainer / Unsplash",
+    "url": "https://unsplash.com/photos/white-and-red-plastic-packs-9FDI-_E29fk"
+  },
+  "volcano": {
+    "credit": "Jorge Orozco / Unsplash",
+    "url": "https://unsplash.com/photos/a-large-snow-covered-mountain-in-the-distance-1fM_hvPSf0U"
+  },
+  "wave": {
+    "credit": "Katsushika Hokusai / The Metropolitan Museum of Art, public domain",
+    "url": "https://www.metmuseum.org/art/collection/search/45434"
+  }
+}

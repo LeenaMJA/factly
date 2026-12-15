@@ -1,0 +1,32 @@
+# Factly
+
+Factly is a responsive social site and an installable Progressive Web App. It uses React, Vinext, a Cloudflare Worker and D1 through Sites. It requires a live connection for content and social actions. The service worker caches only the offline screen and public brand assets.
+
+## Accounts and review
+
+Visitors sign in with ChatGPT. A new user starts with an editable pseudonym. The server maps the private Site identity to a random public profile ID. Bookmarks, pending submissions and returned work are private to the member, except that the reviewer can see pending submissions. Comments and bios are unverified community text.
+
+Set the secret environment variable `FACTLY_EDITOR` to the reviewer's authenticated email before publishing. The reviewer visits **Review queue**, opens the submitted link, verifies authorship, date, evidence and context, and adds a note. Publish only if the source supports the whole claim. Use **Send back** to request changes. People can suggest corrections via the menu on a fact. The reviewer can withdraw a fact and its discussion.
+
+The example posts in `app/facts.json` link to their sources and include the photo credits. The ten fictional starter profiles, reactions and comments in `app/model.ts` illustrate a populated feed. Portrait credits are in `public/people/credits.json`. DM Sans is distributed under the SIL Open Font License included in public.
+
+## Local setup
+
+Use Node.js 22.13 or later and npm. From the extracted app directory, run the following once for a fresh checkout. The local database is separate from production.
+
+```sh
+npm run install:ci
+npm run build
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_colossal_epoch.sql
+npm run dev -- --hostname 127.0.0.1
+```
+
+The dev server offers simulated ChatGPT sign-in on loopback. For local reviewer tests, put `FACTLY_EDITOR=seedy@sites.test` in an ignored `.dev.vars` file before starting dev. Never use that address for the production reviewer. A production deployment requires Sites' trusted sign-in gateway. The Worker expects the gateway to strip untrusted identity headers and supply the actual signed-in visitor's identity.
+
+Run `npx tsc --noEmit` for type checking. To change the schema, modify `db/schema.ts`, run `npm run db:generate`, and apply only the new migration files in order. Do not replay migrations.
+
+## Sharing and installation
+
+New deployments start private. Change the Site sharing settings to invite other people when ready. An install does not change access permissions. Select **Get the app** from the site navigation for installation instructions.
+
+The current implementation loads the community dataset in one request. For large public audiences, add query pagination, spam controls and moderation staffing before promotion.

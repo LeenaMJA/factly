@@ -1,0 +1,206 @@
+[
+  {
+    "topic": "Animals",
+    "text": "Octopuses have three hearts and blue blood. Two pump blood through the gills. The third sends it around the rest of the body. 🐙",
+    "source": "Smithsonian Ocean",
+    "url": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives",
+    "title": "Cephalopods: Octopus, Squid, Cuttlefish, and Nautilus",
+    "note": "The blue comes from the copper that helps their blood carry oxygen.",
+    "photo": {
+      "image": "/media/octopus.jpg",
+      "alt": "An octopus spreading its curling arms underwater",
+      "credit": "Serena Repice Lentini / Unsplash",
+      "url": "https://unsplash.com/photos/brown-octopus-IgoMDFTKF-U"
+    }
+  },
+  {
+    "topic": "Space",
+    "text": "Venus takes longer to spin once than to orbit the Sun. A full rotation takes 243 Earth days, but a year lasts just 225.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/venus/venus-facts/",
+    "title": "Venus Facts",
+    "note": "Venus also spins in the opposite direction to Earth, so the Sun rises in the west.",
+    "photo": {
+      "image": "/media/venus.jpg",
+      "alt": "Simulated color radar view of Venus",
+      "credit": "NASA/JPL, simulated color radar map",
+      "url": "https://www.jpl.nasa.gov/images/pia00271-venus-computer-simulated-global-view-of-the-northern-hemisphere/"
+    }
+  },
+  {
+    "topic": "History",
+    "text": "Around 1750 BCE, a customer named Nanni had a complaint about the quality of his copper. His message to the merchant Ea-nasir survives on a clay tablet.",
+    "source": "Guinness World Records",
+    "url": "https://www.guinnessworldrecords.com/world-records/537889-oldest-written-customer-complaint",
+    "title": "Oldest written customer complaint",
+    "note": "Nanni also had a few choice words about the way the merchant treated his messenger."
+  },
+  {
+    "topic": "Earth",
+    "text": "That fluffy cloud overhead could be carrying a million pounds of water. A typical cubic kilometer of cumulus cloud holds about 500,000 kg of tiny droplets. ☁️",
+    "source": "USGS",
+    "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh",
+    "title": "How Much Does a Cloud Weigh?",
+    "note": "The estimate assumes just half a gram of liquid water in each cubic meter of cloud.",
+    "photo": {
+      "image": "/media/cloud.jpg",
+      "alt": "A bank of cumulus clouds",
+      "credit": "engin akyurt / Unsplash",
+      "url": "https://unsplash.com/photos/white-clouds-and-blue-sky-during-daytime-A9_IsUtjHm4"
+    }
+  },
+  {
+    "topic": "Food",
+    "text": "A vanilla bean is the fruit of an orchid. In 1841, Edmond Albius was just 12 when he figured out a way to pollinate vanilla flowers by hand.",
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/travel/the-bittersweet-beginnings-of-vanilla-can-traced-back-far-flung-isle-reunion-180986580/",
+    "title": "The Bittersweet Beginnings of Vanilla Cultivation Can Be Traced Back to the Far-Flung Isle of Réunion",
+    "note": "Edmond was enslaved on the island of Réunion when he made the discovery."
+  },
+  {
+    "topic": "Animals",
+    "text": "Sea otters have pockets. They tuck snacks into folds of skin under their forearms so their paws are free to keep hunting. 🦦",
+    "source": "Monterey Bay Aquarium",
+    "url": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/sea-otter",
+    "title": "Sea otter",
+    "note": "Back at the surface, an otter can use its chest as a dinner table and a rock to crack a clam.",
+    "photo": {
+      "image": "/media/otter.jpg",
+      "alt": "An otter resting in the water",
+      "credit": "nader saremi / Unsplash",
+      "url": "https://unsplash.com/photos/a-wet-otter-swimming-in-a-pool-of-water-0-JQHr1vhAQ"
+    }
+  },
+  {
+    "topic": "Culture",
+    "text": "See that tiny triangle in the curl of Hokusai’s Great Wave? It’s Mount Fuji. The print belongs to a whole series of views of the mountain.",
+    "source": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/45434",
+    "title": "Under the Wave off Kanagawa, also known as The Great Wave",
+    "note": "The Met dates this woodblock print from Thirty-six Views of Mount Fuji to around 1830–32.",
+    "photo": {
+      "image": "/media/wave.jpg",
+      "alt": "Under the Wave off Kanagawa by Hokusai",
+      "credit": "Katsushika Hokusai / The Metropolitan Museum of Art, public domain",
+      "url": "https://www.metmuseum.org/art/collection/search/45434"
+    }
+  },
+  {
+    "topic": "Science",
+    "text": "Time passes a little faster at the top of a staircase than at the bottom. Physicists have measured the effect across a height difference of just one millimeter.",
+    "source": "NIST",
+    "url": "https://www.nist.gov/news-events/news/2022/02/jila-atomic-clocks-measure-einsteins-general-relativity-millimeter-scale",
+    "title": "JILA Atomic Clocks Measure Einstein’s General Relativity at Millimeter Scale",
+    "note": "The team compared ticking rates in different parts of a single cloud of strontium atoms."
+  },
+  {
+    "topic": "Earth",
+    "text": "The world’s largest waterfall is underwater. Between Greenland and Iceland, cold, dense seawater sinks below warmer water and pours over a drop in the seafloor.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/largest-waterfall.html",
+    "title": "Where is Earth’s Largest Waterfall?",
+    "note": "NOAA estimates that over 3.5 million cubic meters of water flow down the Denmark Strait cataracts every second."
+  },
+  {
+    "topic": "Space",
+    "text": "The Moon is slipping away from Earth at about the speed your fingernails grow. The gap gets roughly 3.8 centimeters wider every year. 🌙",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/moon/10-things-what-we-learn-about-earth-by-studying-the-moon/",
+    "title": "10 Things: What We Learn About Earth By Studying the Moon",
+    "note": "The same tidal interaction that widens the Moon’s orbit slows Earth’s rotation.",
+    "photo": {
+      "image": "/media/moon.jpg",
+      "alt": "The moon over a snowy peak",
+      "credit": "Mateusz Klein / Unsplash",
+      "url": "https://unsplash.com/photos/a-full-moon-rising-over-a-snowy-mountain-a1BlhTu0lMI"
+    }
+  },
+  {
+    "topic": "History",
+    "text": "In 1913, an Ohio couple sent their eight-month-old to Grandma by parcel post. The postage came to 15 cents, and they insured him for $50.",
+    "source": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/smart-news/brief-history-children-sent-through-mail-180959372/",
+    "title": "A Brief History of Children Sent Through the Mail",
+    "note": "Baby James weighed just under the new postal service’s 11-pound parcel limit."
+  },
+  {
+    "topic": "Food",
+    "text": "Picture a fruit bowl with a banana, a bunch of grapes and a strawberry. The strawberry is the only one a botanist would leave off the list of berries.",
+    "source": "Purdue University",
+    "url": "https://www.arboretum.purdue.edu/explorer/definitions/berry/",
+    "title": "Berry",
+    "note": "Tomatoes also count as berries in botany."
+  },
+  {
+    "topic": "Culture",
+    "text": "At the premiere of John Cage’s 4′33″, pianist David Tudor played zero notes. He marked the three movements by opening and closing the keyboard lid.",
+    "source": "MoMA",
+    "url": "https://www.moma.org/collection/works/163616",
+    "title": "John Cage. 4′33″ (In Proportional Notation). 1952/1953",
+    "note": "Tudor gave that first performance in Woodstock, New York, in 1952."
+  },
+  {
+    "topic": "Earth",
+    "text": "Everest wins on elevation above sea level. Measure from Earth’s center, though, and Ecuador’s Mount Chimborazo beats it by more than two kilometers.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+    "title": "What is the highest point on Earth as measured from Earth’s center?",
+    "note": "Earth bulges at the equator, and Chimborazo sits just one degree south of it.",
+    "photo": {
+      "image": "/media/volcano.jpg",
+      "alt": "Snow-covered Chimborazo",
+      "credit": "Jorge Orozco / Unsplash",
+      "url": "https://unsplash.com/photos/a-large-snow-covered-mountain-in-the-distance-1fM_hvPSf0U"
+    }
+  },
+  {
+    "topic": "Science",
+    "text": "Ice takes up more room than the water you froze to make it. The molecules settle into a more open structure, which is also why ice floats.",
+    "source": "American Chemical Society",
+    "url": "https://www.acs.org/middleschoolchemistry/lessonplans/chapter2/lesson4.html",
+    "title": "Lesson 2.4: Changing State—Freezing",
+    "note": "Even in solid ice, the molecules keep vibrating in their places."
+  },
+  {
+    "topic": "Animals",
+    "text": "A hummingbird can hit the brakes in midair, hover in place and then fly backward. Its wings can beat up to 80 times a second.",
+    "source": "Audubon",
+    "url": "https://www.audubon.org/news/hummingbird-flight-nothing-else-bird-world",
+    "title": "Hummingbird Flight Is Like Nothing Else in the Bird World",
+    "note": "Hummingbirds can also fly straight up and down.",
+    "photo": {
+      "image": "/media/hummingbird.jpg",
+      "alt": "A hummingbird hovering near a flower",
+      "credit": "Joshua J. Cotten / Unsplash",
+      "url": "https://unsplash.com/photos/a-hummingbird-hovering-over-a-red-flower-PvuL4AcjS28"
+    }
+  },
+  {
+    "topic": "Food",
+    "text": "A popcorn kernel can be too dry to pop. It needs water inside to turn into steam and build enough pressure to burst through the tough outer shell. 🍿",
+    "source": "American Chemical Society",
+    "url": "https://www.acs.org/content/dam/acsorg/education/whatischemistry/adventuresinchemistry/secretscience/popcorn/secretscience-popcorn.pdf",
+    "title": "The Secret Science of Stuff: Popcorn",
+    "note": "The fluffy white part is starch that would have fed the young corn plant.",
+    "photo": {
+      "image": "/media/popcorn.jpg",
+      "alt": "Striped cartons of popcorn",
+      "credit": "Corina Rainer / Unsplash",
+      "url": "https://unsplash.com/photos/white-and-red-plastic-packs-9FDI-_E29fk"
+    }
+  },
+  {
+    "topic": "Space",
+    "text": "You can watch a blue sunset on the Red Planet. Fine dust in the Martian sky scatters blue light so it stays clustered around the setting Sun.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/",
+    "title": "What Do Sunrises and Sunsets Look Like on Mars?",
+    "note": "With less dust in the air, the blue can look much more muted.",
+    "photo": {
+      "image": "/media/mars.jpg",
+      "alt": "Blue sunset on Mars captured by Curiosity",
+      "credit": "NASA/JPL-Caltech/MSSS/Texas A&M Univ.",
+      "url": "https://www.jpl.nasa.gov/images/pia19400-sunset-in-mars-gale-crater/"
+    }
+  }
+]

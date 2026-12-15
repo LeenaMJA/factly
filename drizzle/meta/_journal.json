@@ -15,6 +15,13 @@
       "when": 1797329735821,
       "tag": "0001_nebulous_mac_gargan",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797330187094,
+      "tag": "0002_thankful_caretaker",
+      "breakpoints": true
     }
   ]
 }

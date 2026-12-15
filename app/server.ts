@@ -1,4 +1,5 @@
 import { env } from "cloudflare:workers";
+import { authors, sample, starter } from "./starter";
 import { getDb } from "@/db";
 import {
   members,
@@ -10,14 +11,7 @@ import {
 } from "@/db/schema";
 import { getChatGPTUser } from "./chatgpt-auth";
 import { and, asc, desc, eq, ne, or } from "drizzle-orm";
-import {
-  authors,
-  avatars,
-  starter,
-  topics,
-  type Feed,
-  type Person,
-} from "./model";
+import { avatars, topics, type Feed, type Person } from "./model";
 
 export class Invalid extends Error {}
 function check(ok: unknown, msg = "That action isn't available."): asserts ok {
@@ -56,46 +50,88 @@ const profileFields = {
   bio: members.bio,
   avatar: members.avatar,
 };
+type Session = Pick<Feed, "me" | "editor" | "interests" | "seen">;
 export async function session() {
   const identity = await getChatGPTUser();
-  if (!identity) return { me: "", editor: false, seen: 0, interests: null };
-  const db = getDb();
+  if (!identity) return null;
+  const member = await getDb()
+    .select()
+    .from(members)
+    .where(eq(members.owner, identity.userId))
+    .get();
+  if (!member?.registered)
+    return {
+      kind: "register" as const,
+      owner: identity.userId,
+      previous: member
+        ? { name: member.name, handle: member.handle, avatar: member.avatar }
+        : undefined,
+    };
   const editor =
     !!env.FACTLY_EDITOR &&
     identity.email.trim().toLowerCase() ===
       env.FACTLY_EDITOR.trim().toLowerCase();
-  const own = eq(members.owner, identity.userId);
-  let member = await db.select().from(members).where(own).get();
-  if (!member) {
-    const id = crypto.randomUUID();
-    await db
-      .insert(members)
-      .values({
-        id,
-        owner: identity.userId,
-        name: "Curious Sprout",
-        handle: "bud_" + id.slice(0, 7),
-        avatar: avatars[0],
-        bio: "",
-      })
-      .onConflictDoNothing()
-      .run();
-    member = await db.select().from(members).where(own).get();
-  }
-  if (!member) throw new Error("Could not load profile");
   return {
-    me: member.id,
-    editor,
-    seen: member.seen,
-    interests: member.interests,
+    kind: "member" as const,
+    profile: {
+      me: member.id,
+      editor,
+      seen: member.seen,
+      interests: member.interests,
+    },
   };
 }
-type Session = Awaited<ReturnType<typeof session>>;
+function profileInput(body: Record<string, unknown>) {
+  const handle = plain(body.handle, 20, 3).toLowerCase();
+  check(
+    /^[a-z0-9_]+$/.test(handle),
+    "Use letters, numbers or underscores in your handle.",
+  );
+  const avatar = plain(body.avatar, 10);
+  check(avatars.includes(avatar));
+  check(
+    !authors.some((a) => a.handle === handle) && handle !== "factly",
+    "That handle is taken.",
+  );
+  return { handle, avatar, name: plain(body.name, 32) };
+}
+export async function register(owner: string, body: Record<string, unknown>) {
+  const db = getDb();
+  const fields = profileInput(body);
+  const values = { ...fields, registered: true };
+  try {
+    // Confirm an existing auto-generated profile without changing its ID or social history.
+    await db
+      .insert(members)
+      .values({ ...values, id: crypto.randomUUID(), owner, bio: "" })
+      .onConflictDoUpdate({
+        target: members.owner,
+        set: values,
+        setWhere: eq(members.registered, false),
+      })
+      .run();
+  } catch (e) {
+    if (
+      await db
+        .select({ id: members.id })
+        .from(members)
+        .where(eq(members.handle, fields.handle))
+        .get()
+    )
+      throw new Invalid("That handle is taken. Try another one.");
+    throw e;
+  }
+}
 export async function readFeed(s: Session): Promise<Feed> {
+  check(s.me, "Sign in first.");
   const db = getDb();
   const [people, submissions, reactions, replies, removed, flags] =
     await Promise.all([
-      db.select(profileFields).from(members).all(),
+      db
+        .select(profileFields)
+        .from(members)
+        .where(eq(members.registered, true))
+        .all(),
       db
         .select()
         .from(posts)
@@ -118,11 +154,14 @@ export async function readFeed(s: Session): Promise<Feed> {
       s.editor ? db.select().from(challenges).all() : Promise.resolve([]),
     ]);
   const muted = removed.map((h) => h.id);
-  const postList = submissions.map((p) => ({
-    ...p,
-    title: new URL(p.url).hostname,
-    source: new URL(p.url).hostname.replace(/^www\./, ""),
-  }));
+  const activeMembers = new Set(people.map((p) => p.id));
+  const postList = submissions
+    .filter((p) => activeMembers.has(p.author))
+    .map((p) => ({
+      ...p,
+      title: new URL(p.url).hostname,
+      source: new URL(p.url).hostname.replace(/^www\./, ""),
+    }));
   const published = new Set(
     [...postList, ...starter]
       .filter((p) => p.status === "published" && !muted.includes(p.id))
@@ -130,14 +169,18 @@ export async function readFeed(s: Session): Promise<Feed> {
   );
   return {
     ...s,
-    people,
-    posts: postList,
-    actions: reactions.filter(
-      (a) => a.kind === "follow" || published.has(a.target),
-    ),
-    comments: replies.filter((c) => published.has(c.target)),
+    people: [...sample.people, ...people],
+    posts: [...postList, ...starter].filter((p) => !muted.includes(p.id)),
+    actions: [
+      ...sample.actions,
+      ...reactions.filter((a) => activeMembers.has(a.user)),
+    ].filter((a) => a.kind === "follow" || published.has(a.target)),
+    comments: [
+      ...sample.comments,
+      ...replies.filter((c) => activeMembers.has(c.user)),
+    ].filter((c) => published.has(c.target)),
     hidden: muted,
-    challenges: flags,
+    challenges: flags.filter((f) => activeMembers.has(f.user)),
   };
 }
 
@@ -165,23 +208,10 @@ export async function change(s: Session, body: Record<string, unknown>) {
     return;
   }
   if (kind === "profile") {
-    const handle = plain(body.handle, 20, 3).toLowerCase();
-    check(
-      /^[a-z0-9_]+$/.test(handle),
-      "Use letters, numbers or underscores in your handle.",
-    );
-    const avatar = plain(body.avatar, 10);
-    check(avatars.includes(avatar));
     const fields: Omit<Person, "id"> = {
-      handle,
-      avatar,
-      name: plain(body.name, 32),
+      ...profileInput(body),
       bio: plain(body.bio, 160, 0),
     };
-    check(
-      !authors.some((a) => a.handle === handle) && handle !== "factly",
-      "That handle is taken.",
-    );
     try {
       await db.update(members).set(fields).where(eq(members.id, user)).run();
     } catch {

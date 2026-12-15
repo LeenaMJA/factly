@@ -1,0 +1,1 @@
+ALTER TABLE `members` ADD `registered` integer DEFAULT false NOT NULL;

@@ -12,7 +12,7 @@ import {
   Link,
   ChevronDown,
 } from "lucide-react";
-import { avatars, starter, topics, type Fact, type Person } from "./model";
+import { avatars, topics, type Fact, type Person } from "./model";
 
 export const cx = (...args: (string | false | undefined)[]) =>
   args.filter(Boolean).join(" ");
@@ -124,15 +124,17 @@ const questions: [number, string, boolean][] = [
 ];
 export function Quiz({
   now,
-  hidden,
+  posts,
   me,
 }: {
   now: number;
-  hidden: string[];
+  posts: Fact[];
   me: string;
 }) {
   const day = Math.floor(now / 86400000);
-  const available = questions.filter(([i]) => !hidden.includes(starter[i].id));
+  const available = questions.filter(([i]) =>
+    posts.some((p) => p.id === "fact" + (i + 1)),
+  );
   const key = "factly-quiz-" + me + "-" + day;
   const [answer, setAnswer] = useState("");
   useEffect(() => {
@@ -147,7 +149,7 @@ export function Quiz({
       ((daysSinceLaunch % available.length) + available.length) %
         available.length
     ];
-  const fact = starter[index];
+  const fact = posts.find((p) => p.id === "fact" + (index + 1))!;
   function guess(value: string) {
     setAnswer(value);
     try {

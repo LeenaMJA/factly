@@ -4,17 +4,17 @@ Factly is a responsive social site and an installable Progressive Web App. It us
 
 ## First visit
 
-The interest quiz opens on a first visit to Home. The first step chooses favorite topics. The second chooses which question to answer first. The For you feed alternates between these topics and other discoveries. Following and Popular keep their usual ordering. Open Feed preferences or the account menu to retake the quiz.
+After signup, the interest quiz opens on a first visit to Home. The first step chooses favorite topics. The second chooses which question to answer first. The For you feed alternates between these topics and other discoveries. Following and Popular keep their usual ordering. Open Feed preferences or the account menu to retake the quiz.
 
-Signed-in preferences are private to the account and sync across devices. Skipping saves an empty list. Guests use this browser’s local storage. The question itself is only used to lead the current feed. Quiz photo credits are in `public/interests/credits.json`.
+Signed-in preferences are private to the account and sync across devices. Skipping saves an empty list. The question itself is only used to lead the current feed. Quiz photo credits are in `public/interests/credits.json`.
 
 ## Accounts and review
 
-Visitors sign in with ChatGPT. A new user starts with an editable pseudonym. The server maps the private Site identity to a random public profile ID. Bookmarks, pending submissions and returned work are private to the member, except that the reviewer can see pending submissions. Comments and bios are unverified community text.
+The signup page is public. Visitors authenticate with ChatGPT, then choose a display name, a unique handle and an avatar. Existing automatically created profiles require confirmation once and keep their history. Only registered members can load the quiz, shared posts or the social API. The server maps the private Site identity to a random public profile ID. Bookmarks, pending submissions and returned work are private to the member, except that the reviewer can see pending submissions. Comments and bios are unverified community text.
 
 Set the secret environment variable `FACTLY_EDITOR` to the reviewer's authenticated email before publishing. The reviewer visits **Review queue**, opens the submitted link, verifies authorship, date, evidence and context, and adds a note. Publish only if the source supports the whole claim. Use **Send back** to request changes. People can suggest corrections via the menu on a fact. The reviewer can withdraw a fact and its discussion.
 
-The example posts in `app/facts.json` link to their sources and include the photo credits. The ten fictional starter profiles, reactions and comments in `app/model.ts` illustrate a populated feed. Portrait credits are in `public/people/credits.json`. DM Sans is distributed under the SIL Open Font License included in public.
+The example posts in `app/facts.json` link to their sources and include the photo credits. The ten fictional starter profiles, reactions and comments in `app/starter.ts` illustrate a populated feed. Portrait credits are in `public/people/credits.json`. DM Sans is distributed under the SIL Open Font License included in public.
 
 ## Local setup
 
@@ -25,6 +25,7 @@ npm run install:ci
 npm run build
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_colossal_epoch.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_nebulous_mac_gargan.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_thankful_caretaker.sql
 npm run dev -- --hostname 127.0.0.1
 ```
 
@@ -34,6 +35,6 @@ Run `npx tsc --noEmit` for type checking. To change the schema, modify `db/schem
 
 ## Sharing and installation
 
-New deployments start private. Change the Site sharing settings to invite other people when ready. An install does not change access permissions. Select **Get the app** from the site navigation for installation instructions.
+[Factly](https://factly-social.chippersundae2.chatgpt.site) is open for registration. The GitHub repository stores the source separately from the deployed app. An install does not change access permissions. Select **Get the app** from the site navigation for installation instructions.
 
 The current implementation loads the community dataset in one request. For large public audiences, add query pagination, spam controls and moderation staffing before promotion.

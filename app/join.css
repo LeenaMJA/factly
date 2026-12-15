@@ -1,0 +1,310 @@
+.joinPage {
+  background: #fbfaff;
+  min-height: 100svh;
+  padding: max(28px, env(safe-area-inset-top)) 6%
+    max(40px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+.joinPage .joinBar {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.joinBar > div:last-child {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  font-size: 0.95rem;
+  color: #666278;
+}
+.joinBar .outline {
+  color: var(--ink);
+  font-size: 0.96rem;
+  min-height: 40px;
+  padding: 0 22px;
+}
+.joinBar .textLink {
+  align-self: center;
+}
+main.joinMain {
+  display: grid;
+  grid-template-columns: 0.94fr 1.18fr;
+  width: 100%;
+  max-width: 1130px;
+  gap: 8%;
+  padding: 65px 0 80px;
+  margin: auto;
+  align-items: center;
+}
+.joinIntro h1 {
+  font-size: clamp(4.2rem, 6.8vw, 6.35rem);
+  line-height: 0.99;
+  letter-spacing: -0.075em;
+  font-weight: 825;
+}
+.joinIntro h1 em {
+  color: var(--purple);
+  font-style: normal;
+  position: relative;
+}
+.joinIntro h1 svg {
+  position: absolute;
+  left: 2%;
+  width: 95%;
+  bottom: -4%;
+  height: 16%;
+}
+.joinIntro p {
+  margin: 34px 0;
+  max-width: 415px;
+  font-size: clamp(1.04rem, 1.43vw, 1.21rem);
+  line-height: 1.53;
+  color: #5b586c;
+  letter-spacing: -0.017em;
+}
+.joinIntro .primary,
+.joinForm .primary {
+  min-height: 54px;
+  padding: 0 34px;
+  font-size: 1.07rem;
+  font-weight: 680;
+  box-shadow: 0 4px 10px #5328d420;
+}
+.joinIntro small {
+  display: block;
+  margin: 14px 0 0 4px;
+  font-size: 0.9rem;
+}
+.joinArt {
+  display: flex;
+  gap: 3.2%;
+  transform: rotate(4deg);
+  position: relative;
+  width: 98%;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.joinArt > div {
+  display: flex;
+  flex-direction: column;
+  width: 48.4%;
+  gap: 3.25%;
+  aspect-ratio: 0.48;
+}
+.joinArt > div:first-child {
+  transform: translateY(4%);
+}
+.joinArt > div:nth-child(2) {
+  transform: translateY(-4%);
+}
+.joinArt > div > img,
+.joinArt > div > span {
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+  width: 100%;
+  height: 58%;
+  border-radius: clamp(23px, 3vw, 45px);
+  overflow: hidden;
+}
+.joinArt > div > span,
+.joinArt > div:first-child img:nth-child(2) {
+  height: 38.75%;
+}
+.joinArt > div > span {
+  background: #e3daff;
+}
+.joinArt > div > span img {
+  width: 72%;
+  height: 92%;
+  object-fit: contain;
+  transform: rotate(-11deg);
+}
+.joinArt > div:nth-child(2) > img {
+  object-position: 50% 40%;
+}
+.joinArt .gleam {
+  position: absolute;
+  width: 18%;
+  left: 42%;
+  top: 42%;
+  transform: rotate(9deg);
+  stroke-width: 4;
+}
+.joinArt .rays {
+  position: absolute;
+  width: 10%;
+  left: -9%;
+  top: -5%;
+  color: var(--purple);
+  stroke-width: 6;
+}
+.joinForm {
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.joinForm h1 {
+  font-size: clamp(1.98rem, 3vw, 2.45rem);
+  font-weight: 790;
+  line-height: 1.14;
+  letter-spacing: -0.05em;
+}
+.joinForm > p:first-of-type {
+  margin-top: -6px;
+  color: var(--grey);
+}
+.joinForm fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.joinForm legend {
+  font-size: 0.953rem;
+  font-weight: 640;
+}
+.joinForm .picks button {
+  position: relative;
+  background: #efedf7;
+}
+.joinForm .picks button[aria-pressed="true"] {
+  background: #ede7ff;
+}
+.joinForm .picks svg {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 50%;
+  padding: 2px;
+  stroke-width: 3.2;
+}
+.joinForm label input:not([type="checkbox"]) {
+  background: #fff;
+}
+.joinForm small {
+  margin-top: -10px;
+}
+.joinForm .primary {
+  margin-top: 4px;
+}
+.joinForm p.error {
+  margin: 0;
+}
+@media (max-width: 880px) {
+  .joinIntro h1 {
+    font-size: clamp(3.3rem, 7vw, 4.2rem);
+  }
+  .registerPage .joinArt {
+    display: none;
+  }
+  .registerPage .joinMain {
+    display: flex;
+    padding-top: 42px;
+    justify-content: center;
+  }
+}
+@media (max-width: 700px) {
+  .joinPage {
+    padding: calc(17px + env(safe-area-inset-top)) 6%
+      max(23px, env(safe-area-inset-bottom));
+  }
+  .joinBar .brand {
+    font-size: 1.61rem;
+    gap: 5px;
+  }
+  .joinBar .brand img {
+    width: 35px;
+    height: 35px;
+  }
+  .joinBar > div:last-child span {
+    display: none;
+  }
+  .joinBar .outline {
+    font-size: 0.9rem;
+    min-height: 37px;
+    padding: 0 20px;
+  }
+  main.joinMain {
+    display: flex;
+    flex-direction: column-reverse;
+    max-width: 465px;
+    padding: 40px 0 22px;
+    gap: 35px;
+  }
+  .joinArt {
+    width: min(84%, 36svh, 335px);
+  }
+  .joinArt > div {
+    aspect-ratio: 0.565;
+  }
+  .joinArt > div > img,
+  .joinArt > div > span {
+    border-radius: 22px;
+  }
+  .joinArt .rays {
+    width: 11%;
+  }
+  .joinIntro {
+    text-align: center;
+  }
+  .joinIntro h1 {
+    font-size: clamp(2.7rem, 10.7vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.063em;
+  }
+  .joinIntro h1 br:first-of-type {
+    display: none;
+  }
+  .joinIntro p {
+    font-size: 1rem;
+    line-height: 1.43;
+    margin: 20px auto 22px;
+    max-width: 360px;
+  }
+  .joinIntro .primary {
+    width: 100%;
+    max-width: 345px;
+    min-height: 50px;
+  }
+  .joinIntro small {
+    font-size: 0.84rem;
+    margin: 11px 0 0;
+  }
+  .joinForm {
+    gap: 15px;
+  }
+  .joinForm h1 {
+    font-size: 2rem;
+  }
+  .joinForm .primary {
+    min-height: 49px;
+  }
+}
+@media (max-height: 730px) and (max-width: 700px) {
+  main.joinMain {
+    padding: 27px 0 8px;
+    gap: 28px;
+  }
+  .joinArt {
+    width: min(72%, 31svh);
+  }
+  .joinIntro h1 {
+    font-size: 2.42rem;
+  }
+  .joinIntro p {
+    margin: 16px auto;
+    font-size: 0.97rem;
+  }
+  .joinForm {
+    gap: 12px;
+  }
+}

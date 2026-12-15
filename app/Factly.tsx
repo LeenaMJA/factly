@@ -53,7 +53,6 @@ import {
 } from "./parts";
 import {
   topics,
-  sample,
   signIn,
   signOut,
   type Feed,
@@ -99,9 +98,8 @@ export default function Factly({
 }) {
   const [route, setRoute] = useState("home");
   const [data, setData] = useState(initial);
-  const [guestPicks, setGuestPicks] = useState<string[] | null>(null);
   const [firstAnswer, setFirstAnswer] = useState<string>();
-  const interests = data.me ? data.interests : guestPicks;
+  const interests = data.interests;
   const [retake, setRetake] = useState(false);
   const quizActive = retake || (interests === null && route === "home");
   function editInterests() {
@@ -110,14 +108,7 @@ export default function Factly({
     window.scrollTo(0, 0);
   }
   async function saveInterests(picks: string[], first?: string) {
-    if (data.me) {
-      if (!(await send({ kind: "interests", interests: picks }))) return;
-    } else {
-      try {
-        localStorage.setItem("factly-guest-interests", JSON.stringify(picks));
-      } catch {}
-      setGuestPicks(picks);
-    }
+    if (!(await send({ kind: "interests", interests: picks }))) return;
     setRetake(false);
     setFirstAnswer(first);
     setTab("For you");
@@ -144,14 +135,14 @@ export default function Factly({
   const sequence = useRef(0),
     pending = useRef(false);
   const [view, id] = route.split("/");
-  const people = [...sample.people, ...data.people];
+  const people = data.people;
   const who = (key: string) => people.find((u) => u.id === key)!;
   const me = who(data.me);
-  const actions = [...sample.actions, ...data.actions];
-  const posts = [...data.posts, ...sample.posts].filter(
+  const actions = data.actions;
+  const posts = data.posts.filter(
     (p) => p.status === "published" && !data.hidden.includes(p.id),
   );
-  const comments = [...sample.comments, ...data.comments];
+  const comments = data.comments;
   const current = posts.find((p) => p.id === id);
   const needsReview = data.posts.filter((p) => p.status === "pending");
   const open = (type: string, post?: Fact, person?: Person) => {
@@ -216,9 +207,8 @@ export default function Factly({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (res.status === 401) {
-        setData(before);
-        open("sign");
+      if (res.status === 401 || res.status === 403) {
+        location.reload();
         return false;
       }
       const value = (await res.json()) as Feed & { error?: string };
@@ -263,6 +253,10 @@ export default function Factly({
       setClock(Date.now());
       try {
         const res = await fetch("/api/social", { cache: "no-store" });
+        if (res.status === 401 || res.status === 403) {
+          location.reload();
+          return;
+        }
         if (res.ok) {
           const fresh = (await res.json()) as Feed;
           if (sequence.current === check) setData(fresh);
@@ -273,25 +267,20 @@ export default function Factly({
       e.preventDefault();
       setInstall(e as AppInstallEvent);
     };
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem("factly-guest-interests") || "null",
-      );
-      if (
-        Array.isArray(saved) &&
-        saved.every((t) => typeof t === "string" && Object.hasOwn(topics, t))
-      )
-        setGuestPicks([...new Set<string>(saved)]);
-    } catch {}
     navigate();
     window.addEventListener("hashchange", navigate);
     window.addEventListener("beforeinstallprompt", install);
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) location.reload();
+    };
+    window.addEventListener("pageshow", restore);
     window.addEventListener("focus", refresh);
     const timer = setInterval(refresh, 45000);
     if ("serviceWorker" in navigator && process.env.NODE_ENV === "production")
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     return () => {
       clearInterval(timer);
+      window.removeEventListener("pageshow", restore);
       window.removeEventListener("focus", refresh);
       window.removeEventListener("hashchange", navigate);
       window.removeEventListener("beforeinstallprompt", install);
@@ -581,7 +570,7 @@ export default function Factly({
       </>
     );
   }
-  const quiz = <Quiz now={clock} me={data.me} hidden={data.hidden} />;
+  const quiz = <Quiz now={clock} me={data.me} posts={posts} />;
   const favorites = new Set(
     posts.filter((p) => interests?.includes(p.topic)).map((p) => p.author),
   );

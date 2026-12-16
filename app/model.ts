@@ -62,3 +62,8 @@ export type Feed = {
 };
 export const signIn = "/signin-with-chatgpt?return_to=%2F";
 export const signOut = "/signout-with-chatgpt?return_to=%2F";
+
+export const channels = ["instagram", "tiktok", "club", "friends"] as const;
+export function attribution(value: unknown) {
+  return channels.find((channel) => channel === value) ?? "direct";
+}

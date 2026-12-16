@@ -308,3 +308,101 @@ main.joinMain {
     gap: 12px;
   }
 }
+.joinForm small.dataNote {
+  line-height: 1.45;
+  display: block;
+  margin: 0;
+  max-width: 390px;
+}
+.tryFactly {
+  margin: 19px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+  font-size: 0.96rem;
+  font-weight: 720;
+  padding-block: 5px;
+}
+.tryFactly:hover,
+.waveCredit:hover {
+  text-decoration: underline;
+}
+dialog.waveQuiz {
+  position: fixed;
+  inset: 0;
+  width: min(510px, 93vw);
+  color: var(--ink);
+  background: white;
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  max-height: 91dvh;
+  overflow: auto;
+  box-shadow: 0 10px 64px #24194a30;
+  margin: auto;
+  text-align: left;
+}
+.waveQuiz::backdrop {
+  background: #16133099;
+}
+.waveQuiz > div {
+  position: relative;
+  padding: 27px;
+}
+.waveQuiz strong {
+  font-size: 0.91rem;
+  color: var(--accent);
+}
+.waveQuiz h2 {
+  margin: 10px 0 17px;
+  font-size: clamp(1.41rem, 4vw, 1.78rem);
+}
+.waveQuiz .closeQuiz {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #f4f2fb;
+}
+.waveArt {
+  position: relative;
+}
+.waveArt img {
+  width: 100%;
+  border-radius: 14px;
+  aspect-ratio: 3859/2594;
+}
+.waveArt span {
+  position: absolute;
+  left: 56%;
+  top: 58.7%;
+  width: 14%;
+  height: 18%;
+  border: 4px solid #ffdf4b;
+  box-shadow:
+    0 0 0 2px #201937,
+    inset 0 0 0 2px #201937;
+  border-radius: 50%;
+}
+.waveQuiz p {
+  margin: 15px 0 8px;
+  font-size: 1rem;
+  line-height: 1.39;
+  color: var(--ink);
+}
+.waveCredit {
+  font-size: 0.84rem;
+  color: #615a79;
+  text-decoration: underline;
+}
+.waveQuiz .primary {
+  width: 100%;
+  margin: 20px 0 0;
+  justify-content: center;
+}
+.waveQuiz .tryFactly {
+  display: flex;
+  margin: 15px auto 0;
+}

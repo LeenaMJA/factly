@@ -13,6 +13,8 @@ export const members = sqliteTable("members", {
   handle: text().notNull().unique(),
   bio: text().notNull(),
   avatar: text().notNull(),
+  joined: integer(),
+  channel: text(),
   registered: integer({ mode: "boolean" }).notNull().default(false),
   interests: text({ mode: "json" }).$type<string[]>(),
   seen: integer().notNull().default(0),
@@ -63,3 +65,33 @@ export const challenges = sqliteTable("challenges", {
   time: integer().notNull(),
 });
 export const hidden = sqliteTable("hidden", { id: text().primaryKey() });
+
+// One row per member per active UTC date. No post IDs or private selections.
+export const daily = sqliteTable(
+  "member_daily",
+  {
+    user: text().notNull(),
+    day: integer().notNull(),
+    last: integer().notNull(),
+    likes: integer().notNull().default(0),
+    saves: integer().notNull().default(0),
+    replies: integer().notNull().default(0),
+    shares: integer().notNull().default(0),
+    follows: integer().notNull().default(0),
+    submissions: integer().notNull().default(0),
+    firstSaveOrComment: integer(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.user, t.day] }),
+    index("activity_day").on(t.day),
+  ],
+);
+export const limits = sqliteTable(
+  "rate_limits",
+  {
+    key: text().primaryKey(),
+    window: integer().notNull(),
+    count: integer().notNull(),
+  },
+  (t) => [index("rate_window").on(t.window)],
+);

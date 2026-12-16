@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import { AtSign, Check } from "lucide-react";
-import { avatars, signIn, signOut, type Person } from "./model";
+import { attribution, avatars, signIn, signOut, type Person } from "./model";
+import Challenge from "./Challenge";
 import "./join.css";
 
 type Props = {
@@ -52,11 +53,12 @@ export default function Join({ authenticated, previous }: Props) {
   useEffect(() => {
     function update() {
       const hash = location.hash;
-      setLogin(
-        /^#(?:fact|topic|profile)\/[a-zA-Z0-9-]+$/.test(hash)
-          ? "/signin-with-chatgpt?return_to=" + encodeURIComponent("/" + hash)
-          : signIn,
-      );
+      const via = attribution(new URLSearchParams(location.search).get("via"));
+      const path =
+        "/" +
+        (via === "direct" ? "" : "?via=" + via) +
+        (/^#(?:fact|topic|profile)\/[a-zA-Z0-9-]+$/.test(hash) ? hash : "");
+      setLogin("/signin-with-chatgpt?return_to=" + encodeURIComponent(path));
     }
     update();
     window.addEventListener("hashchange", update);
@@ -74,7 +76,12 @@ export default function Join({ authenticated, previous }: Props) {
       const res = await fetch("/api/social", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "register", avatar, ...fields }),
+        body: JSON.stringify({
+          kind: "register",
+          avatar,
+          ...fields,
+          via: attribution(new URLSearchParams(location.search).get("via")),
+        }),
       });
       if (res.status === 401) {
         location.reload();
@@ -171,6 +178,10 @@ export default function Join({ authenticated, previous }: Props) {
             <small id="handleHelp">
               Use 3–20 letters, numbers or underscores.
             </small>
+            <small className="dataNote">
+              The owner can see your profile, signup source, days active and
+              action counts. Your interests and the facts you save stay private.
+            </small>
             {error && (
               <p role="alert" className="error">
                 {error}
@@ -214,6 +225,7 @@ export default function Join({ authenticated, previous }: Props) {
               Sign up with ChatGPT
             </a>
             <small>Your email stays private.</small>
+            <Challenge login={login} />
           </section>
         )}
         <Collage />

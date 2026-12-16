@@ -2,6 +2,7 @@
 import Interests, { personalize } from "./Interests";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
+  ChartNoAxesCombined,
   House,
   Compass,
   Bell,
@@ -98,6 +99,24 @@ export default function Factly({
 }) {
   const [route, setRoute] = useState("home");
   const [data, setData] = useState(initial);
+  useEffect(() => {
+    let sent = -1;
+    function opened() {
+      const day = Math.floor(Date.now() / 86400000);
+      if (document.visibilityState !== "visible" || sent === day) return;
+      sent = day;
+      fetch("/api/social", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind: "visit" }),
+      }).catch(() => {
+        sent = -1;
+      });
+    }
+    opened();
+    document.addEventListener("visibilitychange", opened);
+    return () => document.removeEventListener("visibilitychange", opened);
+  }, []);
   const [firstAnswer, setFirstAnswer] = useState<string>();
   const interests = data.interests;
   const [retake, setRetake] = useState(false);
@@ -1103,6 +1122,12 @@ export default function Factly({
         </button>
       )}
       {data.editor && (
+        <a href="/dashboard">
+          <ChartNoAxesCombined />
+          Owner dashboard
+        </a>
+      )}
+      {data.editor && (
         <button onClick={() => go("review")}>
           <ShieldCheck />
           Review queue ({needsReview.length + data.challenges.length})
@@ -1195,6 +1220,11 @@ export default function Factly({
               Found a mistake? Use the three dots on a fact to suggest a
               correction. Comments and profile bios are community contributions
               and aren’t checked.
+            </p>
+            <p className="muted">
+              The owner sees your profile, signup source, days active and daily
+              counts of actions. Interests and the facts you bookmark stay
+              private.
             </p>
             <p className="muted">
               The starter collection uses fictional profiles, example reactions
@@ -1464,6 +1494,17 @@ export default function Factly({
           Post a fact
         </button>
         <footer>
+          {data.editor && (
+            <a
+              className="subnav"
+              href="/dashboard"
+              aria-label="Owner dashboard"
+              title="Owner dashboard"
+            >
+              <ChartNoAxesCombined />
+              Dashboard
+            </a>
+          )}
           {data.editor && (
             <button
               aria-label="Review queue"

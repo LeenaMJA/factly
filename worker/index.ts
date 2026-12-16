@@ -31,16 +31,40 @@ const worker = {
         },
       };
     }
+    const path = new URL(request.url).pathname;
+    const api = path.startsWith("/api/");
+    const nonce = btoa(crypto.randomUUID());
+    const policy = api
+      ? "default-src 'none'; frame-ancestors 'none'"
+      : `default-src 'self'; script-src 'self' 'nonce-${nonce}'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; frame-ancestors 'none'`;
+    // Vinext reads the request policy to nonce server-rendered script tags.
+    const input = new Request(request);
+    input.headers.set("Content-Security-Policy", policy);
     const response = await runWithConnectorBinding(binding, () =>
-      handler.fetch(request, env, ctx),
+      handler.fetch(input, env, ctx),
     );
-    if (new URL(request.url).pathname === "/") {
+    if (
+      api ||
+      path === "/" ||
+      path.startsWith("/dashboard") ||
+      response.headers.get("content-type")?.includes("text/html")
+    ) {
       const fresh = new Response(response.body, response);
-      fresh.headers.set("Cache-Control", "private, no-store");
+      const h = fresh.headers;
+      h.set("Cache-Control", "private, no-store");
+      h.set("X-Content-Type-Options", "nosniff");
+      h.set("Referrer-Policy", "no-referrer");
+      h.set(
+        "Permissions-Policy",
+        "camera=(), microphone=(), geolocation=(), payment=()",
+      );
+      h.set("X-Frame-Options", "DENY");
+      h.set("Content-Security-Policy", policy);
+      if (api || path.startsWith("/dashboard"))
+        h.set("X-Robots-Tag", "noindex, nofollow");
       return fresh;
     }
     return response;
   },
 };
-
 export default worker;

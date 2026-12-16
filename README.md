@@ -38,3 +38,18 @@ Run `npx tsc --noEmit` for type checking. To change the schema, modify `db/schem
 [Factly](https://factly-social.chippersundae2.chatgpt.site) is open for registration. The GitHub repository stores the source separately from the deployed app. An install does not change access permissions. Select **Get the app** from the site navigation for installation instructions.
 
 The current implementation loads the community dataset in one request. For large public audiences, add query pagination, spam controls and moderation staffing before promotion.
+
+## Owner analytics and protection
+
+Open /dashboard or choose Owner dashboard from the account menu. The only administrator is the registered ChatGPT account matching the server secret FACTLY_EDITOR. This is the same person who reviews submissions. Keep this variable restricted to the site owner. The HTML route and the data API authorize independently on the server. Do not grant additional reviewer access through this setting. Anonymous visitors can play a single promotional challenge. The member feed still requires registration.
+
+Append ?via=instagram, ?via=tiktok, ?via=club or ?via=friends to the site link. These optional tags survive sign-in. The dashboard attributes completed signups to the tag carried at registration, without a third-party pixel. It cannot authenticate the origin of copied links or measure ad impressions. Earlier members have no invented registration timestamps. Totals include the owner once registered. Illustrative profiles and sample activity are excluded.
+
+The activity table stores one row per member per UTC date with an opening or a positive action. No text, bookmark targets, IP addresses, identities from the auth gateway or interest selections are copied into analytics. Counts reflect successful likes, saves, comments, reposts, follows and submissions, including actions subsequently undone. The background refresh does not record visits. Last active is the first visible visit of the day or a more recent action. First-day and first-week ratios count people whose respective windows ended within the selected period. Repeat use means saving or commenting on at least two UTC dates within 168 hours of registration.
+
+Writes require same-origin JSON and have an 8 KiB cap. D1 applies per-account minute limits for submissions (3), discussion and correction requests (8 combined), profile settings (10), registrations (8), openings (20) and other social actions (60). A 429 carries Retry-After. Limits are per signed-in identity, not a global traffic firewall. The main feed still loads the community dataset in one request. Monitor Worker limits and paginate the feed before a large acquisition campaign.
+
+Apply the next pending local migration once after building.
+```sh
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0003_sudden_james_howlett.sql
+```

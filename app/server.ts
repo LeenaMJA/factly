@@ -11,7 +11,8 @@ import {
 } from "@/db/schema";
 import { getChatGPTUser } from "./chatgpt-auth";
 import { and, asc, desc, eq, ne, or } from "drizzle-orm";
-import { avatars, topics, type Feed, type Person } from "./model";
+import { activity } from "./activity";
+import { attribution, avatars, topics, type Feed, type Person } from "./model";
 
 export class Invalid extends Error {}
 function check(ok: unknown, msg = "That action isn't available."): asserts ok {
@@ -98,7 +99,12 @@ function profileInput(body: Record<string, unknown>) {
 export async function register(owner: string, body: Record<string, unknown>) {
   const db = getDb();
   const fields = profileInput(body);
-  const values = { ...fields, registered: true };
+  const values = {
+    ...fields,
+    registered: true,
+    joined: Date.now(),
+    channel: attribution(body.via),
+  };
   try {
     // Confirm an existing auto-generated profile without changing its ID or social history.
     await db
@@ -243,10 +249,20 @@ export async function change(s: Session, body: Record<string, unknown>) {
       !waiting.some((p) => p.text === text),
       "This fact is already in review.",
     );
-    await db
-      .insert(posts)
-      .values({ id, author: user, text, topic, url, time, status: "pending" })
-      .run();
+    await db.batch([
+      db
+        .insert(posts)
+        .values({
+          id,
+          author: user,
+          text,
+          topic,
+          url,
+          time,
+          status: "pending",
+        }),
+      activity(user, "submissions", time),
+    ]);
     return;
   }
   const target = plain(body.target, 70);
@@ -308,7 +324,7 @@ export async function change(s: Session, body: Record<string, unknown>) {
           (await db
             .select()
             .from(members)
-            .where(eq(members.id, target))
+            .where(and(eq(members.id, target), eq(members.registered, true)))
             .get())),
     );
   } else {
@@ -325,21 +341,41 @@ export async function change(s: Session, body: Record<string, unknown>) {
   }
   if (kind === "comment" || kind === "challenge") {
     const text = plain(body.text, 480);
-    const table = kind === "comment" ? comments : challenges;
-    await db.insert(table).values({ id, user, target, text, time }).run();
+    if (kind === "comment") {
+      await db.batch([
+        db.insert(comments).values({ id, user, target, text, time }),
+        activity(user, "replies", time),
+      ]);
+    } else
+      await db
+        .insert(challenges)
+        .values({ id, user, target, text, time })
+        .run();
     return;
   }
   check(
     ["save", "like", "repost", "follow"].includes(kind) &&
       typeof body.active === "boolean",
   );
-  if (body.active)
-    await db
+  if (body.active) {
+    const added = await db
       .insert(actions)
       .values({ user, target, kind, time })
       .onConflictDoNothing()
-      .run();
-  else
+      .returning({ kind: actions.kind });
+    if (added.length) {
+      // A duplicate request is not another reaction. Record no bookmark targets.
+      const metric =
+        kind === "save"
+          ? "saves"
+          : kind === "follow"
+            ? "follows"
+            : kind === "like"
+              ? "likes"
+              : "shares";
+      await activity(user, metric, time).run();
+    }
+  } else
     await db
       .delete(actions)
       .where(

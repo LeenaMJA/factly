@@ -10,7 +10,7 @@ Signed-in preferences are private to the account and sync across devices. Skippi
 
 ## Appearance
 
-Open **Customize** in the sidebar or account menu, or tap the palette on a phone. Preview paper color, ink, pattern, reading font, text size, spacing and photo layout. **Save changes** stores these on the signed-in account. Close the editor to discard a preview. **Reset** previews the original look and takes effect after saving. Opening a fact always shows its full photo.
+On desktop, open **More → Customize** or use the account menu. On a phone, tap the palette. Preview paper color, ink, pattern, reading font, text size, spacing and photo layout. **Save changes** stores these on the signed-in account. Close the editor to discard a preview. **Reset** previews the original look and takes effect after saving. Opening a fact always shows its full photo.
 
 Only the current member receives their settings. The server validates each option against `app/appearance/settings.ts`. Members without saved settings start with ivory paper and poppy ink.
 
@@ -18,7 +18,7 @@ Only the current member receives their settings. The server validates each optio
 
 The signup page is public. Visitors authenticate with ChatGPT, then choose a display name, a unique handle and an avatar. Existing automatically created profiles require confirmation once and keep their history. Only registered members can load the quiz, shared posts or the social API. The server maps the private Site identity to a random public profile ID. Bookmarks, pending submissions and returned work are private to the member, except that the reviewer can see pending submissions. Comments and bios are unverified community text.
 
-Set the secret environment variable `FACTLY_EDITOR` to the reviewer's authenticated email before publishing. The reviewer visits **Review queue**, opens the submitted link, verifies authorship, date, evidence and context, and adds a note. Publish only if the source supports the whole claim. Use **Send back** to request changes. People can suggest corrections via the menu on a fact. The reviewer can withdraw a fact and its discussion.
+Set the secret environment variable `FACTLY_EDITOR` to the reviewer's authenticated email before publishing. The reviewer visits **More → Review queue** on desktop or **Review queue** in the account menu on mobile, opens the submitted link, verifies authorship, date, evidence and context, and adds a note. Publish only if the source supports the whole claim. Use **Send back** to request changes. People can suggest corrections via the menu on a fact. The reviewer can withdraw a fact and its discussion.
 
 The example posts in `app/facts.json` link to their sources and include the photo credits. The ten fictional starter profiles, reactions and comments in `app/starter.ts` illustrate a populated feed. Portrait credits are in `public/people/credits.json`. DM Sans and Fraunces are self-hosted under the SIL Open Font License. See `public/font-license.txt` and `public/fraunces-license.txt`.
 

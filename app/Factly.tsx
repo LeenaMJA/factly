@@ -23,6 +23,7 @@ import {
   MessagesSquare,
   Repeat2,
   Share,
+  CircleEllipsis,
   Ellipsis,
   Check,
   BadgeCheck,
@@ -85,8 +86,6 @@ const nav = [
   ["books", "Books", BookOpen],
   ["discuss", "Discussions", MessagesSquare],
   ["notifications", "Notifications", Bell],
-  ["bookmarks", "Bookmarks", Bookmark],
-  ["profile", "Profile", CircleUserRound],
 ] as const;
 const titles: Record<string, string> = {
   submit: "Share a fact",
@@ -1521,7 +1520,6 @@ export default function Factly({
           setTab("For you");
           window.scrollTo(0, 0);
         }
-        if (path === "profile") setProfileTab("Facts");
       }}
     >
       <span>
@@ -1558,29 +1556,63 @@ export default function Factly({
           <Brand />
           <nav>
             {navigation}
-            <button
-              aria-label="Surprise me"
-              title="Surprise me"
-              className="navItem surprise"
-              onClick={random}
+            <SidebarMore
+              current={["bookmarks", "profile", "review"].includes(view)}
             >
-              <span>
-                <Dices />
-              </span>
-              Surprise me
-            </button>
-            <button
-              className="navItem customize"
-              title="Customize"
-              aria-label="Customize"
-              onClick={() => open("appearance")}
-            >
-              <span>
-                <Palette />
-              </span>
-              Customize
-              <i aria-hidden="true" className="inkSamples" />
-            </button>
+              <a
+                className="subnav"
+                href="#bookmarks"
+                aria-current={view === "bookmarks" ? "page" : undefined}
+              >
+                <Bookmark /> Bookmarks
+              </a>
+              <a
+                className="subnav"
+                href="#profile"
+                aria-current={view === "profile" ? "page" : undefined}
+                onClick={() => setProfileTab("Facts")}
+              >
+                <CircleUserRound /> Profile
+              </a>
+              <button className="subnav" onClick={random}>
+                <Dices /> Surprise me
+              </button>
+              <button className="subnav" onClick={() => open("appearance")}>
+                <Palette /> Customize
+              </button>
+              {data.editor && (
+                <a
+                  className="subnav"
+                  href="/dashboard"
+                  aria-label="Owner dashboard"
+                  title="Owner dashboard"
+                >
+                  <ChartNoAxesCombined />
+                  Dashboard
+                </a>
+              )}
+              {data.editor && (
+                <button
+                  aria-label="Review queue"
+                  title="Review queue"
+                  className="subnav"
+                  onClick={() => go("review")}
+                >
+                  <ShieldCheck />
+                  Review queue{" "}
+                  {needsReview.length + data.challenges.length || ""}
+                </button>
+              )}
+              <button
+                aria-label="Get the app"
+                title="Get the app"
+                className="subnav"
+                onClick={() => open("install")}
+              >
+                <Smartphone />
+                Get the app
+              </button>
+            </SidebarMore>
           </nav>
           <button
             aria-label="Post a fact"
@@ -1592,37 +1624,6 @@ export default function Factly({
             Post a fact
           </button>
           <footer>
-            {data.editor && (
-              <a
-                className="subnav"
-                href="/dashboard"
-                aria-label="Owner dashboard"
-                title="Owner dashboard"
-              >
-                <ChartNoAxesCombined />
-                Dashboard
-              </a>
-            )}
-            {data.editor && (
-              <button
-                aria-label="Review queue"
-                title="Review queue"
-                className="subnav"
-                onClick={() => go("review")}
-              >
-                <ShieldCheck />
-                Review queue {needsReview.length + data.challenges.length || ""}
-              </button>
-            )}
-            <button
-              aria-label="Get the app"
-              title="Get the app"
-              className="subnav"
-              onClick={() => open("install")}
-            >
-              <Smartphone />
-              Get the app
-            </button>
             {me ? (
               <button
                 aria-label="Account menu"
@@ -1717,7 +1718,7 @@ export default function Factly({
           >
             <Plus size={26} />
           </button>
-          {navigation.slice(3, 6)}
+          {navigation.slice(3)}
         </nav>
         {popup?.type === "appearance" ? (
           <Customizer
@@ -1760,5 +1761,76 @@ export default function Factly({
         )}
       </div>
     </Edition>
+  );
+}
+
+// Keep extra shortcuts off the rail until requested. A native popover handles
+// keyboard focus, outside taps and Escape even on the narrow icon-only rail.
+function SidebarMore({
+  current,
+  children,
+}: {
+  current: boolean;
+  children: ReactNode;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    if (!expanded) return;
+    const menu = panel.current!;
+    const rail = menu.closest("aside");
+    const dismiss = () => menu.hidePopover();
+    window.addEventListener("resize", dismiss);
+    window.addEventListener("hashchange", dismiss);
+    rail?.addEventListener("scroll", dismiss);
+    return () => {
+      window.removeEventListener("resize", dismiss);
+      window.removeEventListener("hashchange", dismiss);
+      rail?.removeEventListener("scroll", dismiss);
+    };
+  }, [expanded]);
+  return (
+    <>
+      <button
+        className="navItem moreTrigger"
+        popoverTarget="sidebar-more"
+        aria-label="More"
+        title="More"
+        aria-expanded={expanded}
+        data-current={current}
+        onClick={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          const menu = panel.current!;
+          menu.style.left = rect.left + "px";
+          const above = rect.top > window.innerHeight - rect.bottom;
+          menu.style.top = above ? "auto" : rect.bottom + 6 + "px";
+          menu.style.bottom = above
+            ? window.innerHeight - rect.top + 6 + "px"
+            : "auto";
+          menu.style.maxHeight =
+            (above ? rect.top : window.innerHeight - rect.bottom) - 16 + "px";
+        }}
+      >
+        <span>
+          <CircleEllipsis />
+        </span>{" "}
+        More
+      </button>
+      <div
+        popover="auto"
+        id="sidebar-more"
+        className="sideLinks"
+        ref={panel}
+        onToggle={(event) =>
+          setExpanded(event.currentTarget.matches(":popover-open"))
+        }
+        onClick={(event) => {
+          if ((event.target as Element).closest("button,a"))
+            event.currentTarget.hidePopover();
+        }}
+      >
+        {children}
+      </div>
+    </>
   );
 }

@@ -12,6 +12,7 @@ import {
 import { getChatGPTUser } from "./chatgpt-auth";
 import { and, asc, desc, eq, ne, or } from "drizzle-orm";
 import { activity } from "./activity";
+import { defaultAppearance, isAppearance } from "./appearance/settings";
 import { attribution, avatars, topics, type Feed, type Person } from "./model";
 
 export class Invalid extends Error {}
@@ -51,7 +52,10 @@ const profileFields = {
   bio: members.bio,
   avatar: members.avatar,
 };
-type Session = Pick<Feed, "me" | "editor" | "interests" | "seen">;
+type Session = Pick<
+  Feed,
+  "me" | "editor" | "interests" | "appearance" | "seen"
+>;
 export async function session() {
   const identity = await getChatGPTUser();
   if (!identity) return null;
@@ -79,6 +83,9 @@ export async function session() {
       editor,
       seen: member.seen,
       interests: member.interests,
+      appearance: isAppearance(member.appearance)
+        ? member.appearance
+        : defaultAppearance,
     },
   };
 }
@@ -218,6 +225,21 @@ export async function change(s: Session, body: Record<string, unknown>) {
     time = Date.now(),
     id = crypto.randomUUID();
   check(user, "Sign in to continue.");
+  // Dispatch exactly the action counted by limitWrites.
+  check(kind === body.kind);
+  if (kind === "appearance") {
+    const { appearance } = body;
+    check(
+      isAppearance(appearance),
+      "Choose from the available appearance options.",
+    );
+    await db
+      .update(members)
+      .set({ appearance })
+      .where(eq(members.id, user))
+      .run();
+    return;
+  }
   if (kind === "interests") {
     const picks = body.interests;
     check(

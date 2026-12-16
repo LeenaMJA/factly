@@ -1,4 +1,5 @@
 import facts from "./facts.json";
+import { defaultAppearance } from "./appearance/settings";
 import type { Person, Fact, Feed } from "./model";
 export const authors: Person[] = [
   [
@@ -97,6 +98,7 @@ export const sample: Feed = {
   me: "",
   editor: false,
   interests: null,
+  appearance: defaultAppearance,
   seen: 0,
   people: authors,
   posts: starter,

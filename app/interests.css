@@ -1,62 +1,56 @@
 .welcome {
   min-height: 100svh;
-  background:
-    radial-gradient(ellipse at 50% 28%, #f1edff00 45%, #f3efff80), #fbfaff;
-  padding: calc(env(safe-area-inset-top) + 26px) 28px
-    calc(env(safe-area-inset-bottom) + 34px);
+  padding: max(24px, env(safe-area-inset-top)) 6%
+    max(30px, env(safe-area-inset-bottom));
 }
 .welcomeBar {
   margin: auto;
-  max-width: 1110px;
+  max-width: 1180px;
   display: grid;
   align-items: center;
   grid-template-columns: 1fr auto 1fr;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink);
 }
 .welcomeBar .brand {
-  font-size: 1.94rem;
-  gap: 6px;
-}
-.welcomeBar .brand img {
-  width: 41px;
-  height: 41px;
+  justify-self: start;
 }
 .progressDots {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 .progressDots span {
-  background: #e1ddec;
-  height: 6px;
-  border-radius: 8px;
-  width: 64px;
+  background: var(--line);
+  height: 5px;
+  width: 54px;
 }
 .progressDots .done {
-  background: var(--purple);
+  background: var(--accent);
 }
 .progressDots small {
-  color: #716a85;
-  font-weight: 630;
-  margin-left: 6px;
-  font-size: 0.86rem;
+  color: var(--ink);
+  margin-left: 8px;
+  font: 600 0.8rem / 1 var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 .welcome .quiet {
-  color: #635c74;
-  font-size: 0.978rem;
-  font-weight: 610;
-  padding: 10px 14px;
-  border-radius: 30px;
+  font-weight: 650;
+  color: var(--grey);
+  padding: 10px 0;
+  text-underline-offset: 0.2em;
 }
 .welcomeBar .quiet {
   justify-self: end;
 }
 .welcome .quiet:hover {
-  background: var(--soft);
   color: var(--accent);
+  text-decoration: underline;
 }
 main.pickContent {
-  margin: clamp(48px, 8vh, 103px) auto 0;
-  max-width: 864px;
+  margin: clamp(36px, 7vh, 95px) auto 0;
+  max-width: 900px;
   align-items: center;
   gap: 0;
   padding: 0;
@@ -64,216 +58,152 @@ main.pickContent {
 .pickTitle {
   text-align: center;
   margin-bottom: 32px;
-}
-.pickTitle h1 {
-  font-size: clamp(2.2rem, 4vw, 3rem);
-  line-height: 1.12;
-  font-weight: 810;
-  letter-spacing: -0.055em;
-  outline: none;
   text-wrap: balance;
 }
-.pickTitle h1 em {
-  color: var(--purple);
-  font-style: normal;
+.welcome .pickTitle h1 {
+  font: 650 clamp(2.2rem, 4.3vw, 3.45rem) / 1.09 var(--display);
+  letter-spacing: -0.035em;
+  outline: none;
+}
+.welcome .pickTitle h1 em {
+  color: var(--accent);
+  font-weight: 560;
 }
 .pickTitle p {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   margin-top: 12px;
-  font-weight: 460;
-  color: #655f77;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
+  color: var(--grey);
 }
 .pickGrid {
   display: grid;
   width: 100%;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
+  gap: 18px;
 }
 .pickCard {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-end;
-  aspect-ratio: 1.25;
-  border-radius: 21px;
-  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
   width: 100%;
-  border: none;
-  background: #2c2448;
-  color: white;
-  box-shadow: 0 3px 7px #2813490c;
+  aspect-ratio: 1.2;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
 }
 .pickCard > img {
-  position: absolute;
-  inset: 0;
+  grid-column: 1 / -1;
   width: 100%;
   height: 100%;
-  border-radius: inherit;
   object-fit: cover;
-  z-index: -2;
-  transition: filter 0.2s;
+  border-bottom: 1px solid var(--line);
 }
-.pickCard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    #0200160c 35%,
-    #08061f18 48%,
-    #060519c9 100%
-  );
-  border-radius: inherit;
+.pickCard:first-child img {
+  object-position: 50% 21%;
+}
+.pickAll > img {
+  background: var(--sun);
+  object-fit: contain;
+  padding: 5%;
 }
 .pickCard strong {
-  font-weight: 720;
-  line-height: 1.25;
-  font-size: 1.21rem;
-  letter-spacing: -0.02em;
-  text-shadow: 0 1px 5px #0d08348c;
+  font: 640 1.22rem / 1.1 var(--display);
+  letter-spacing: -0.03em;
+  text-align: left;
+  padding-left: 13px;
 }
 .pickMark {
-  width: 27px;
-  height: 27px;
+  width: 25px;
+  height: 25px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #fffffff0;
-  color: #2a233d;
-  box-shadow: 0 1px 5px #15142b17;
+  border: 1px solid var(--line);
+  color: var(--ink);
   flex-shrink: 0;
 }
 .pickMark svg {
-  stroke-width: 2.6;
+  stroke-width: 2.5;
 }
 .pickCard .pickMark {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+  margin: 10px;
 }
-.pickCard[aria-pressed="true"] {
-  box-shadow:
-    0 0 0 3px #fff,
-    0 0 0 6px var(--purple);
+.welcome [aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+  background: var(--soft);
 }
 .welcome [aria-pressed="true"] .pickMark {
-  color: #fff;
-  background: var(--purple);
-  box-shadow: 0 0 0 2px #fff;
-}
-.pickCard.pickAll {
-  background: #e6deff;
-  color: #2e1d5a;
-}
-.pickAll strong {
-  text-shadow: none;
-}
-.pickCard.pickAll img {
-  width: 64%;
-  height: 68%;
-  top: 4%;
-  left: 14%;
-  object-fit: contain;
-  transform: rotate(-17deg);
-}
-.pickCard.pickAll::after {
-  display: none;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .pickActions {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 34px auto 10px;
+  margin: 32px auto 8px;
 }
 .pickActions .primary,
 .pickActions .outline {
   min-height: 52px;
   font-size: 1.04rem;
-  font-weight: 680;
-  padding: 0 34px;
+  padding: 0 32px;
 }
 .pickActions .primary {
   min-width: 220px;
-  box-shadow: 0 4px 12px #4c21ba21;
 }
 .pickActions .primary:disabled {
   opacity: 1;
-  background: #e6e2ef;
-  color: #7b7589;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--grey);
   box-shadow: none;
 }
 .pickCounter {
-  border-radius: 100%;
-  background: #ffffff36;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--white);
   display: grid;
   place-items: center;
   width: 23px;
   height: 23px;
-  font-size: 0.89rem;
-  margin-left: 3px;
+  font: 650 0.85rem / 1 var(--label);
+  margin-left: 4px;
 }
 .questionList {
   display: grid;
-  gap: 12px;
-  width: min(100%, 584px);
+  gap: 14px;
+  width: min(100%, 590px);
 }
 .questionRow {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 20px 14px 16px;
-  background: #fff;
-  border: 2px solid #ebe8f1;
-  box-shadow: 0 1px 4px #2f284006;
-  border-radius: 19px;
-  font-size: 1.065rem;
-  font-weight: 630;
-  line-height: 1.4;
-  letter-spacing: -0.018em;
-}
-.questionEmoji {
-  font-size: 1.6rem;
-  width: 48px;
-  height: 48px;
-  border-radius: 15px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  background: #f5f0ff;
-}
-.questionRow:nth-child(even) .questionEmoji {
-  background: #fff0e1;
-}
-.questionRow:nth-child(3) .questionEmoji {
-  background: #e1f7ed;
+  gap: 18px;
+  padding: 18px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: 580 calc(var(--text-size) + 0.06rem) / 1.38 var(--reading);
+  letter-spacing: -0.01em;
+  text-align: left;
 }
 .questionRow .pickMark {
   margin-left: auto;
-  background: transparent;
-  border: 2px solid #dcd6eb;
-  width: 23px;
-  height: 23px;
-  box-shadow: none;
 }
-.questionRow[aria-pressed="true"] {
-  border-color: var(--purple);
-  background: #f3efff;
-}
-.questionRow[aria-pressed="true"] .pickMark {
-  border: 0;
+.questionRow > svg {
+  color: var(--accent);
 }
 .interestSettings {
   display: flex;
   align-items: center;
   gap: 18px;
   justify-content: space-between;
-  background: #f5f2ff;
+  background: var(--soft);
   padding: 15px;
-  border-radius: 14px;
+  border-radius: 8px;
 }
 .interestSettings .textLink {
   flex: none;
@@ -283,115 +213,107 @@ main.pickContent {
   margin-top: 3px;
 }
 @media (hover: hover) {
-  .pickCard:hover img {
-    filter: brightness(1.09);
+  .pickCard:hover:not(:disabled),
+  .questionRow:hover:not(:disabled) {
+    transform: translateY(-2px);
   }
-  .pickCard:hover {
-    transform: translateY(-3px);
-  }
-  .questionRow:hover {
-    border-color: #b49aff;
+  .pickCard[aria-pressed="false"]:hover,
+  .questionRow[aria-pressed="false"]:hover {
+    border-color: var(--ink);
   }
 }
 @media (max-height: 820px) and (min-width: 701px) {
   main.pickContent {
-    margin-top: clamp(24px, 5vh, 48px);
-    max-width: min(850px, 108vh);
+    margin-top: 4vh;
+    max-width: clamp(630px, 106vh, 860px);
   }
   .pickTitle {
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
-  .pickTitle h1 {
-    font-size: 2.55rem;
+  .welcome .pickTitle h1 {
+    font-size: 2.52rem;
   }
   .pickActions {
-    margin-top: 27px;
+    margin-top: 26px;
   }
 }
-@media (max-width: 790px) {
-  .pickCard {
-    padding: 13px;
-    aspect-ratio: 1.12;
-    border-radius: 17px;
-  }
+@media (max-width: 910px), (max-height: 715px) {
   .pickGrid {
-    gap: 14px;
+    gap: 13px;
   }
   .pickCard strong {
-    font-size: 1.123rem;
+    padding-left: 9px;
+    font-size: 1.06rem;
+  }
+  .pickCard .pickMark {
+    margin: 7px;
+    width: 22px;
+    height: 22px;
   }
 }
 @media (max-width: 700px) {
   .welcome {
-    padding: calc(env(safe-area-inset-top) + 16px) 19px
-      calc(19px + env(safe-area-inset-bottom));
+    padding: calc(14px + env(safe-area-inset-top)) 5%
+      max(14px, env(safe-area-inset-bottom));
   }
-  .welcomeBar .brand {
-    font-size: 1.48rem;
-    gap: 4px;
-  }
-  .welcomeBar .brand img {
-    width: 32px;
-    height: 32px;
+  .welcomeBar {
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    padding-bottom: 13px;
   }
   .welcomeBar .quiet {
-    font-size: 0.89rem;
-    padding: 10px 4px 10px 10px;
+    font-size: 0.91rem;
+  }
+  .welcome .welcomeBar .brand {
+    font-size: 2rem;
+    align-self: center;
+    gap: 5px;
+  }
+  .welcome .welcomeBar .brand img {
+    width: 36px;
+    height: 36px;
   }
   .progressDots {
+    justify-content: center;
     gap: 4px;
   }
   .progressDots small {
     margin-left: 3px;
-    font-size: 0.77rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
   }
   .progressDots span {
-    width: 26px;
-    height: 5px;
+    width: 22px;
+    height: 4px;
   }
   main.pickContent {
-    margin-top: clamp(18px, 3.5svh, 42px);
-    max-width: 480px;
-  }
-  .pickGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 13px;
-  }
-  .pickCard {
-    aspect-ratio: auto;
-    height: clamp(94px, 14svh, 154px);
-    padding: 12px 13px;
-  }
-  .pickCard[aria-pressed="true"] {
-    box-shadow:
-      0 0 0 2px #fff,
-      0 0 0 5px var(--purple);
-  }
-  .pickCard .pickMark {
-    top: 9px;
-    right: 9px;
-    width: 24px;
-    height: 24px;
-  }
-  .pickCard.pickAll img {
-    left: 23%;
-    top: 3%;
-    height: 63%;
-    width: 56%;
-  }
-  .pickCard strong {
-    font-size: 1.05rem;
+    margin-top: clamp(20px, 3svh, 32px);
+    max-width: 455px;
   }
   .pickTitle {
     margin-bottom: 20px;
   }
-  .pickTitle h1 {
-    font-size: 2.02rem;
+  .welcome .pickTitle h1 {
+    font-size: 2.13rem;
   }
   .pickTitle p {
-    font-size: 0.94rem;
-    margin-top: 9px;
-    line-height: 1.36;
+    font-size: 0.96rem;
+    margin-top: 8px;
+    line-height: 1.37;
+  }
+  .pickGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pickCard {
+    aspect-ratio: auto;
+    height: clamp(94px, 13.35svh, 156px);
+  }
+  .pickCard strong {
+    font-size: 1.12rem;
+  }
+  .pickAll > img {
+    padding: 2%;
   }
   .pickActions {
     width: 100%;
@@ -408,23 +330,14 @@ main.pickContent {
     min-width: 0;
   }
   .questionRow {
-    font-size: 1rem;
-    gap: 11px;
+    gap: 12px;
     padding: 14px 12px;
-    min-height: 86px;
-  }
-  .questionEmoji {
-    font-size: 1.34rem;
-    width: 41px;
-    height: 41px;
-    border-radius: 13px;
+    min-height: 79px;
+    font-size: var(--text-size);
   }
   .questionRow .pickMark {
-    width: 21px;
-    height: 21px;
-  }
-  .questionList {
-    gap: 11px;
+    width: 22px;
+    height: 22px;
   }
   .interestSettings {
     gap: 12px;
@@ -435,18 +348,16 @@ main.pickContent {
     align-self: flex-start;
   }
 }
-@media (max-width: 365px) {
-  .welcome {
-    padding-inline: 14px;
-  }
-  .progressDots small {
+@media (max-width: 390px) {
+  .progressDots span {
     display: none;
   }
-  .pickTitle h1 {
-    font-size: 1.77rem;
+  .welcome .pickTitle h1 {
+    font-size: 1.92rem;
   }
   .pickCard strong {
     font-size: 1rem;
+    padding-left: 7px;
   }
   .pickActions .primary,
   .pickActions .outline {
@@ -459,13 +370,16 @@ main.pickContent {
     padding-top: calc(env(safe-area-inset-top) + 9px);
     padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
   }
+  .welcomeBar {
+    padding-bottom: 8px;
+  }
   main.pickContent {
     margin-top: 14px;
   }
   .pickTitle {
     margin-bottom: 15px;
   }
-  .pickTitle h1 {
+  .welcome .pickTitle h1 {
     font-size: 1.83rem;
   }
   .pickTitle p {
@@ -473,26 +387,39 @@ main.pickContent {
     font-size: 0.9rem;
   }
   .pickActions {
-    margin-top: 17px;
+    margin-top: 16px;
   }
   .pickCard {
     height: clamp(
-      78px,
+      74px,
       calc(
         (
-            100svh - 318px - env(safe-area-inset-bottom) -
+            100svh - 314px - env(safe-area-inset-bottom) -
               env(safe-area-inset-top)
           ) /
           4
       ),
       117px
     );
-    padding-block: 9px;
   }
-  .pickGrid .pickCard:first-child img {
-    object-position: 50% 26%;
+  .pickGrid {
+    gap: 10px;
   }
-  .questionRow {
-    min-height: 76px;
+  .pickCard .pickMark {
+    margin-block: 5px;
+  }
+}
+@media (max-width: 700px) and (max-height: 610px) {
+  main.pickContent {
+    margin-top: 8px;
+  }
+  .pickTitle {
+    margin-bottom: 10px;
+  }
+  .welcome .pickTitle h1 {
+    font-size: 1.57rem;
+  }
+  .pickActions {
+    margin-top: 10px;
   }
 }

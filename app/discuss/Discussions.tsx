@@ -42,6 +42,76 @@ type Props = {
   go: (path: string) => void;
   notify: (message: string) => void;
 };
+function DiscussionPrint() {
+  return (
+    <svg
+      className="ds-print"
+      aria-hidden="true"
+      viewBox="0 0 190 152"
+      fill="none"
+      stroke="currentColor"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <g strokeWidth="2.3">
+        <path d="m16 137 40-1m12 4 65-1m-14-4 49 1m-16 5h-10m-111 1h12" />
+        <g stroke="none" fill="currentColor">
+          <path d="M46 27Q48 42 59 44 48 46 46 59q-2-13-14-14 12-4 14-18ZM21 59q1 9 9 10-8 2-9 11-2-9-10-10 9-3 10-11Zm152-5q1 12 10 13-9 2-10 12-2-10-10-11 9-2 10-14Z" />
+        </g>
+        <path
+          stroke="var(--accent)"
+          strokeWidth="3"
+          d="m58 20 5 8m5-12 3 5m86 9 6-6m-2 15 7-2m-98 20 6 3M26 29l5 5"
+        />
+        <g stroke="#20211c">
+          <circle cx="113" cy="55" r="44" fill="var(--sun)" />
+          <circle cx="113" cy="55" r="39" strokeWidth="1.5" />
+          <circle cx="113" cy="55" r="5" />
+          <g fill="#20211c">
+            <circle cx="113" cy="31" r="8.5" />
+            <circle cx="136" cy="47" r="9" />
+            <circle cx="127" cy="74" r="8.5" />
+            <circle cx="99" cy="74" r="8.5" />
+            <circle cx="90" cy="47" r="9" />
+          </g>
+          <path
+            strokeWidth="1.35"
+            d="m102 27 3-4m16 4 1 6m-38 2 5-5m-8 9 2-2m55-5 4 4m-1 24 4-5m-4 10 4-5m-61-3 2 3m20-3 1 3m13-10 1 3"
+          />
+        </g>
+        <g transform="rotate(5 91 106)">
+          <path
+            fill="currentColor"
+            d="m28 74-19 49 69 4q9 9 20 0l77-6-25-51Z"
+          />
+          <path
+            fill="var(--white)"
+            d="m29 72-15 44 3 6q44-5 71 6 34-13 77-12l4-3-19-43Z"
+          />
+          <path
+            fill="var(--white)"
+            d="M89 124Q63 108 16 116l14-48q36-6 60 12 19-17 57-14l19 46q-36-3-77 12Z"
+          />
+          <path
+            fill="var(--white)"
+            d="M89 124Q68 101 24 108L35 61q35-3 55 19 19-21 50-20l19 45q-35-4-70 19Z"
+          />
+          <path d="m90 80-1 43m-53-24q23-2 43 9m20 2q19-12 42-13M105 78q12-10 24-10M42 69q23 0 38 13" />
+          <path
+            strokeWidth="1.55"
+            d="M40 76q24 1 39 11M39 81q16 0 22 4M37 86q26 0 40 11m-41-5q16-1 28 5m39-11q15-10 31-12m-30 17q19-11 35-12m-36 18q16-10 27-11m-29 17q20-12 39-14m-15 19 3 1m3-3 3 1m2-2 4 1m-94 5h12m-21 1h4"
+          />
+          <path
+            stroke="none"
+            fill="currentColor"
+            d="M91 115q3-19 2-38l-3 3-3-3q0 21 4 38ZM38 62l-3 1-11 45 7-1Zm94-1 20 42 7 2-19-45Z"
+          />
+          <path fill="var(--accent)" d="m112 113 13-4 8 30-10-6-5 10Z" />
+        </g>
+      </g>
+    </svg>
+  );
+}
 function MediaIcon({ medium }: { medium: Medium }) {
   return (
     <span className={"ds-media " + medium} aria-hidden="true">
@@ -310,7 +380,7 @@ function Lobby({ go }: Props) {
         <h1>Discussions</h1>
       </div>
       <section className="ds-hero">
-        <img src="/discussion-art.svg" alt="" />
+        <DiscussionPrint />
         <h2>Books &amp; movies</h2>
         <p>Talk about the ending, trade theories or find your next read.</p>
         <button className="primary" onClick={() => open(true)}>

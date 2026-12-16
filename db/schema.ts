@@ -6,6 +6,7 @@ import {
   primaryKey,
   index,
 } from "drizzle-orm/sqlite-core";
+import type { Appearance } from "../app/appearance/settings";
 
 export const members = sqliteTable("members", {
   id: text().primaryKey(),
@@ -18,6 +19,7 @@ export const members = sqliteTable("members", {
   channel: text(),
   registered: integer({ mode: "boolean" }).notNull().default(false),
   interests: text({ mode: "json" }).$type<string[]>(),
+  appearance: text({ mode: "json" }).$type<Appearance>(),
   seen: integer().notNull().default(0),
 });
 export const posts = sqliteTable(

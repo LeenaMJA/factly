@@ -1,7 +1,9 @@
 "use client";
 import { useRef, useState } from "react";
-import { Check, Plus, Sparkles } from "lucide-react";
-import { topics, type Fact } from "./model";
+import { ArrowRight, Check, Plus } from "lucide-react";
+import type { Fact } from "./model";
+import { Brand } from "./parts";
+import TopicInk from "./TopicInk";
 import "./interests.css";
 
 const artwork: Record<string, string> = {
@@ -137,10 +139,7 @@ export default function Interests({
   return (
     <div className="welcome">
       <header className="welcomeBar">
-        <div className="brand">
-          <img src="/favicon.svg" alt="" />
-          Factly
-        </div>
+        <Brand />
         <div className="progressDots" aria-label={"Question " + step + " of 2"}>
           <span className="done" />
           <span className={step === 2 ? "done" : ""} />
@@ -191,14 +190,14 @@ export default function Interests({
                     alt=""
                     src={
                       everything
-                        ? "/bulb.svg"
+                        ? "/quiz-bird.svg"
                         : "/interests/" + artwork[name] + ".webp"
                     }
                   />
-                  <span className="pickMark">
+                  <strong>{name}</strong>
+                  <span className="pickMark" aria-hidden="true">
                     {selected ? <Check size={17} /> : <Plus size={17} />}
                   </span>
-                  <strong>{name}</strong>
                 </button>
               );
             })}
@@ -217,11 +216,9 @@ export default function Interests({
                 disabled={busy}
                 onClick={() => pick(p.id)}
               >
-                <span className="questionEmoji" aria-hidden>
-                  {topics[p.topic]}
-                </span>
+                <TopicInk name={p.topic} size={36} />
                 <span>{questions[p.id]}</span>
-                <span className="pickMark">
+                <span className="pickMark" aria-hidden="true">
                   {first === p.id && <Check size={17} />}
                 </span>
               </button>
@@ -267,8 +264,8 @@ export default function Interests({
               disabled={!choices.some((p) => p.id === first) || busy}
               onClick={() => finish(first)}
             >
-              <Sparkles size={19} />
               Show my feed
+              <ArrowRight size={19} aria-hidden="true" />
             </button>
           )}
         </div>

@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { AtSign, Check } from "lucide-react";
+import { ArrowRight, AtSign, Check } from "lucide-react";
 import { attribution, avatars, signIn, signOut, type Person } from "./model";
 import Challenge from "./Challenge";
+import { Brand } from "./parts";
 import "./join.css";
 
 type Props = {
@@ -10,38 +11,21 @@ type Props = {
   previous?: Pick<Person, "name" | "avatar" | "handle">;
 };
 
-function Collage() {
+function WavePrint() {
   return (
-    <div className="joinArt" aria-hidden="true">
-      <div>
-        <img src="/media/octopus.jpg" alt="" />
-        <img src="/interests/wave.webp" alt="" />
-      </div>
-      <div>
-        <span>
-          <img src="/bulb.svg" alt="" />
-        </span>
-        <img src="/media/moon.jpg" alt="" />
-      </div>
-      <svg className="gleam" viewBox="0 0 106 106" fill="#ffdf54">
-        <path
-          d="M53 5Q57 47 100 52Q59 58 52 101Q46 59 5 54Q47 47 53 5Z"
-          stroke="#221a37"
-          strokeLinejoin="round"
-          strokeWidth="4"
-        />
-      </svg>
-      <svg
-        className="rays"
-        viewBox="0 0 60 65"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="6"
-        strokeLinecap="round"
-      >
-        <path d="M5 51 29 54M16 16 36 35M51 4 53 27" />
-      </svg>
-    </div>
+    <figure className="joinArt">
+      <img src="/quiz-bird.svg" className="joinBird" alt="" />
+      <img
+        src="/media/wave.jpg"
+        className="joinWave"
+        alt="A cresting blue wave curls over three narrow boats."
+      />
+      <figcaption>
+        <span>Fig. 01</span>
+        <em>The Great Wave</em>
+        <span>Hokusai</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -113,10 +97,7 @@ export default function Join({ authenticated, previous }: Props) {
   return (
     <div className={"joinPage" + (authenticated ? " registerPage" : "")}>
       <header className="joinBar">
-        <div className="brand">
-          <img src="/favicon.svg" alt="" />
-          Factly
-        </div>
+        <Brand />
         {authenticated ? (
           <a href={signOut} target="_top" className="textLink">
             Switch account
@@ -208,35 +189,21 @@ export default function Join({ authenticated, previous }: Props) {
             <h1>
               For the <br />
               endlessly <br />
-              <em>
-                curious.
-                <svg
-                  viewBox="0 0 270 20"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 15Q118 -4 265 11"
-                    fill="none"
-                    stroke="#ffce38"
-                    strokeWidth="7"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </em>
+              <em>curious.</em>
             </h1>
             <p>
-              Discover surprising facts, check the sources, and share your
-              favorites with people who love a good rabbit hole.
+              Find surprising facts, check the sources, and play trivia with
+              people who love a good rabbit hole.
             </p>
             <a href={login} target="_top" className="primary">
               Sign up for Factly
+              <ArrowRight size={19} aria-hidden="true" />
             </a>
             <small>Your email stays private.</small>
             <Challenge login={login} />
           </section>
         )}
-        <Collage />
+        <WavePrint />
       </main>
     </div>
   );

@@ -49,7 +49,9 @@ export async function limitWrites(id: string, kind: unknown) {
             ? (["discussion", 8] as const)
             : kind === "submit"
               ? (["publish", 3] as const)
-              : kind === "profile" || kind === "interests"
+              : kind === "profile" ||
+                  kind === "interests" ||
+                  kind === "appearance"
                 ? (["settings", 10] as const)
                 : kind === "visit"
                   ? (["visit", 20] as const)

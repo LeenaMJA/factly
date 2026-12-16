@@ -1,4 +1,8 @@
 "use client";
+import TopicInk from "./TopicInk";
+import Edition from "./appearance/Edition";
+import Customizer from "./appearance/Customizer";
+import type { Appearance } from "./appearance/settings";
 import Discussions from "./discuss/Discussions";
 import Books from "./books/Books";
 import Trivia from "./trivia/Trivia";
@@ -40,6 +44,7 @@ import {
   ChevronRight,
   Send,
   Settings2,
+  Palette,
   Menu,
   Dices,
 } from "lucide-react";
@@ -66,7 +71,12 @@ import {
   type Person,
 } from "./model";
 
-type Popup = { type: string; post?: Fact; person?: Person };
+type Popup = {
+  type: string;
+  post?: Fact;
+  person?: Person;
+  appearance?: Appearance;
+};
 type AppInstallEvent = Event & { prompt: () => Promise<void> };
 const nav = [
   ["home", "Home", House],
@@ -155,6 +165,7 @@ export default function Factly({
 
   const [clock, setClock] = useState(now);
   const [popup, pop] = useState<Popup | null>(null);
+  const look = popup?.appearance ?? data.appearance;
   const [tab, setTab] = useState("For you");
   const [profileTab, setProfileTab] = useState("Facts");
   const [filter, setFilter] = useState("");
@@ -430,7 +441,7 @@ export default function Factly({
             className={"topic " + p.topic}
             onClick={() => go("topic/" + p.topic)}
           >
-            {p.topic}
+            <TopicInk name={p.topic} size={19} /> {p.topic}
           </button>
           <button
             className="icon options"
@@ -440,26 +451,35 @@ export default function Factly({
             <Ellipsis size={22} />
           </button>
         </div>
-        {detail ? (
-          <p className="factText">{p.text}</p>
-        ) : (
-          <button className="factText" onClick={read}>
-            {p.text}
-          </button>
-        )}
-        {p.photo && (
-          <button
-            className={"photo " + p.id}
-            aria-label="View full image"
-            onClick={() => open("photo", p)}
-          >
-            <img
-              src={p.photo.image}
-              alt={p.photo.alt}
-              loading={p.id === "fact1" || detail ? "eager" : "lazy"}
-            />
-          </button>
-        )}
+        <div
+          className={
+            "postStory" +
+            (!detail && p.photo && look.pictures === "small"
+              ? " thumbnail"
+              : "")
+          }
+        >
+          {detail ? (
+            <p className="factText">{p.text}</p>
+          ) : (
+            <button className="factText" onClick={read}>
+              {p.text}
+            </button>
+          )}
+          {p.photo && (detail || look.pictures !== "hidden") && (
+            <button
+              className={"photo " + p.id}
+              aria-label="View full image"
+              onClick={() => open("photo", p)}
+            >
+              <img
+                src={p.photo.image}
+                alt={p.photo.alt}
+                loading={p.id === "fact1" || detail ? "eager" : "lazy"}
+              />
+            </button>
+          )}
+        </div>
         <div className="proof">
           <button className="verified" onClick={() => open("source", p)}>
             <BadgeCheck size={18} fill="currentColor" />
@@ -620,7 +640,7 @@ export default function Factly({
   const topicList = Object.keys(topics);
   const topicButton = (name: string) => (
     <button key={name} className="tag" onClick={() => go("topic/" + name)}>
-      {topics[name]} {name}
+      <TopicInk name={name} size={25} /> {name}
     </button>
   );
   const alerts = [
@@ -699,7 +719,7 @@ export default function Factly({
       ))}
     </div>
   );
-  const top = (title: string, goBack = false, extra?: ReactNode) => (
+  const top = (title: ReactNode, goBack = false, extra?: ReactNode) => (
     <div className="top">
       {goBack && (
         <button aria-label="Back" className="icon" onClick={back}>
@@ -969,7 +989,13 @@ export default function Factly({
     if (view === "topic" && topicList.includes(id))
       return (
         <>
-          {top(topics[id] + " " + id, true)}
+          {top(
+            <span className="topicTitle">
+              <TopicInk name={id} size={32} />
+              {id}
+            </span>,
+            true,
+          )}
           {listing(posts.filter((p) => p.topic === id))}
         </>
       );
@@ -1159,6 +1185,9 @@ export default function Factly({
           </button>
         </>
       )}
+      <button onClick={() => open("appearance")}>
+        <Palette /> Customize
+      </button>
       <button onClick={editInterests}>
         <SlidersHorizontal />
         Interest quiz
@@ -1327,7 +1356,7 @@ export default function Factly({
                   <option value="">All topics</option>
                   {topicList.map((t) => (
                     <option value={t} key={t}>
-                      {topics[t]} {t}
+                      {t}
                     </option>
                   ))}
                 </select>
@@ -1504,185 +1533,232 @@ export default function Factly({
   ));
   if (quizActive)
     return (
-      <Interests
-        current={interests}
-        save={saveInterests}
-        cancel={() => {
-          if (interests === null) void saveInterests([]);
-          else {
-            setRetake(false);
-            setError("");
-          }
-        }}
-        error={error}
-        expired={popup?.type === "sign"}
-        busy={busy}
-        posts={posts}
-      />
+      <Edition value={look}>
+        <Interests
+          current={interests}
+          save={saveInterests}
+          cancel={() => {
+            if (interests === null) void saveInterests([]);
+            else {
+              setRetake(false);
+              setError("");
+            }
+          }}
+          error={error}
+          expired={popup?.type === "sign"}
+          busy={busy}
+          posts={posts}
+        />
+      </Edition>
     );
   return (
-    <div className="shell">
-      <aside className="left">
-        <Brand />
-        <nav>
-          {navigation}
-          <button
-            aria-label="Surprise me"
-            title="Surprise me"
-            className="navItem surprise"
-            onClick={random}
-          >
-            <span>
-              <Dices />
-            </span>
-            Surprise me
-          </button>
-        </nav>
-        <button
-          aria-label="Post a fact"
-          title="Post a fact"
-          className="primary create"
-          onClick={() => auth("submit")}
-        >
-          <Plus strokeWidth={2.5} />
-          Post a fact
-        </button>
-        <footer>
-          {data.editor && (
-            <a
-              className="subnav"
-              href="/dashboard"
-              aria-label="Owner dashboard"
-              title="Owner dashboard"
-            >
-              <ChartNoAxesCombined />
-              Dashboard
-            </a>
-          )}
-          {data.editor && (
+    <Edition value={look}>
+      <div className="shell">
+        <aside className="left">
+          <Brand />
+          <nav>
+            {navigation}
             <button
-              aria-label="Review queue"
-              title="Review queue"
-              className="subnav"
-              onClick={() => go("review")}
+              aria-label="Surprise me"
+              title="Surprise me"
+              className="navItem surprise"
+              onClick={random}
             >
-              <ShieldCheck />
-              Review queue {needsReview.length + data.challenges.length || ""}
-            </button>
-          )}
-          <button
-            aria-label="Get the app"
-            title="Get the app"
-            className="subnav"
-            onClick={() => open("install")}
-          >
-            <Smartphone />
-            Get the app
-          </button>
-          {me ? (
-            <button
-              aria-label="Account menu"
-              title="Account menu"
-              className="personRow bottom"
-              onClick={() => open("account")}
-            >
-              <Avatar person={me} size={40} />
-              <span className="personName">
-                <strong>{me.name}</strong>
-                <span className="muted">@{me.handle}</span>
+              <span>
+                <Dices />
               </span>
-              <Ellipsis size={20} />
+              Surprise me
             </button>
-          ) : (
-            <a className="outline bottom" href={signIn} target="_top">
-              Sign in
-            </a>
-          )}
-        </footer>
-      </aside>
-      <div className="mobileTop">
-        <button
-          className="icon"
-          aria-label="Account menu"
-          onClick={() => open("menu")}
-        >
-          <Menu />
-        </button>
-        <Brand />
-        <button
-          aria-label="Daily quiz"
-          className="icon"
-          onClick={() => open("quiz")}
-        >
-          <ZapIcon size={22} />
-        </button>
-      </div>
-      <main>{content()}</main>
-      <aside className="right">
-        {search}
-        {quiz}
-        <section className="box block">
-          <h2>Explore topics</h2>
-          <div className="tags">{topicList.map(topicButton)}</div>
-        </section>
-        {recommended.length > 0 && (
-          <section className="box block suggestions">
-            <h2>Who to follow</h2>
-            {[...recommended]
-              .sort(
-                (a, b) =>
-                  Number(favorites.has(b.id)) - Number(favorites.has(a.id)) ||
-                  Number(
-                    ["editorial4", "editorial3", "editorial5"].includes(b.id),
-                  ) -
-                    Number(
-                      ["editorial4", "editorial3", "editorial5"].includes(a.id),
-                    ),
-              )
-              .slice(0, 3)
-              .map((u) => personRow(u))}
-            <button className="textLink" onClick={() => go("explore/people")}>
-              Show more
+            <button
+              className="navItem customize"
+              title="Customize"
+              aria-label="Customize"
+              onClick={() => open("appearance")}
+            >
+              <span>
+                <Palette />
+              </span>
+              Customize
+              <i aria-hidden="true" className="inkSamples" />
             </button>
+          </nav>
+          <button
+            aria-label="Post a fact"
+            title="Post a fact"
+            className="primary create"
+            onClick={() => auth("submit")}
+          >
+            <Plus strokeWidth={2.5} />
+            Post a fact
+          </button>
+          <footer>
+            {data.editor && (
+              <a
+                className="subnav"
+                href="/dashboard"
+                aria-label="Owner dashboard"
+                title="Owner dashboard"
+              >
+                <ChartNoAxesCombined />
+                Dashboard
+              </a>
+            )}
+            {data.editor && (
+              <button
+                aria-label="Review queue"
+                title="Review queue"
+                className="subnav"
+                onClick={() => go("review")}
+              >
+                <ShieldCheck />
+                Review queue {needsReview.length + data.challenges.length || ""}
+              </button>
+            )}
+            <button
+              aria-label="Get the app"
+              title="Get the app"
+              className="subnav"
+              onClick={() => open("install")}
+            >
+              <Smartphone />
+              Get the app
+            </button>
+            {me ? (
+              <button
+                aria-label="Account menu"
+                title="Account menu"
+                className="personRow bottom"
+                onClick={() => open("account")}
+              >
+                <Avatar person={me} size={40} />
+                <span className="personName">
+                  <strong>{me.name}</strong>
+                  <span className="muted">@{me.handle}</span>
+                </span>
+                <Ellipsis size={20} />
+              </button>
+            ) : (
+              <a className="outline bottom" href={signIn} target="_top">
+                Sign in
+              </a>
+            )}
+          </footer>
+        </aside>
+        <div className="mobileTop">
+          <button
+            className="icon"
+            aria-label="Account menu"
+            onClick={() => open("menu")}
+          >
+            <Menu />
+          </button>
+          <Brand />
+          <div className="mobileTools">
+            <button
+              className="icon"
+              title="Customize"
+              aria-label="Customize"
+              onClick={() => open("appearance")}
+            >
+              <Palette size={22} />
+            </button>
+            <button
+              aria-label="Daily quiz"
+              className="icon"
+              onClick={() => open("quiz")}
+            >
+              <ZapIcon size={22} />
+            </button>
+          </div>
+        </div>
+        <main>{content()}</main>
+        <aside className="right">
+          {search}
+          {quiz}
+          <section className="box block">
+            <h2>Explore topics</h2>
+            <div className="tags">{topicList.map(topicButton)}</div>
           </section>
-        )}
-        <div className="footlinks">
-          <button onClick={() => open("about")}>About Factly</button>
-          <span>·</span>
-          <button onClick={() => open("install")}>Get the app</button>
-        </div>
-      </aside>
-      <nav className="dock">
-        {navigation.slice(0, 3)}
-        <button
-          className="primary postMobile"
-          aria-label="Post a fact"
-          onClick={() => auth("submit")}
-        >
-          <Plus size={26} />
-        </button>
-        {navigation.slice(3, 6)}
-      </nav>
-      {popup && (
-        <Modal
-          key={popup.type}
-          title={titles[popup.type] || popup.post?.photo?.alt || "Factly"}
-          close={close}
-          wide={popup.type === "photo"}
-        >
-          {modal(popup)}
-          {error && (
-            <div className="error" role="alert">
-              {error}
-            </div>
+          {recommended.length > 0 && (
+            <section className="box block suggestions">
+              <h2>Who to follow</h2>
+              {[...recommended]
+                .sort(
+                  (a, b) =>
+                    Number(favorites.has(b.id)) - Number(favorites.has(a.id)) ||
+                    Number(
+                      ["editorial4", "editorial3", "editorial5"].includes(b.id),
+                    ) -
+                      Number(
+                        ["editorial4", "editorial3", "editorial5"].includes(
+                          a.id,
+                        ),
+                      ),
+                )
+                .slice(0, 3)
+                .map((u) => personRow(u))}
+              <button className="textLink" onClick={() => go("explore/people")}>
+                Show more
+              </button>
+            </section>
           )}
-        </Modal>
-      )}
-      {toast && !popup && (
-        <div className="toast" role="status">
-          {toast}
-        </div>
-      )}
-    </div>
+          <div className="footlinks">
+            <button onClick={() => open("about")}>About Factly</button>
+            <span>·</span>
+            <button onClick={() => open("install")}>Get the app</button>
+          </div>
+        </aside>
+        <nav className="dock">
+          {navigation.slice(0, 3)}
+          <button
+            className="primary postMobile"
+            aria-label="Post a fact"
+            onClick={() => auth("submit")}
+          >
+            <Plus size={26} />
+          </button>
+          {navigation.slice(3, 6)}
+        </nav>
+        {popup?.type === "appearance" ? (
+          <Customizer
+            value={look}
+            onChange={(appearance) => pop({ type: "appearance", appearance })}
+            busy={busy}
+            error={error}
+            onClose={close}
+            onSave={async () => {
+              if (
+                await send(
+                  { kind: "appearance", appearance: look },
+                  "Your look is saved",
+                )
+              )
+                close();
+            }}
+          />
+        ) : (
+          popup && (
+            <Modal
+              key={popup.type}
+              title={titles[popup.type] || popup.post?.photo?.alt || "Factly"}
+              close={close}
+              wide={popup.type === "photo"}
+            >
+              {modal(popup)}
+              {error && (
+                <div className="error" role="alert">
+                  {error}
+                </div>
+              )}
+            </Modal>
+          )
+        )}
+        {toast && !popup && (
+          <div className="toast" role="status">
+            {toast}
+          </div>
+        )}
+      </div>
+    </Edition>
   );
 }

@@ -8,13 +8,19 @@ After signup, the interest quiz opens on a first visit to Home. The first step c
 
 Signed-in preferences are private to the account and sync across devices. Skipping saves an empty list. The question itself is only used to lead the current feed. Quiz photo credits are in `public/interests/credits.json`.
 
+## Appearance
+
+Open **Customize** in the sidebar or account menu, or tap the palette on a phone. Preview paper color, ink, pattern, reading font, text size, spacing and photo layout. **Save changes** stores these on the signed-in account. Close the editor to discard a preview. **Reset** previews the original look and takes effect after saving. Opening a fact always shows its full photo.
+
+Only the current member receives their settings. The server validates each option against `app/appearance/settings.ts`. Members without saved settings start with ivory paper and poppy ink.
+
 ## Accounts and review
 
 The signup page is public. Visitors authenticate with ChatGPT, then choose a display name, a unique handle and an avatar. Existing automatically created profiles require confirmation once and keep their history. Only registered members can load the quiz, shared posts or the social API. The server maps the private Site identity to a random public profile ID. Bookmarks, pending submissions and returned work are private to the member, except that the reviewer can see pending submissions. Comments and bios are unverified community text.
 
 Set the secret environment variable `FACTLY_EDITOR` to the reviewer's authenticated email before publishing. The reviewer visits **Review queue**, opens the submitted link, verifies authorship, date, evidence and context, and adds a note. Publish only if the source supports the whole claim. Use **Send back** to request changes. People can suggest corrections via the menu on a fact. The reviewer can withdraw a fact and its discussion.
 
-The example posts in `app/facts.json` link to their sources and include the photo credits. The ten fictional starter profiles, reactions and comments in `app/starter.ts` illustrate a populated feed. Portrait credits are in `public/people/credits.json`. DM Sans is distributed under the SIL Open Font License included in public.
+The example posts in `app/facts.json` link to their sources and include the photo credits. The ten fictional starter profiles, reactions and comments in `app/starter.ts` illustrate a populated feed. Portrait credits are in `public/people/credits.json`. DM Sans and Fraunces are self-hosted under the SIL Open Font License. See `public/font-license.txt` and `public/fraunces-license.txt`.
 
 ## Local setup
 
@@ -30,6 +36,7 @@ node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0004_clever_deathstrike.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0005_reading_shelf.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0006_title_discussions.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0007_member_appearance.sql
 npm run dev -- --hostname 127.0.0.1
 ```
 
@@ -85,3 +92,4 @@ In a second terminal, run each test from the project folder.
 - `node tests/settings.local.cjs` plays a full game and rematch for all 36 combinations and checks privacy, scoring, sources, question variety and group discovery.
 - `node tests/books.local.cjs` checks sign-in, shelf isolation, validation, status changes and removal.
 - `node tests/discussions.local.cjs` checks member access, separate book and movie threads, replies, spoiler handling, likes, notifications and moderation.
+- `node tests/appearance.local.cjs` checks defaults, access, persistence, privacy across accounts, invalid choices and reset.

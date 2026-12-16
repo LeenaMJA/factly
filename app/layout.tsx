@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./appearance/edition.css";
+import "./appearance/editor.css";
 
 export const metadata: Metadata = {
   title: "Factly • Fun facts, checked",
@@ -26,7 +28,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#ffffff",
+  themeColor: "#faf8f0",
 };
 export default function RootLayout({
   children,

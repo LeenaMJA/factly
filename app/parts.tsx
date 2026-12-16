@@ -52,7 +52,7 @@ export function Brand() {
   return (
     <a className="brand" href="#home">
       <img src="/favicon.svg" alt="" width="44" height="44" />
-      Factly
+      <span>Factly</span>
     </a>
   );
 }
@@ -162,7 +162,7 @@ export function Quiz({
         <Zap className="zap" size={18} fill="currentColor" />
         Daily quiz
       </div>
-      <img className="bulb" alt="" src="/bulb.svg" />
+      <img className="bulb" alt="" src="/quiz-bird.svg" />
       <p>{prompt}</p>
       {!answer ? (
         <div className="choices">
@@ -241,9 +241,9 @@ export function Compose({
             <option value="" disabled>
               Choose a topic
             </option>
-            {Object.entries(topics).map(([t, i]) => (
+            {Object.keys(topics).map((t) => (
               <option key={t} value={t}>
-                {i} {t}
+                {t}
               </option>
             ))}
           </select>

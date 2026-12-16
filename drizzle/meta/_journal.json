@@ -50,6 +50,13 @@
       "when": 1797408705384,
       "tag": "0006_title_discussions",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797409796825,
+      "tag": "0007_member_appearance",
+      "breakpoints": true
     }
   ]
 }

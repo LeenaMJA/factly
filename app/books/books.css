@@ -1,18 +1,19 @@
 .bk-tools {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 .bk-tools .tabs {
-  padding-left: 5px;
-  border-bottom: 1px solid var(--line);
+  padding-left: 4px;
+  border-bottom: 1px solid var(--ink);
 }
 .bk-card {
   display: grid;
-  grid-template-columns: 114px minmax(0, 1fr) auto;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr auto;
-  column-gap: 20px;
+  column-gap: 24px;
   row-gap: 10px;
-  padding: 21px;
+  padding: 22px;
   align-items: start;
 }
 .bk-cover {
@@ -35,24 +36,36 @@
     #ffffff0c 94%,
     #0001
   );
-  border-radius: 3px 7px 7px 3px;
+  border-radius: 2px 4px 4px 2px;
   box-shadow:
     0 2px #e4dfd8,
     0 3px #fbf5e6,
     0 4px #0004,
-    0 8px 12px -3px #25204335;
-  margin-bottom: 5px;
+    0 7px 8px -4px #2818094d;
+  margin: 3px 0 5px;
   font-family: Georgia, "Times New Roman", serif;
   text-align: center;
   container-type: inline-size;
+  transform: rotate(-2deg);
+}
+.bk-card:nth-of-type(even) .bk-cover {
+  transform: rotate(1.5deg);
 }
 .bk-cover:before {
   position: absolute;
   content: "";
   inset: 5% 7% 5% 11%;
   border: 1px solid currentColor;
-  opacity: 0.52;
-  border-radius: 14px 2px;
+  opacity: 0.67;
+  border-radius: 11px 2px;
+}
+.bk-card:nth-of-type(3n + 2) .bk-cover:before {
+  border-radius: 30% / 16%;
+}
+.bk-card:nth-of-type(3n) .bk-cover:before {
+  border-block: 3px double;
+  border-inline: none;
+  border-radius: 0;
 }
 .bk-cover strong {
   font-weight: 500;
@@ -76,14 +89,16 @@
 }
 .bk-genre {
   color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  margin-bottom: 3px;
+  font: 600 0.73rem/1.35 var(--label);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
 }
-.bk-card h2 {
-  line-height: 1.15;
-  font-size: 1.28rem;
+.edition .bk-card h2 {
+  line-height: 1.12;
+  font-size: 1.5rem;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .bk-card header p {
   color: var(--grey);
@@ -93,7 +108,7 @@
 .bk-save {
   margin: -6px -6px 0 -14px;
 }
-.bk-save[aria-pressed="true"] {
+.edition .bk-save[aria-pressed="true"] {
   color: var(--accent);
   background: var(--soft);
 }
@@ -102,9 +117,8 @@
   grid-column: 2/-1;
 }
 .bk-fact {
-  font-size: 1rem;
-  line-height: 1.43;
-  color: #38344b;
+  font: 400 var(--text-size)/1.5 var(--reading);
+  color: var(--ink);
 }
 .bk-links,
 .bk-links a,
@@ -117,6 +131,8 @@
 .bk-links {
   justify-content: space-between;
   flex-wrap: wrap;
+  padding-top: 7px;
+  border-top: 1px dashed var(--line);
 }
 .bk-links a {
   font-size: 0.94rem;
@@ -129,12 +145,12 @@
 .bk-error button {
   text-decoration: underline;
 }
-.bk-links select {
+.edition .bk-links select {
   appearance: auto;
   font-size: 0.875rem;
   width: auto;
   max-width: 100%;
-  border-radius: 18px;
+  border-radius: 4px;
   margin: 0;
   font-weight: 620;
   padding: 7px 10px;
@@ -152,20 +168,25 @@
   gap: 12px;
 }
 .bk-empty svg {
-  color: var(--purple);
+  color: var(--accent);
 }
 .bk-error {
   position: sticky;
   bottom: 80px;
   top: 16px;
   z-index: 1;
-  border-radius: 14px;
+  border-radius: 6px;
+  border-inline-start: 3px solid var(--accent);
   padding: 14px;
-  background: #ffeeee;
-  color: #8c253a;
+  background: var(--soft);
+  color: var(--ink);
 }
 .bk-source {
   text-align: center;
+}
+[data-spacing="compact"] .bk-card {
+  padding-block: 13px;
+  row-gap: 7px;
 }
 @media (max-width: 560px) {
   .bk-card {
@@ -173,9 +194,8 @@
     gap: 14px;
     padding: 16px;
   }
-  .bk-card h2 {
-    font-size: 1.14rem;
-    overflow-wrap: anywhere;
+  .edition .bk-card h2 {
+    font-size: 1.27rem;
   }
   .bk-cover {
     grid-row: 1;
@@ -188,7 +208,7 @@
   .bk-links {
     grid-column: 1/-1;
   }
-  .bk-links select {
+  .edition .bk-links select {
     font-size: 1rem;
   }
   .bk-tools input[type="search"] {
@@ -201,10 +221,10 @@
     grid-template-columns: 65px minmax(0, 1fr) auto;
     column-gap: 12px;
   }
-  .bk-card h2 {
-    font-size: 1.07rem;
+  .edition .bk-card h2 {
+    font-size: 1.12rem;
   }
-  .bk-links select {
+  .edition .bk-links select {
     padding: 6px;
     font-size: 0.93rem;
   }

@@ -24,7 +24,7 @@ import {
   X,
   BookOpen,
 } from "lucide-react";
-import { topics } from "../model";
+import TopicInk from "../TopicInk";
 import {
   triviaTopics,
   difficulties,
@@ -45,11 +45,99 @@ type Props = {
   presetBooks?: boolean;
   go: (path: string) => void;
 };
-const topicIcons: Record<string, string> = {
-  ...topics,
-  Mixed: "🎲",
-  Books: "📚",
-};
+function TriviaInk({ name }: { name: string }) {
+  if (name !== "Mixed" && name !== "Books")
+    return <TopicInk name={name} size={24} />;
+  return (
+    <svg
+      aria-hidden="true"
+      width="24"
+      height="24"
+      viewBox="0 0 40 40"
+      stroke="currentColor"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      fill="none"
+    >
+      <g strokeWidth="2.4">
+        {name === "Mixed" ? (
+          <>
+            <path d="m4 11 15-8 16 7 .6 18L20 37 4.5 29ZM4 11l16 8 15-9M20 19v18" />
+            <g fill="currentColor" stroke="none">
+              <ellipse cx="19" cy="10.6" rx="3.4" ry="2.1" />
+              <path
+                d="m35 10 .6 18L20 37V19Z M23 20a2 2.4 30 1 0 4 0 2 2.4 30 1 0-4 0 M29 25a2 2.4 30 1 0 4 0 2 2.4 30 1 0-4 0"
+                fillRule="evenodd"
+              />
+              <ellipse cx="9" cy="18.5" rx="1.9" ry="2.4" />
+              <ellipse cx="12.2" cy="23.3" rx="1.9" ry="2.4" />
+              <ellipse cx="15.3" cy="28.6" rx="1.9" ry="2.4" />
+            </g>
+          </>
+        ) : (
+          <>
+            <path d="M20 12Q14 5 5 6v22q9-.5 15 6 6-6 15-6V6q-9-.3-15 6v22ZM9 12l6 2.5M9 17l4 1.8" />
+            <path
+              fill="currentColor"
+              stroke="none"
+              d="M2 11H5v17q11 .4 15 6Q9 31 1 33Zm36 1h-3v16q-9 0-15 6 11-3 19-1ZM26 9l5-2v14l-3-2-3 4Z"
+            />
+          </>
+        )}
+      </g>
+    </svg>
+  );
+}
+
+function TrophyPrint() {
+  return (
+    <svg
+      className="tr-print"
+      aria-hidden="true"
+      viewBox="0 0 188 162"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <g strokeWidth="2">
+        <path d="M45 147q19-1 42 0m13 0 45 .5m-29 4-55 .4m-30-5 6 .2m113 .1h10M80 157h25" />
+        <g fill="currentColor" stroke="none">
+          <path d="M13 48q2 10 9 11-8 1-9 12Q11 61 4 60q8-2 9-12Zm156-27q1 11 11 12-9 1-11 12-2-11-10-12 9-3 10-12ZM34 123q2 9 9 10-7 1-9 9-1-8-8-9 7-1 8-10Z" />
+          <path d="M77 139C31 125 21 92 22 75q2 22 12 31-1-10 5-19 5 11-2 23l9 9q-4-10 0-18 8 7 5 21l11 6q-7-9-4-16 8 4 9 19ZM32 107Q18 101 12 88q15 1 20 19m13 13q-15-1-26-12 15-1 26 12Zm14 10q-9 4-18-5 12-3 18 5Z" />
+          <path d="M108 140q27-8 39-25 13-19 16-39-6 40-25 51l-12 7Zm27-14q1-15-6-20-3 11 6 20Zm13-14q4-15-3-23-6 15 3 23Zm10-15q2-16-3-23-7 12 3 23Zm-20 29q12 4 26-9-14-2-26 9Zm14-14q20-5 22-18-13 1-22 18Zm8-21q17-8 16-25-14 7-16 25Z" />
+        </g>
+        <path
+          stroke="var(--accent)"
+          strokeWidth="3"
+          d="M62 20l-6-9m17 5-2-7m54 11 6-9m-17 4 1-9M23 27l7 4m128 103 9 1M91 15V3"
+        />
+        <g stroke="#20211c" fill="var(--sun)" strokeWidth="2.7">
+          <path d="M60 40q-30-16-30 5 1 25 39 39l-4-10Q37 60 39 44q1-7 21 5ZM127 39q31-15 30 7-3 22-41 39l6-11q27-16 26-30-1-8-22 5Z" />
+          <path d="M87 91q2 32-15 35l-1 6h44l-.5-6q-17-4-14-35Z" />
+          <path d="M51 31q4 65 43 66 36-1 42-66Z" />
+          <path d="M49 25q43 3 88 0l-.5 9q-42 3-87 0Z" />
+          <path d="M67 130q25-1 53 0l2 11H65Z" />
+          <path d="M60 142q40-2 68 0" strokeWidth="5" />
+          <path
+            strokeWidth="1.4"
+            d="M76 124h34M61 39q28 3 66 .4M63 44l2 10m2-10 1 6m17 35q8 4 17 1M77 135l-1 3m5-3-1 3m5-3-1 3M55 29l8 .5m5 .5 5 .2"
+          />
+          <path
+            fill="#20211c"
+            stroke="none"
+            d="M93 45l6 12 13 1-10 10 2 14-11-7-12 7 2-14-10-10 14-1ZM128 37q-8 52-43 57 40 9 49-57ZM95 98q-3 18 6 25h7q-8-9-8-26ZM106 130l1 10h12l-1-10Z"
+          />
+        </g>
+        <path
+          stroke="#20211c"
+          strokeWidth="1.7"
+          d="m117 48 5-4m-6 10 6-6m-7 12 5-5m-5 10 3-3m-9 13 4-4"
+        />
+      </g>
+    </svg>
+  );
+}
 function summary(s: Settings) {
   return (
     (s.topic === "Mixed" ? "Mixed topics" : s.topic) +
@@ -68,7 +156,7 @@ function Picker<T extends string>({
   choices: readonly T[];
   value: T;
   onPick: (v: T) => void;
-  icons?: Record<string, string>;
+  icons?: boolean;
 }) {
   return (
     <fieldset className="tr-picker">
@@ -83,7 +171,7 @@ function Picker<T extends string>({
               checked={value === choice}
               onChange={() => onPick(choice)}
             />
-            {icons && <span aria-hidden="true">{icons[choice]}</span>}
+            {icons && <TriviaInk name={choice} />}
             {choice}
           </label>
         ))}
@@ -239,7 +327,7 @@ function Match({
     <section className="box tr-panel tr-match">
       <div className="tr-info">
         <span>
-          {topicIcons[q.topic]} {q.topic}
+          <TriviaInk name={q.topic} /> {q.topic}
           {q.difficulty && " · " + q.difficulty}
         </span>
         <span>
@@ -559,11 +647,11 @@ export default function Trivia({ me, roomId, invite, presetBooks, go }: Props) {
                               " points."
                             : "That’s all five. Ready for a rematch?"}
                     </p>
-                    <img src="/trivia-trophy.svg" alt="" />
+                    <TrophyPrint />
                   </section>
                   <section className="box tr-panel tr-ready">
                     <div className="tr-rules">
-                      <span aria-hidden="true">{topicIcons[r.topic]}</span>
+                      <TriviaInk name={r.topic} />
                       {summary(r)}
                     </div>
                     <Share code={r.code} />
@@ -658,7 +746,7 @@ export default function Trivia({ me, roomId, invite, presetBooks, go }: Props) {
                     <Picker
                       title="Topic"
                       choices={triviaTopics}
-                      icons={topicIcons}
+                      icons
                       value={topic}
                       onPick={setTopic}
                     />
@@ -723,7 +811,7 @@ export default function Trivia({ me, roomId, invite, presetBooks, go }: Props) {
                   Pick a topic and difficulty. Play five questions with friends
                   and see the source for every answer.
                 </p>
-                <img src="/trivia-trophy.svg" alt="" />
+                <TrophyPrint />
                 <div className="tr-buttons">
                   <button
                     className="primary"

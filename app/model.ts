@@ -1,3 +1,5 @@
+import type { Appearance } from "./appearance/settings";
+
 export const topics: Record<string, string> = {
   Space: "🪐",
   Animals: "🐾",
@@ -52,6 +54,7 @@ export type Feed = {
   me: string;
   editor: boolean;
   interests: string[] | null;
+  appearance: Appearance;
   seen: number;
   people: Person[];
   posts: Fact[];

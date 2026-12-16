@@ -1,160 +1,164 @@
 .joinPage {
-  background: #fbfaff;
   min-height: 100svh;
-  padding: max(28px, env(safe-area-inset-top)) 6%
-    max(40px, env(safe-area-inset-bottom));
+  padding: max(24px, env(safe-area-inset-top)) 6%
+    max(32px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
 }
-.joinPage .joinBar {
+.joinBar {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink);
 }
 .joinBar > div:last-child {
   display: flex;
-  gap: 15px;
+  gap: 16px;
   align-items: center;
-  font-size: 0.95rem;
-  color: #666278;
+  font-size: 0.94rem;
+  color: var(--grey);
 }
 .joinBar .outline {
   color: var(--ink);
   font-size: 0.96rem;
   min-height: 40px;
-  padding: 0 22px;
+  padding: 0 23px;
 }
 .joinBar .textLink {
   align-self: center;
 }
 main.joinMain {
   display: grid;
-  grid-template-columns: 0.94fr 1.18fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   width: 100%;
   max-width: 1130px;
-  gap: 8%;
-  padding: 65px 0 80px;
+  gap: 6%;
+  padding: 46px 0;
   margin: auto;
   align-items: center;
 }
-.joinIntro h1 {
-  font-size: clamp(4.2rem, 6.8vw, 6.35rem);
-  line-height: 0.99;
-  letter-spacing: -0.075em;
-  font-weight: 825;
+.joinPage .joinIntro h1 {
+  font: 680 clamp(3.6rem, 7.3vw, 6.5rem) / 0.97 var(--display);
+  letter-spacing: -0.018em;
+  word-spacing: 0.06em;
 }
-.joinIntro h1 em {
-  color: var(--purple);
-  font-style: normal;
-  position: relative;
-}
-.joinIntro h1 svg {
-  position: absolute;
-  left: 2%;
-  width: 95%;
-  bottom: -4%;
-  height: 16%;
+.joinPage .joinIntro h1 em {
+  color: var(--accent);
+  font-weight: 570;
+  letter-spacing: -0.022em;
 }
 .joinIntro p {
-  margin: 34px 0;
-  max-width: 415px;
-  font-size: clamp(1.04rem, 1.43vw, 1.21rem);
+  margin: 28px 0;
+  max-width: 413px;
+  font-size: clamp(1.06rem, 1.46vw, 1.2rem);
   line-height: 1.53;
-  color: #5b586c;
-  letter-spacing: -0.017em;
+  letter-spacing: -0.013em;
+  text-wrap: balance;
 }
 .joinIntro .primary,
 .joinForm .primary {
   min-height: 54px;
-  padding: 0 34px;
   font-size: 1.07rem;
-  font-weight: 680;
-  box-shadow: 0 4px 10px #5328d420;
+}
+.joinIntro .primary {
+  gap: 20px;
+  padding-inline: 28px;
+  border: 1px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 .joinIntro small {
   display: block;
-  margin: 14px 0 0 4px;
-  font-size: 0.9rem;
+  margin: 11px 0 0 2px;
 }
+.tryFactly {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 670;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+  padding-block: 8px;
+}
+.tryFactly svg,
+.tryFactly:hover,
+.waveCredit:hover {
+  color: var(--accent);
+}
+
+/* Two loose sheets and the quiz bird perched on the edge of the print. */
 .joinArt {
-  display: flex;
-  gap: 3.2%;
-  transform: rotate(4deg);
   position: relative;
-  width: 98%;
-  margin: 0 auto;
-  pointer-events: none;
+  width: 93%;
+  margin: 18% auto 0;
+  padding: 3.2% 3.2% 0;
+  transform: rotate(3deg);
 }
-.joinArt > div {
-  display: flex;
-  flex-direction: column;
-  width: 48.4%;
-  gap: 3.25%;
-  aspect-ratio: 0.48;
+.joinArt::before,
+.joinArt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  z-index: -1;
 }
-.joinArt > div:first-child {
-  transform: translateY(4%);
+.joinArt::before {
+  transform: rotate(-8deg);
+  background: var(--sun);
+  box-shadow: 2px 3px 0 var(--ink);
+  z-index: -2;
 }
-.joinArt > div:nth-child(2) {
-  transform: translateY(-4%);
+.joinBird {
+  width: 21%;
+  position: absolute;
+  right: 8%;
+  bottom: 99%;
 }
-.joinArt > div > img,
-.joinArt > div > span {
-  display: grid;
-  place-items: center;
-  object-fit: cover;
+.joinWave {
   width: 100%;
-  height: 58%;
-  border-radius: clamp(23px, 3vw, 45px);
-  overflow: hidden;
+  aspect-ratio: 3859 / 2594;
+  outline: 1px solid var(--ink);
 }
-.joinArt > div > span,
-.joinArt > div:first-child img:nth-child(2) {
-  height: 38.75%;
+.joinArt figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 3.3% 0;
+  font: 600 clamp(0.67rem, 1vw, 0.85rem) / 1 var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
-.joinArt > div > span {
-  background: #e3daff;
+.joinArt figcaption span:first-child {
+  color: var(--accent);
 }
-.joinArt > div > span img {
-  width: 72%;
-  height: 92%;
-  object-fit: contain;
-  transform: rotate(-11deg);
+.joinArt figcaption span:last-child {
+  margin-left: auto;
 }
-.joinArt > div:nth-child(2) > img {
-  object-position: 50% 40%;
+.joinArt figcaption em {
+  font: italic 560 1.45em / 1.1 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: none;
 }
-.joinArt .gleam {
-  position: absolute;
-  width: 18%;
-  left: 42%;
-  top: 42%;
-  transform: rotate(9deg);
-  stroke-width: 4;
-}
-.joinArt .rays {
-  position: absolute;
-  width: 10%;
-  left: -9%;
-  top: -5%;
-  color: var(--purple);
-  stroke-width: 6;
-}
+
 .joinForm {
-  max-width: 420px;
+  max-width: 425px;
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
-.joinForm h1 {
-  font-size: clamp(1.98rem, 3vw, 2.45rem);
-  font-weight: 790;
+.joinPage .joinForm h1 {
+  font-size: clamp(2rem, 3.3vw, 2.67rem);
+  font-weight: 660;
   line-height: 1.14;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.034em;
 }
 .joinForm > p:first-of-type {
   margin-top: -6px;
@@ -166,29 +170,35 @@ main.joinMain {
   min-width: 0;
   border: 0;
 }
-.joinForm legend {
-  font-size: 0.953rem;
-  font-weight: 640;
+.joinForm legend,
+.joinForm label {
+  font-weight: 680;
+  font-size: 0.96rem;
 }
 .joinForm .picks button {
   position: relative;
-  background: #efedf7;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 44px;
+}
+.joinForm .picks button:hover {
+  border-color: var(--ink);
 }
 .joinForm .picks button[aria-pressed="true"] {
-  background: #ede7ff;
+  background: var(--soft);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .joinForm .picks svg {
   position: absolute;
-  top: -3px;
-  right: -3px;
-  background: var(--purple);
-  color: #fff;
+  top: -4px;
+  right: -4px;
+  background: var(--accent);
+  color: var(--on-accent);
   border-radius: 50%;
   padding: 2px;
   stroke-width: 3.2;
-}
-.joinForm label input:not([type="checkbox"]) {
-  background: #fff;
 }
 .joinForm small {
   margin-top: -10px;
@@ -199,180 +209,58 @@ main.joinMain {
 .joinForm p.error {
   margin: 0;
 }
-@media (max-width: 880px) {
-  .joinIntro h1 {
-    font-size: clamp(3.3rem, 7vw, 4.2rem);
-  }
-  .registerPage .joinArt {
-    display: none;
-  }
-  .registerPage .joinMain {
-    display: flex;
-    padding-top: 42px;
-    justify-content: center;
-  }
-}
-@media (max-width: 700px) {
-  .joinPage {
-    padding: calc(17px + env(safe-area-inset-top)) 6%
-      max(23px, env(safe-area-inset-bottom));
-  }
-  .joinBar .brand {
-    font-size: 1.61rem;
-    gap: 5px;
-  }
-  .joinBar .brand img {
-    width: 35px;
-    height: 35px;
-  }
-  .joinBar > div:last-child span {
-    display: none;
-  }
-  .joinBar .outline {
-    font-size: 0.9rem;
-    min-height: 37px;
-    padding: 0 20px;
-  }
-  main.joinMain {
-    display: flex;
-    flex-direction: column-reverse;
-    max-width: 465px;
-    padding: 40px 0 22px;
-    gap: 35px;
-  }
-  .joinArt {
-    width: min(84%, 36svh, 335px);
-  }
-  .joinArt > div {
-    aspect-ratio: 0.565;
-  }
-  .joinArt > div > img,
-  .joinArt > div > span {
-    border-radius: 22px;
-  }
-  .joinArt .rays {
-    width: 11%;
-  }
-  .joinIntro {
-    text-align: center;
-  }
-  .joinIntro h1 {
-    font-size: clamp(2.7rem, 10.7vw, 3.25rem);
-    line-height: 1.05;
-    letter-spacing: -0.063em;
-  }
-  .joinIntro h1 br:first-of-type {
-    display: none;
-  }
-  .joinIntro p {
-    font-size: 1rem;
-    line-height: 1.43;
-    margin: 20px auto 22px;
-    max-width: 360px;
-  }
-  .joinIntro .primary {
-    width: 100%;
-    max-width: 345px;
-    min-height: 50px;
-  }
-  .joinIntro small {
-    font-size: 0.84rem;
-    margin: 11px 0 0;
-  }
-  .joinForm {
-    gap: 15px;
-  }
-  .joinForm h1 {
-    font-size: 2rem;
-  }
-  .joinForm .primary {
-    min-height: 49px;
-  }
-}
-@media (max-height: 730px) and (max-width: 700px) {
-  main.joinMain {
-    padding: 27px 0 8px;
-    gap: 28px;
-  }
-  .joinArt {
-    width: min(72%, 31svh);
-  }
-  .joinIntro h1 {
-    font-size: 2.42rem;
-  }
-  .joinIntro p {
-    margin: 16px auto;
-    font-size: 0.97rem;
-  }
-  .joinForm {
-    gap: 12px;
-  }
-}
 .joinForm small.dataNote {
   line-height: 1.45;
-  display: block;
   margin: 0;
-  max-width: 390px;
-}
-.tryFactly {
-  margin: 19px 0 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--accent);
-  font-size: 0.96rem;
-  font-weight: 720;
-  padding-block: 5px;
-}
-.tryFactly:hover,
-.waveCredit:hover {
-  text-decoration: underline;
 }
 dialog.waveQuiz {
   position: fixed;
   inset: 0;
   width: min(510px, 93vw);
   color: var(--ink);
-  background: white;
-  border: 0;
-  border-radius: 24px;
+  background: var(--white);
+  border: 1px solid var(--ink);
+  border-radius: 10px;
   padding: 0;
   max-height: 91dvh;
   overflow: auto;
-  box-shadow: 0 10px 64px #24194a30;
   margin: auto;
   text-align: left;
 }
 .waveQuiz::backdrop {
-  background: #16133099;
+  background: #191b1899;
 }
 .waveQuiz > div {
   position: relative;
-  padding: 27px;
+  padding: clamp(18px, 4vw, 28px);
 }
 .waveQuiz strong {
-  font-size: 0.91rem;
+  font: 650 0.76rem / 1.4 var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
   color: var(--accent);
 }
-.waveQuiz h2 {
-  margin: 10px 0 17px;
-  font-size: clamp(1.41rem, 4vw, 1.78rem);
+.joinPage .waveQuiz h2 {
+  margin: 12px 0 18px;
+  font-size: clamp(1.52rem, 4.5vw, 1.95rem);
+  line-height: 1.15;
 }
 .waveQuiz .closeQuiz {
   position: absolute;
-  right: 14px;
-  top: 14px;
-  padding: 8px;
+  right: 10px;
+  top: 10px;
+  padding: 10px;
   border-radius: 50%;
-  background: #f4f2fb;
+}
+.waveQuiz .closeQuiz:hover {
+  background: var(--soft);
 }
 .waveArt {
   position: relative;
 }
 .waveArt img {
   width: 100%;
-  border-radius: 14px;
-  aspect-ratio: 3859/2594;
+  aspect-ratio: 3859 / 2594;
 }
 .waveArt span {
   position: absolute;
@@ -380,21 +268,21 @@ dialog.waveQuiz {
   top: 58.7%;
   width: 14%;
   height: 18%;
-  border: 4px solid #ffdf4b;
+  border: 4px solid var(--sun);
   box-shadow:
-    0 0 0 2px #201937,
-    inset 0 0 0 2px #201937;
+    0 0 0 2px #20211c,
+    inset 0 0 0 2px #20211c;
   border-radius: 50%;
 }
 .waveQuiz p {
   margin: 15px 0 8px;
   font-size: 1rem;
-  line-height: 1.39;
+  line-height: 1.45;
   color: var(--ink);
 }
 .waveCredit {
   font-size: 0.84rem;
-  color: #615a79;
+  color: var(--grey);
   text-decoration: underline;
 }
 .waveQuiz .primary {
@@ -404,5 +292,113 @@ dialog.waveQuiz {
 }
 .waveQuiz .tryFactly {
   display: flex;
-  margin: 15px auto 0;
+  margin: 13px auto 0;
+}
+@media (max-width: 880px) {
+  .registerPage .joinArt {
+    display: none;
+  }
+  .registerPage .joinMain {
+    display: flex;
+    padding-top: 34px;
+    justify-content: center;
+  }
+}
+@media (max-width: 740px) {
+  .joinPage {
+    padding: calc(14px + env(safe-area-inset-top)) 6%
+      max(18px, env(safe-area-inset-bottom));
+  }
+  .joinBar {
+    padding-bottom: 13px;
+  }
+  .joinPage .joinBar .brand {
+    font-size: 2rem;
+    align-self: center;
+    gap: 5px;
+  }
+  .joinPage .joinBar .brand img {
+    width: 36px;
+    height: 36px;
+  }
+  .joinBar > div:last-child span {
+    display: none;
+  }
+  .joinBar .outline {
+    font-size: 0.94rem;
+    padding-inline: 19px;
+  }
+  main.joinMain {
+    display: flex;
+    flex-direction: column-reverse;
+    max-width: 465px;
+    padding: 24px 0 0;
+    gap: 35px;
+  }
+  .joinArt {
+    width: min(90%, max(214px, 36svh));
+    margin-top: min(17%, max(40px, 6.8svh));
+    padding: 10px 10px 0;
+  }
+  .joinArt figcaption {
+    font-size: 0.59rem;
+    padding-block: 9px;
+  }
+  .joinIntro {
+    text-align: center;
+  }
+  .joinPage .joinIntro h1 {
+    font-size: clamp(2rem, 9.4vw, 2.95rem);
+    line-height: 1.05;
+  }
+  .joinPage .joinIntro h1 br:first-of-type {
+    display: none;
+  }
+  .joinIntro p {
+    font-size: 1rem;
+    line-height: 1.43;
+    margin: 16px auto 20px;
+    max-width: 360px;
+    text-wrap: pretty;
+  }
+  .joinIntro .primary {
+    width: 100%;
+    max-width: 345px;
+    min-height: 50px;
+  }
+  .joinIntro small {
+    font-size: 0.84rem;
+    margin: 10px 0 0;
+  }
+  .tryFactly {
+    margin-top: 9px;
+  }
+  .joinForm {
+    gap: 15px;
+  }
+  .joinForm .primary {
+    min-height: 49px;
+  }
+  .joinForm .picks {
+    gap: 6px;
+  }
+}
+@media (max-height: 730px) and (max-width: 740px) {
+  main.joinMain {
+    padding-top: 16px;
+    gap: 28px;
+  }
+  .joinArt {
+    width: max(200px, 30svh);
+    margin-top: max(37px, 5.5svh);
+  }
+  .joinArt figcaption {
+    font-size: 0.54rem;
+  }
+  .joinForm {
+    gap: 12px;
+  }
+  .joinIntro p {
+    margin: 12px auto 15px;
+  }
 }

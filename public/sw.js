@@ -1,10 +1,13 @@
 // Shared, immutable brand assets only. Never cache an account or a social response.
-const bucket = "factly-shell-v1";
+const bucket = "factly-shell-v2";
 const files = [
   "/favicon.svg",
   "/icon-192.png",
   "/icon-512.png",
   "/dm-sans.woff2",
+  "/fraunces.woff2",
+  "/fraunces-italic.woff2",
+  "/quiz-bird.svg",
   "/offline.html",
 ];
 self.addEventListener("install", (e) =>
@@ -15,7 +18,11 @@ self.addEventListener("install", (e) =>
       .then(() => self.skipWaiting()),
   ),
 );
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (e) =>
+  e.waitUntil(
+    Promise.all([caches.delete("factly-shell-v1"), self.clients.claim()]),
+  ),
+);
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin || e.request.method !== "GET") return;

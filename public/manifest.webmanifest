@@ -20,6 +20,7 @@
   "shortcuts": [
     { "name": "Trivia", "url": "/#trivia" },
     { "name": "Books", "url": "/#books" },
+    { "name": "Discussions", "url": "/#discuss" },
     { "name": "Explore", "url": "/#explore" },
     { "name": "Bookmarks", "url": "/#bookmarks" }
   ]

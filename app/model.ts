@@ -57,6 +57,12 @@ export type Feed = {
   posts: Fact[];
   actions: Activity[];
   comments: Reply[];
+  discussionAlerts: {
+    room: string;
+    message: string;
+    time: number;
+    label: string;
+  }[];
   challenges: Reply[];
   hidden: string[];
 };

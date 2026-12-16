@@ -1,4 +1,5 @@
 import {
+  type AnySQLiteColumn,
   sqliteTable,
   integer,
   text,
@@ -125,4 +126,51 @@ export const bookshelf = sqliteTable(
     status: text().notNull(),
   },
   (t) => [primaryKey({ columns: [t.user, t.book] })],
+);
+
+// An adaptation and its book get separate rooms. A normalized title key
+// determines the same room ID for concurrent creators.
+export const discussionRooms = sqliteTable("discussion_rooms", {
+  id: text().primaryKey(),
+  medium: text().notNull(),
+  title: text().notNull(),
+  search: text().notNull(),
+});
+export const discussionMessages = sqliteTable(
+  "discussion_messages",
+  {
+    id: text().primaryKey(),
+    room: text()
+      .notNull()
+      .references(() => discussionRooms.id, { onDelete: "cascade" }),
+    user: text()
+      .notNull()
+      .references(() => members.id, { onDelete: "cascade" }),
+    text: text().notNull(),
+    spoiler: integer({ mode: "boolean" }).notNull().default(false),
+    replyTo: text("reply_to").references(
+      (): AnySQLiteColumn => discussionMessages.id,
+      { onDelete: "set null" },
+    ),
+    time: integer().notNull(),
+    flagged: integer(),
+  },
+  (t) => [
+    index("discussion_recent").on(t.room, t.time, t.id),
+    index("discussion_member").on(t.user, t.room),
+    index("discussion_replies").on(t.replyTo, t.time),
+    index("discussion_flags").on(t.flagged),
+  ],
+);
+export const discussionLikes = sqliteTable(
+  "discussion_likes",
+  {
+    message: text()
+      .notNull()
+      .references(() => discussionMessages.id, { onDelete: "cascade" }),
+    user: text()
+      .notNull()
+      .references(() => members.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.message, t.user] })],
 );

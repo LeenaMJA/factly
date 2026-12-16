@@ -102,6 +102,7 @@ export const sample: Feed = {
   posts: starter,
   actions: starterActions,
   comments: starterComments,
+  discussionAlerts: [],
   challenges: [],
   hidden: [],
 };

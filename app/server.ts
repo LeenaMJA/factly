@@ -128,10 +128,29 @@ export async function register(owner: string, body: Record<string, unknown>) {
     throw e;
   }
 }
+// Keep discussion text (including spoilers) out of the feed and notifications.
+async function discussionAlerts(s: Session): Promise<Feed["discussionAlerts"]> {
+  const result = await env
+    .DB!.prepare(
+      `SELECT m.room,m.id AS message,m.time,
+    u.name || ' replied to you in ' || r.title AS label
+    FROM discussion_messages p JOIN discussion_messages m ON m.reply_to=p.id
+    JOIN discussion_rooms r ON m.room=r.id JOIN members u ON u.id=m.user
+    WHERE p.user=?1 AND m.user<>?1
+    UNION ALL
+    SELECT m.room,m.id,m.flagged,'Reported message in ' || r.title
+    FROM discussion_messages m JOIN discussion_rooms r ON m.room=r.id
+    WHERE ?2=1 AND m.flagged IS NOT NULL
+    ORDER BY 3 DESC LIMIT 50`,
+    )
+    .bind(s.me, Number(s.editor))
+    .all<Feed["discussionAlerts"][number]>();
+  return result.results;
+}
 export async function readFeed(s: Session): Promise<Feed> {
   check(s.me, "Sign in first.");
   const db = getDb();
-  const [people, submissions, reactions, replies, removed, flags] =
+  const [people, submissions, reactions, replies, removed, flags, alerts] =
     await Promise.all([
       db
         .select(profileFields)
@@ -158,6 +177,7 @@ export async function readFeed(s: Session): Promise<Feed> {
       db.select().from(comments).orderBy(asc(comments.time)).all(),
       db.select().from(hidden).all(),
       s.editor ? db.select().from(challenges).all() : Promise.resolve([]),
+      discussionAlerts(s),
     ]);
   const muted = removed.map((h) => h.id);
   const activeMembers = new Set(people.map((p) => p.id));
@@ -186,6 +206,7 @@ export async function readFeed(s: Session): Promise<Feed> {
       ...replies.filter((c) => activeMembers.has(c.user)),
     ].filter((c) => published.has(c.target)),
     hidden: muted,
+    discussionAlerts: alerts,
     challenges: flags.filter((f) => activeMembers.has(f.user)),
   };
 }
@@ -250,17 +271,15 @@ export async function change(s: Session, body: Record<string, unknown>) {
       "This fact is already in review.",
     );
     await db.batch([
-      db
-        .insert(posts)
-        .values({
-          id,
-          author: user,
-          text,
-          topic,
-          url,
-          time,
-          status: "pending",
-        }),
+      db.insert(posts).values({
+        id,
+        author: user,
+        text,
+        topic,
+        url,
+        time,
+        status: "pending",
+      }),
       activity(user, "submissions", time),
     ]);
     return;

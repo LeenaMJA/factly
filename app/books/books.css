@@ -209,3 +209,12 @@
     font-size: 0.93rem;
   }
 }
+.bk-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.bk-actions a:last-child {
+  gap: 6px;
+}

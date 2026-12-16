@@ -29,6 +29,7 @@ node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0003_sudden_james_howlett.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0004_clever_deathstrike.sql
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0005_reading_shelf.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0006_title_discussions.sql
 npm run dev -- --hostname 127.0.0.1
 ```
 
@@ -64,12 +65,18 @@ The server picks five questions from the sourced library in `app/trivia/library.
 
 Open /#books to search by title, author or genre. Each entry in `app/books/catalog.ts` uses a Project Gutenberg ID to link to the edition behind its fact. The bookmark saves a title to My shelf. Each member can set a status of Want to read, Reading or Finished. Only that signed-in member can access their shelf through the app. Book choices and progress stay out of the feed and dashboard. Play book trivia opens /#trivia/new-books with Books selected.
 
+## Discussions
+
+Open /#discuss or choose Discuss on a book. Signed-in members can search discussions, start one about any book or movie and return to their own conversations under Mine. A title and its adaptation have separate discussions. Matching ignores case, apostrophes, extra spaces and common hyphens. Include the year in the title to distinguish film remakes. The prompts in `app/discuss/starters.ts` are editorial suggestions. Only real messages contribute to the counts.
+
+Discussion posts are visible to every registered member and stay separate from reviewed facts and private reading shelves. The current thread refreshes about every five seconds while visible. Signed-in readers can reveal spoiler text. Replies inherit the warning, and previews and alerts omit the hidden text. The owner can review reports under Notifications, dismiss a report or remove the message. Members can delete their own messages. Replies remain after a parent disappears. If the last message disappears, custom titles leave the directory. The dashboard includes discussion posts under comments and reactions under likes.
+
 ## Integration tests
 
 Use a disposable local database with all migrations above. Run the built worker on port 8795 with the same persistence path used for those migrations. The tests use local fixture identities.
 
 ```sh
-node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0 --port 8795
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0 --port 8795 --var FACTLY_EDITOR:qa-owner@sites.test
 ```
 
 In a second terminal, run each test from the project folder.
@@ -77,3 +84,4 @@ In a second terminal, run each test from the project folder.
 - `node tests/trivia.local.cjs` checks registration, invites, concurrent answers, host transfer and a real 30-second timeout.
 - `node tests/settings.local.cjs` plays a full game and rematch for all 36 combinations and checks privacy, scoring, sources, question variety and group discovery.
 - `node tests/books.local.cjs` checks sign-in, shelf isolation, validation, status changes and removal.
+- `node tests/discussions.local.cjs` checks member access, separate book and movie threads, replies, spoiler handling, likes, notifications and moderation.

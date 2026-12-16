@@ -1,4 +1,5 @@
 "use client";
+import Discussions from "./discuss/Discussions";
 import Books from "./books/Books";
 import Trivia from "./trivia/Trivia";
 import Interests, { personalize } from "./Interests";
@@ -15,6 +16,7 @@ import {
   Search,
   Heart,
   MessageCircle,
+  MessagesSquare,
   Repeat2,
   Share,
   Ellipsis,
@@ -71,6 +73,7 @@ const nav = [
   ["explore", "Explore", Compass],
   ["trivia", "Trivia", Trophy],
   ["books", "Books", BookOpen],
+  ["discuss", "Discussions", MessagesSquare],
   ["notifications", "Notifications", Bell],
   ["bookmarks", "Bookmarks", Bookmark],
   ["profile", "Profile", CircleUserRound],
@@ -142,6 +145,7 @@ export default function Factly({
     if (
       route !== "home" &&
       route !== "books" &&
+      !route.startsWith("discuss") &&
       !route.startsWith("invite/") &&
       !route.startsWith("trivia")
     )
@@ -620,6 +624,11 @@ export default function Factly({
     </button>
   );
   const alerts = [
+    ...(data.discussionAlerts ?? []).map((a) => ({
+      time: a.time,
+      label: a.label,
+      path: "discuss/" + a.room + "/" + a.message,
+    })),
     ...data.actions
       .filter(
         (a) =>
@@ -912,6 +921,18 @@ export default function Factly({
     );
   }
   function content() {
+    if (view === "discuss")
+      return (
+        <Discussions
+          key={data.me + route}
+          roomId={id}
+          focus={route.split("/")[2]}
+          me={me}
+          editor={data.editor}
+          go={go}
+          notify={notify}
+        />
+      );
     if (view === "books") return <Books key={data.me} />;
     if (view === "trivia" || view === "invite")
       return (
@@ -1245,14 +1266,15 @@ export default function Factly({
             </p>
             <p>
               Found a mistake? Use the three dots on a fact to suggest a
-              correction. Comments and profile bios are community contributions
-              and aren’t checked.
+              correction. Discussions, comments and profile bios are community
+              contributions and aren’t checked.
             </p>
             <p className="muted">
-              Trivia group members see each other’s names and scores.
-              Invite-only groups require a code. The owner sees your profile,
-              signup source, days active and daily counts of actions. Your
-              interests, bookmarks and reading shelf stay private.
+              Signed-in members can read discussion posts. Trivia group members
+              see each other’s names and scores. Invite-only groups require a
+              code. The owner sees your profile, signup source, days active and
+              daily counts of actions. Your interests, bookmarks and reading
+              shelf stay private.
             </p>
             <p className="muted">
               The starter collection uses fictional profiles, example reactions
@@ -1631,7 +1653,7 @@ export default function Factly({
         </div>
       </aside>
       <nav className="dock">
-        {navigation.slice(0, 2)}
+        {navigation.slice(0, 3)}
         <button
           className="primary postMobile"
           aria-label="Post a fact"
@@ -1639,7 +1661,7 @@ export default function Factly({
         >
           <Plus size={26} />
         </button>
-        {navigation.slice(2, 5)}
+        {navigation.slice(3, 6)}
       </nav>
       {popup && (
         <Modal

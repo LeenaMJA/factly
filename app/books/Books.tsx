@@ -12,6 +12,7 @@ import {
   Leaf,
   LibraryBig,
   LockKeyhole,
+  MessagesSquare,
   Paintbrush,
   Rabbit,
   Search,
@@ -214,21 +215,32 @@ export default function Books() {
               </button>
               <p className="bk-fact">{b.fact}</p>
               <div className="bk-links">
-                <a
-                  href={
-                    "https://www.gutenberg.org/cache/epub/" +
-                    b.id +
-                    "/pg" +
-                    b.id +
-                    "-images.html"
-                  }
-                  title="Read on Project Gutenberg"
-                  aria-label={"Read " + b.title + " free on Project Gutenberg"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Read free <ArrowUpRight size={17} />
-                </a>
+                <div className="bk-actions">
+                  <a
+                    href={
+                      "https://www.gutenberg.org/cache/epub/" +
+                      b.id +
+                      "/pg" +
+                      b.id +
+                      "-images.html"
+                    }
+                    title="Read on Project Gutenberg"
+                    aria-label={
+                      "Read " + b.title + " free on Project Gutenberg"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read free <ArrowUpRight size={17} />
+                  </a>
+                  <a
+                    href={"#discuss/book-" + b.id}
+                    aria-label={"Discuss " + b.title}
+                  >
+                    <MessagesSquare size={17} />
+                    Discuss
+                  </a>
+                </div>
                 {busy === b.id ? (
                   <small role="status">Saving…</small>
                 ) : (

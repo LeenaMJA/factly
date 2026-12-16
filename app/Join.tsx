@@ -59,6 +59,9 @@ export default function Join({ authenticated, previous }: Props) {
         (via === "direct" ? "" : "?via=" + via) +
         (hash === "#trivia" ||
         hash === "#books" ||
+        /^#discuss(?:\/[a-zA-Z0-9-]{1,80}(?:\/[a-zA-Z0-9-]{1,80})?)?$/.test(
+          hash,
+        ) ||
         /^#(?:fact|topic|profile|trivia|invite)\/[a-zA-Z0-9-]+$/.test(hash)
           ? hash
           : "");

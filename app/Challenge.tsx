@@ -74,7 +74,7 @@ export default function Challenge({ login }: { login: string }) {
           {reveal ? (
             <>
               <a href={login} target="_top" className="primary">
-                Join Factly with ChatGPT
+                Join Factly
               </a>
               <button onClick={share} className="tryFactly">
                 <Copy size={16} />

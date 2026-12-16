@@ -693,8 +693,8 @@ export default function Factly({
   const sign = (
     <div className="stack">
       <p>
-        Use your ChatGPT account to create a profile, follow people and
-        contribute facts. You can choose your own name and handle.
+        Create your Factly profile to follow people and share facts. Choose your
+        own display name and handle.
       </p>
       <a
         className="primary"
@@ -705,7 +705,7 @@ export default function Factly({
             : signIn
         }
       >
-        Continue with ChatGPT
+        Continue to Factly
       </a>
     </div>
   );

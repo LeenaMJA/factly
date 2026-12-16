@@ -222,7 +222,7 @@ export default function Join({ authenticated, previous }: Props) {
               favorites with people who love a good rabbit hole.
             </p>
             <a href={login} target="_top" className="primary">
-              Sign up with ChatGPT
+              Sign up for Factly
             </a>
             <small>Your email stays private.</small>
             <Challenge login={login} />

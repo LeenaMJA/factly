@@ -1,7 +1,24 @@
 export const groupLimit = 12,
   rounds = 5,
   seconds = 30;
-export type Card = {
+export const triviaTopics = [
+  "Mixed",
+  "Space",
+  "Animals",
+  "Science",
+  "History",
+  "Earth",
+  "Food",
+  "Culture",
+  "Books",
+] as const;
+export const difficulties = ["Mixed", "Easy", "Medium", "Hard"] as const;
+
+export type Settings = {
+  topic: (typeof triviaTopics)[number];
+  difficulty: (typeof difficulties)[number];
+};
+export type Card = Settings & {
   id: string;
   name: string;
   listed: boolean;
@@ -22,6 +39,7 @@ export type Question = {
   prompt: string;
   options: string[];
   topic: string;
+  difficulty?: string;
   mine: number | null;
   end: number;
   reveal: null | {
@@ -31,7 +49,7 @@ export type Question = {
     url: string;
   };
 };
-export type Room = {
+export type Room = Settings & {
   id: string;
   name: string;
   listed: boolean;

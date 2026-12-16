@@ -113,3 +113,16 @@ export const games = sqliteTable(
   },
   (t) => [index("trivia_public").on(t.listed, t.updated)],
 );
+
+// A member's reading list is separate from public posts and activity metrics.
+export const bookshelf = sqliteTable(
+  "bookshelf",
+  {
+    user: text()
+      .notNull()
+      .references(() => members.id, { onDelete: "cascade" }),
+    book: text().notNull(),
+    status: text().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.user, t.book] })],
+);

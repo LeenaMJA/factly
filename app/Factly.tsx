@@ -1,4 +1,5 @@
 "use client";
+import Books from "./books/Books";
 import Trivia from "./trivia/Trivia";
 import Interests, { personalize } from "./Interests";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -69,6 +70,7 @@ const nav = [
   ["home", "Home", House],
   ["explore", "Explore", Compass],
   ["trivia", "Trivia", Trophy],
+  ["books", "Books", BookOpen],
   ["notifications", "Notifications", Bell],
   ["bookmarks", "Bookmarks", Bookmark],
   ["profile", "Profile", CircleUserRound],
@@ -139,6 +141,7 @@ export default function Factly({
     setError("");
     if (
       route !== "home" &&
+      route !== "books" &&
       !route.startsWith("invite/") &&
       !route.startsWith("trivia")
     )
@@ -909,12 +912,14 @@ export default function Factly({
     );
   }
   function content() {
+    if (view === "books") return <Books key={data.me} />;
     if (view === "trivia" || view === "invite")
       return (
         <Trivia
           key={route}
           me={data.me}
-          roomId={view === "trivia" ? id : undefined}
+          roomId={view === "trivia" && id !== "new-books" ? id : undefined}
+          presetBooks={view === "trivia" && id === "new-books"}
           invite={view === "invite" ? id : undefined}
           go={go}
         />
@@ -1119,6 +1124,10 @@ export default function Factly({
             <CircleUserRound />
             Profile
           </button>
+          <button onClick={() => go("bookmarks")}>
+            <Bookmark />
+            Bookmarks
+          </button>
           <button onClick={random}>
             <Dices />
             Surprise me
@@ -1242,8 +1251,8 @@ export default function Factly({
             <p className="muted">
               Trivia group members see each other’s names and scores.
               Invite-only groups require a code. The owner sees your profile,
-              signup source, days active and daily counts of actions. Interests
-              and the facts you bookmark stay private.
+              signup source, days active and daily counts of actions. Your
+              interests, bookmarks and reading shelf stay private.
             </p>
             <p className="muted">
               The starter collection uses fictional profiles, example reactions

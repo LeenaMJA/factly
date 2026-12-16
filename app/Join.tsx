@@ -58,6 +58,7 @@ export default function Join({ authenticated, previous }: Props) {
         "/" +
         (via === "direct" ? "" : "?via=" + via) +
         (hash === "#trivia" ||
+        hash === "#books" ||
         /^#(?:fact|topic|profile|trivia|invite)\/[a-zA-Z0-9-]+$/.test(hash)
           ? hash
           : "");
@@ -183,7 +184,8 @@ export default function Join({ authenticated, previous }: Props) {
             </small>
             <small className="dataNote">
               The owner can see your profile, signup source, days active and
-              action counts. Your interests and the facts you save stay private.
+              action counts. Your interests, bookmarks and reading shelf stay
+              private.
             </small>
             {error && (
               <p role="alert" className="error">

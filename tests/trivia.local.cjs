@@ -66,7 +66,11 @@ async function run() {
   let live = await request("a", start);
   assert.equal(live.players.length, 2);
   assert.equal(live.question.reveal, null);
-  assert(!JSON.stringify(live).match(/correct|order|deck|explanation|answers/));
+  assert(
+    !JSON.stringify(live).match(/"(correct|order|deck|explanation|answers)":/),
+  );
+  assert.equal(live.topic, "Mixed");
+  assert.equal(live.difficulty, "Mixed");
   await request("c", { kind: "join", code: lobby.code }, 400);
   console.log(
     "Guest, private membership, host role, answer privacy and origin OK",

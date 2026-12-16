@@ -1,7 +1,11 @@
 import { env } from "cloudflare:workers";
 import { starter } from "../starter";
-import bank from "./questions.json";
+import legacy from "./questions.json";
+import bank from "./library.json";
 import {
+  triviaTopics,
+  difficulties,
+  type Settings,
   groupLimit,
   rounds,
   seconds,
@@ -26,7 +30,7 @@ type Row = {
   version: number;
 };
 type Pick = { id: string; order: number[] };
-type Game = {
+type Game = Settings & {
   round: string;
   stage: number;
   deck: Pick[];
@@ -34,7 +38,9 @@ type Game = {
   answers: Record<string, number[]>;
 };
 type Person = { id: string; name: string; handle: string; avatar: string };
-const blank = (): Game => ({
+const blank = ({ topic, difficulty }: Settings): Game => ({
+  topic,
+  difficulty,
   round: crypto.randomUUID(),
   stage: 0,
   deck: [],
@@ -42,7 +48,18 @@ const blank = (): Game => ({
   answers: {},
 });
 const roster = (r: Row): string[] => JSON.parse(r.players);
-const game = (r: Row): Game => JSON.parse(r.state);
+// Groups created before topic selection keep their current round.
+const game = (r: Row): Game => ({
+  topic: "Mixed",
+  difficulty: "Mixed",
+  ...JSON.parse(r.state),
+});
+function setting<T extends string>(value: unknown, choices: readonly T[]): T {
+  if (value === undefined) return choices[0];
+  const choice = choices.find((option) => option === value);
+  ensure(choice, "Choose a valid topic and difficulty.");
+  return choice;
+}
 const isPlaying = (g: Game) => g.stage > 0 && g.stage <= rounds;
 function ensure(ok: unknown, msg = "This group isn’t available."): asserts ok {
   if (!ok) throw new Invalid(msg);
@@ -62,26 +79,53 @@ function shuffle<T>(values: T[]) {
   }
   return list;
 }
-async function deck(old: Pick[]) {
-  const { results } = await db()
-    .prepare("SELECT id FROM hidden")
-    .all<{ id: string }>();
-  const valid = bank.filter((q) => !results.some((h) => h.id === q.id));
-  ensure(
-    valid.length >= rounds,
-    "There aren’t enough reviewed facts for a round yet.",
-  );
-  const fresh = valid.filter((q) => !old.some((p) => p.id === q.id));
-  return shuffle(fresh.length >= rounds ? fresh : valid)
-    .slice(0, rounds)
-    .map((q) => ({ id: q.id, order: shuffle([0, 1, 2, 3]) }));
+function deck({ topic, difficulty, deck: previous }: Game) {
+  // Every topic has a full set at every level. Mixed games rotate through
+  // all three levels and use five different topics when possible.
+  const subjects = shuffle(triviaTopics.filter((t) => t !== "Mixed"));
+  const levels = shuffle(difficulties.filter((d) => d !== "Mixed"));
+  const used = new Set(previous.map((p) => p.id));
+  const selected = new Set<string>();
+  return Array.from({ length: rounds }, (_, i) => {
+    const subject = topic === "Mixed" ? subjects[i % subjects.length] : topic;
+    const level =
+      difficulty === "Mixed" ? levels[i % levels.length] : difficulty;
+    const pool = shuffle(
+      bank.filter(
+        (q) =>
+          q.topic === subject && q.difficulty === level && !selected.has(q.id),
+      ),
+    );
+    const pick = pool.find((q) => !used.has(q.id)) ?? pool[0];
+    ensure(pick, "There aren’t enough reviewed questions for a round yet.");
+    selected.add(pick.id);
+    return { id: pick.id, order: shuffle([0, 1, 2, 3]) };
+  });
+}
+function lookup(id: string) {
+  const current = bank.find((q) => q.id === id);
+  if (current) return current;
+  const question = legacy.find((q) => q.id === id);
+  const fact = starter.find((f) => f.id === id);
+  ensure(question && fact, "This question is unavailable.");
+  return {
+    ...question,
+    topic: fact.topic,
+    difficulty: undefined,
+    explanation: fact.text,
+    source: fact.source,
+    url: fact.url,
+  };
 }
 const memberSQL =
   "EXISTS (SELECT 1 FROM json_each(g.players) AS p WHERE p.value=?1)";
 export async function directory(me: string): Promise<Directory> {
   const result = await db()
     .prepare(
-      `SELECT g.id,g.name,g.listed,json_array_length(g.players) AS size,json_extract(g.state,'$.stage') AS stage,json_extract(g.players,'$[0]')=?1 AS host,${memberSQL} AS mine
+      `SELECT g.id,g.name,g.listed,
+ COALESCE(json_extract(g.state,'$.topic'),'Mixed') AS topic,
+ COALESCE(json_extract(g.state,'$.difficulty'),'Mixed') AS difficulty,
+ json_array_length(g.players) AS size,json_extract(g.state,'$.stage') AS stage,json_extract(g.players,'$[0]')=?1 AS host,${memberSQL} AS mine
  FROM trivia_groups g WHERE ${memberSQL} OR (g.listed=1 AND g.updated>?2 AND json_array_length(g.players)<?3 AND json_extract(g.state,'$.stage') IN (0,?4))
  ORDER BY mine DESC,g.updated DESC LIMIT 50`,
     )
@@ -174,20 +218,20 @@ export async function room(me: string, id: unknown): Promise<Room> {
   let question: Room["question"] = null;
   if (isPlaying(g)) {
     const item = g.deck[idx],
-      q = bank.find((q) => q.id === item.id)!,
-      fact = starter.find((p) => p.id === item.id)!;
+      q = lookup(item.id);
     question = {
       prompt: q.prompt,
       options: item.order.map((i) => q.options[i]),
-      topic: fact.topic,
+      topic: q.topic,
+      difficulty: q.difficulty,
       mine: g.answers[me]?.[idx] ?? null,
       end: g.opened + duration,
       reveal: reveal
         ? {
             correct: item.order.indexOf(0),
-            explanation: fact.text,
-            source: fact.source,
-            url: fact.url,
+            explanation: q.explanation,
+            source: q.source,
+            url: q.url,
           }
         : null,
     };
@@ -197,6 +241,8 @@ export async function room(me: string, id: unknown): Promise<Room> {
     name: row.name,
     code: row.code,
     listed: !!row.listed,
+    topic: g.topic,
+    difficulty: g.difficulty,
     stage: g.stage,
     round: g.round,
     host: ids[0],
@@ -227,6 +273,10 @@ export async function act(me: string, b: Body) {
         !/[\u0000-\u001F\u202A-\u202E\u2066-\u2069]/.test(name),
       "Choose a group name with 2 to 36 characters.",
     );
+    const settings = {
+      topic: setting(b.topic, triviaTopics),
+      difficulty: setting(b.difficulty, difficulties),
+    };
     await capacity(me);
     const id = crypto.randomUUID();
     await db()
@@ -239,7 +289,7 @@ export async function act(me: string, b: Body) {
         name,
         b.listed === true ? 1 : 0,
         JSON.stringify([me]),
-        JSON.stringify(blank()),
+        JSON.stringify(blank(settings)),
         Date.now(),
       )
       .run();
@@ -276,8 +326,8 @@ export async function act(me: string, b: Body) {
         const allowed = rights(g, ids, me, now, r.updated);
         if (kind === "start") {
           ensure(allowed.canStart, "Wait for the host to start.");
-          const next = await deck(g.deck);
-          Object.assign(g, blank(), {
+          const next = deck(g);
+          Object.assign(g, blank(g), {
             stage: 1,
             deck: next,
             opened: Date.now(),

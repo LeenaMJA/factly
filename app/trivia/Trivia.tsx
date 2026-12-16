@@ -26,6 +26,9 @@ import {
 } from "lucide-react";
 import { topics } from "../model";
 import {
+  triviaTopics,
+  difficulties,
+  type Settings,
   groupLimit,
   rounds,
   seconds,
@@ -39,8 +42,55 @@ type Props = {
   me: string;
   roomId?: string;
   invite?: string;
+  presetBooks?: boolean;
   go: (path: string) => void;
 };
+const topicIcons: Record<string, string> = {
+  ...topics,
+  Mixed: "🎲",
+  Books: "📚",
+};
+function summary(s: Settings) {
+  return (
+    (s.topic === "Mixed" ? "Mixed topics" : s.topic) +
+    " · " +
+    (s.difficulty === "Mixed" ? "All levels" : s.difficulty)
+  );
+}
+function Picker<T extends string>({
+  title,
+  choices,
+  value,
+  onPick,
+  icons,
+}: {
+  title: string;
+  choices: readonly T[];
+  value: T;
+  onPick: (v: T) => void;
+  icons?: Record<string, string>;
+}) {
+  return (
+    <fieldset className="tr-picker">
+      <legend>{title}</legend>
+      <div className={icons ? "tr-subjects" : "tr-levels"}>
+        {choices.map((choice) => (
+          <label key={choice}>
+            <input
+              type="radio"
+              name={title}
+              value={choice}
+              checked={value === choice}
+              onChange={() => onPick(choice)}
+            />
+            {icons && <span aria-hidden="true">{icons[choice]}</span>}
+            {choice}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 type Command = Record<string, unknown>;
 async function request(path: string, payload?: Command) {
   const res = await fetch("/api/trivia" + path, {
@@ -65,22 +115,14 @@ function message(e: unknown) {
     ? e.message
     : "Couldn’t connect. Retrying…";
 }
-function Clock({ end, offset }: { end: number; offset: number }) {
-  const [now, tick] = useState(Date.now());
+function useRemaining(end: number, offset: number, done: boolean) {
+  const [now, tick] = useState(Date.now);
   useEffect(() => {
+    if (done) return;
     const timer = setInterval(() => tick(Date.now()), 250);
     return () => clearInterval(timer);
-  }, []);
-  const remaining = Math.max(
-    0,
-    Math.min(seconds, Math.ceil((end - now - offset) / 1000)),
-  );
-  return (
-    <span className={remaining <= 5 ? "tr-danger" : ""}>
-      <Timer size={17} />
-      {remaining}s
-    </span>
-  );
+  }, [done]);
+  return Math.max(0, Math.min(seconds, Math.ceil((end - now - offset) / 1000)));
 }
 function Share({ code }: { code: string }) {
   const [copied, pick] = useState(""),
@@ -179,13 +221,11 @@ function Roster({ room: r, me }: { room: Room; me: string }) {
 }
 function Match({
   r,
-  me,
   busy,
   send,
   offset,
 }: {
   r: Room;
-  me: string;
   busy: boolean;
   send: (b: Command) => void;
   offset: number;
@@ -193,12 +233,14 @@ function Match({
   const q = r.question!,
     reveal = q.reveal;
   const answered = r.players.filter((p) => p.answered).length;
-  const expired = Date.now() + offset >= q.end;
+  const remaining = useRemaining(q.end, offset, !!reveal);
+  const expired = remaining === 0;
   return (
     <section className="box tr-panel tr-match">
       <div className="tr-info">
         <span>
-          {topics[q.topic]} {q.topic}
+          {topicIcons[q.topic]} {q.topic}
+          {q.difficulty && " · " + q.difficulty}
         </span>
         <span>
           {r.stage} of {rounds}
@@ -209,7 +251,10 @@ function Match({
             Done
           </span>
         ) : (
-          <Clock end={q.end} offset={offset} />
+          <span className={remaining <= 5 ? "tr-danger" : ""}>
+            <Timer size={17} />
+            {remaining}s
+          </span>
         )}
       </div>
       <div className="tr-progress">
@@ -307,6 +352,7 @@ function GroupRow({
       </span>
       <span>
         <b>{c.name}</b>
+        <small className="tr-settings">{summary(c)}</small>
         <small>
           {c.size} {c.size === 1 ? "player" : "players"} ·{" "}
           {c.stage === 0
@@ -321,24 +367,34 @@ function GroupRow({
     </button>
   );
 }
-export default function Trivia({ me, roomId, invite, go }: Props) {
+export default function Trivia({ me, roomId, invite, presetBooks, go }: Props) {
   const [r, group] = useState<Room | null>(null),
     [directory, show] = useState<Directory | null>(null);
   const [busy, lock] = useState(false),
     [error, fail] = useState(""),
     [fault, offline] = useState("");
-  const [form, edit] = useState(invite ? "join" : ""),
+  const [form, edit] = useState(invite ? "join" : presetBooks ? "create" : ""),
     [confirm, ask] = useState(false);
+  const [topic, setTopic] = useState<Settings["topic"]>(
+    presetBooks ? "Books" : "Mixed",
+  );
+  const [difficulty, setDifficulty] = useState<Settings["difficulty"]>("Mixed");
   const [name, setName] = useState(""),
     [code, setCode] = useState(invite ?? ""),
     [listed, list] = useState(false);
   const pending = useRef(false),
     version = useRef(0),
-    offset = useRef(0);
+    lastStage = useRef("");
+  const [offset, setOffset] = useState(0);
   const apply = useCallback(
     (data: Room & Directory) => {
       if (roomId) {
-        offset.current = data.serverTime - Date.now();
+        setOffset(data.serverTime - Date.now());
+        const stage = data.round + "/" + data.stage;
+        if (lastStage.current !== stage) {
+          lastStage.current = stage;
+          fail("");
+        }
         group(data);
       } else show(data);
       offline("");
@@ -359,6 +415,7 @@ export default function Trivia({ me, roomId, invite, go }: Props) {
   }, [roomId, apply]);
   const interval = roomId ? (r?.stage === rounds + 1 ? 2800 : 1500) : 12000;
   useEffect(() => {
+    const requestVersion = version;
     let ended = false,
       task: ReturnType<typeof setTimeout>;
     async function poll() {
@@ -370,13 +427,12 @@ export default function Trivia({ me, roomId, invite, go }: Props) {
     return () => {
       ended = true;
       clearTimeout(task);
-      version.current++;
+      requestVersion.current++;
       document.removeEventListener("visibilitychange", load);
     };
   }, [load, interval]);
   useEffect(() => {
     if (r?.stage) window.scrollTo(0, 0);
-    fail("");
   }, [r?.stage, r?.round]);
   async function send(payload: Command) {
     if (pending.current) return;
@@ -406,14 +462,14 @@ export default function Trivia({ me, roomId, invite, go }: Props) {
     e.preventDefault();
     void send(
       form === "create"
-        ? { kind: "create", name, listed }
+        ? { kind: "create", name, listed, topic, difficulty }
         : { kind: "join", code },
     );
   }
   function cancel() {
     edit("");
     fail("");
-    if (invite) go("trivia");
+    if (invite || presetBooks) go("trivia");
   }
   const winners =
     r?.players.filter((p) => p.score === r.players[0].score) ?? [];
@@ -453,10 +509,10 @@ export default function Trivia({ me, roomId, invite, go }: Props) {
               {r.question ? (
                 <Match
                   r={r}
-                  me={me}
+                  key={r.round + "/" + r.stage}
                   busy={busy}
                   send={send}
-                  offset={offset.current}
+                  offset={offset}
                 />
               ) : (
                 <>
@@ -506,6 +562,10 @@ export default function Trivia({ me, roomId, invite, go }: Props) {
                     <img src="/trivia-trophy.svg" alt="" />
                   </section>
                   <section className="box tr-panel tr-ready">
+                    <div className="tr-rules">
+                      <span aria-hidden="true">{topicIcons[r.topic]}</span>
+                      {summary(r)}
+                    </div>
                     <Share code={r.code} />
                     {r.canStart ? (
                       <button
@@ -595,6 +655,19 @@ export default function Trivia({ me, roomId, invite, go }: Props) {
                         onChange={(e) => setName(e.target.value)}
                       />
                     </label>
+                    <Picker
+                      title="Topic"
+                      choices={triviaTopics}
+                      icons={topicIcons}
+                      value={topic}
+                      onPick={setTopic}
+                    />
+                    <Picker
+                      title="Difficulty"
+                      choices={difficulties}
+                      value={difficulty}
+                      onPick={setDifficulty}
+                    />
                     <label className="tr-switch">
                       <input
                         type="checkbox"
@@ -647,8 +720,8 @@ export default function Trivia({ me, roomId, invite, go }: Props) {
                 </div>
                 <h2>Who knows more?</h2>
                 <p>
-                  Go head to head with friends in five quick questions. Every
-                  answer comes with a source.
+                  Pick a topic and difficulty. Play five questions with friends
+                  and see the source for every answer.
                 </p>
                 <img src="/trivia-trophy.svg" alt="" />
                 <div className="tr-buttons">

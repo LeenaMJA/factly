@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "v2-space-easy-1",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "Which planet gets its rusty red color from iron in its soil?",
+    "options": ["Mars", "Venus", "Neptune", "Mercury"],
+    "explanation": "Iron minerals in the dust on Mars oxidize, giving the planet its red tint.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+    "id": "v2-space-easy-2",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "Which galaxy do we call home?",
+    "options": [
+      "The Milky Way",
+      "Andromeda",
+      "The Whirlpool Galaxy",
+      "The Sombrero Galaxy"
+    ],
+    "explanation": "As the Sun orbits the center of the Milky Way, the planets travel with it.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/sun/facts/"
+  },
+  {
+    "id": "v2-space-easy-3",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "What is Jupiter’s Great Red Spot?",
+    "options": ["A storm", "A crater", "A volcano", "A desert"],
+    "explanation": "The storm is wider than Earth and has raged for centuries.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "id": "v2-space-easy-4",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "Which planet orbits closest to the Sun?",
+    "options": ["Mercury", "Venus", "Earth", "Mars"],
+    "explanation": "Mercury has the innermost orbit and is also the smallest of the eight planets.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/planets/"
+  },
+  {
+    "id": "v2-space-easy-5",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "What phase is the Moon in when its sunlit half faces away from Earth?",
+    "options": ["New moon", "Full moon", "First quarter", "Last quarter"],
+    "explanation": "At new moon, it’s nighttime on the side facing us.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/moon/facts/"
+  },
+  {
+    "id": "v2-space-easy-6",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "What does a light-year measure?",
+    "options": ["Distance", "Time", "Brightness", "Speed"],
+    "explanation": "Light travels about 9.5 trillion kilometers through space in a year.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/sun/facts/"
+  },
+  {
+    "id": "v2-space-medium-1",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "About how long does sunlight take to reach Earth?",
+    "options": ["8 minutes", "8 seconds", "8 hours", "8 days"],
+    "explanation": "The trip takes about eight minutes to Earth and six to Venus.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  {
+    "id": "v2-space-medium-2",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "Which planet seems to roll on its side as it circles the Sun?",
+    "options": ["Uranus", "Saturn", "Mars", "Jupiter"],
+    "explanation": "An extreme tilt gives Uranus polar winters that last about 21 Earth years.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/uranus/facts/"
+  },
+  {
+    "id": "v2-space-medium-3",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "Which moon is the largest in our solar system?",
+    "options": ["Ganymede", "Titan", "Callisto", "Europa"],
+    "explanation": "Jupiter’s moon Ganymede is even wider than Mercury.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "id": "v2-space-medium-4",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "Which dwarf planet orbits in the asteroid belt between Mars and Jupiter?",
+    "options": ["Ceres", "Pluto", "Eris", "Makemake"],
+    "explanation": "Ceres is the largest object in the main asteroid belt.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/planets/"
+  },
+  {
+    "id": "v2-space-medium-5",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "Which star looks brightest in Earth’s night sky?",
+    "options": ["Sirius", "Polaris", "Vega", "Betelgeuse"],
+    "explanation": "You can find Sirius in the constellation Canis Major.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "v2-space-medium-6",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "What shape do the Milky Way and Andromeda have in common?",
+    "options": ["Barred spiral", "Elliptical", "Irregular", "Lenticular"],
+    "explanation": "Both galaxies have a band of stars, gas and dust running across the center.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/universe/galaxies/types/"
+  },
+  {
+    "id": "v2-space-hard-1",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "Which part of the Milky Way contains our Sun?",
+    "options": ["Orion Spur", "Perseus Arm", "Norma Arm", "Carina Arm"],
+    "explanation": "The Orion Spur branches off the larger Sagittarius Arm.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/sun/facts/"
+  },
+  {
+    "id": "v2-space-hard-2",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "The moons of Uranus take names from works by Shakespeare and which other writer?",
+    "options": [
+      "Alexander Pope",
+      "John Milton",
+      "Geoffrey Chaucer",
+      "William Blake"
+    ],
+    "explanation": "The moons share their names with characters from the two writers’ works.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/uranus/facts/"
+  },
+  {
+    "id": "v2-space-hard-3",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "What do astronomers call the cloud a Sun-like star sheds at the end of its red giant phase?",
+    "options": [
+      "A planetary nebula",
+      "A protostellar disk",
+      "A supernova remnant",
+      "A molecular cloud"
+    ],
+    "explanation": "The star ejects its outer layers, leaving an expanding shell around the core.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "v2-space-hard-4",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "Which spacecraft discovered the rings of Jupiter in 1979?",
+    "options": ["Voyager 1", "Voyager 2", "Pioneer 10", "Pioneer 11"],
+    "explanation": "Voyager 1 spotted faint rings of dark particles that show up best when backlit.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "id": "v2-space-hard-5",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "Which fast-spinning dwarf planet did one discovery team nickname Santa?",
+    "options": ["Haumea", "Eris", "Ceres", "Makemake"],
+    "explanation": "Haumea’s rapid spin sets this oval world apart even among large objects in our solar system.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/planets/"
+  },
+  {
+    "id": "v2-space-hard-6",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "The Sun’s equator takes about 25 Earth days to rotate once. How long do its poles take?",
+    "options": ["36 days", "18 days", "25 days", "50 days"],
+    "explanation": "Different parts of the Sun spin at different rates because the Sun isn’t solid.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/sun/facts/"
+  },
+  {
+    "id": "v2-earth-easy-1",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "Which ocean basin could fit all the continents combined by area?",
+    "options": ["Pacific", "Indian", "Atlantic", "Arctic"],
+    "explanation": "The Pacific covers about 162 million square kilometers, more than any other ocean basin.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/biggestocean.html"
+  },
+  {
+    "id": "v2-earth-easy-2",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "What do we call Earth’s outermost layer of rock?",
+    "options": ["Crust", "Mantle", "Outer core", "Inner core"],
+    "explanation": "The crust is generally thinner under oceans than under continents.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "id": "v2-earth-easy-3",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "Which line on a globe marks zero degrees latitude?",
+    "options": [
+      "Equator",
+      "Prime Meridian",
+      "Tropic of Cancer",
+      "Arctic Circle"
+    ],
+    "explanation": "Latitude runs from zero at the equator to 90 degrees at either pole.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/latitude.html"
+  },
+  {
+    "id": "v2-earth-easy-4",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "Which mountain has the highest summit above average sea level?",
+    "options": ["Mount Everest", "K2", "Denali", "Kilimanjaro"],
+    "explanation": "Everest reaches more than 8,800 meters above sea level.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/highestpoint.html"
+  },
+  {
+    "id": "v2-earth-easy-5",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "What season is it in the Northern Hemisphere when the Southern Hemisphere has winter?",
+    "options": ["Summer", "Autumn", "Spring", "Winter"],
+    "explanation": "The north tilts toward the Sun as the south tilts away.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "id": "v2-earth-easy-6",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "Roughly how much of Earth’s surface does the ocean cover?",
+    "options": ["71%", "27%", "49%", "93%"],
+    "explanation": "The ocean covers more than two thirds of our planet and holds about 97% of its water.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "id": "v2-earth-medium-1",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "Which gas accounts for more than three quarters of the air near sea level?",
+    "options": ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"],
+    "explanation": "Air near the surface contains about 78% nitrogen and 21% oxygen.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "id": "v2-earth-medium-2",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "Where does Earth store most of its fresh water?",
+    "options": [
+      "Glaciers and ice caps",
+      "Underground aquifers",
+      "Lakes and rivers",
+      "Clouds and water vapor"
+    ],
+    "explanation": "About 69% of all fresh water is locked in glaciers, ice caps and permanent snow.",
+    "source": "USGS",
+    "url": "https://www.usgs.gov/special-topics/water-science-school/science/where-earths-water"
+  },
+  {
+    "id": "v2-earth-medium-3",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "Which trench contains Challenger Deep, the deepest known part of the ocean?",
+    "options": [
+      "Mariana Trench",
+      "Tonga Trench",
+      "Java Trench",
+      "Puerto Rico Trench"
+    ],
+    "explanation": "Challenger Deep lies nearly 11 kilometers below the surface of the western Pacific.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/oceandepth.html"
+  },
+  {
+    "id": "v2-earth-medium-4",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "Which mineral sits at the soft end of the Mohs hardness scale?",
+    "options": ["Talc", "Quartz", "Fluorite", "Feldspar"],
+    "explanation": "Talc scratches so easily that even a fingernail can leave a mark.",
+    "source": "National Park Service",
+    "url": "https://www.nps.gov/subjects/geology/minerals.htm"
+  },
+  {
+    "id": "v2-earth-medium-5",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "In which layer of the atmosphere does almost all our weather happen?",
+    "options": ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"],
+    "explanation": "The troposphere starts at ground level and reaches higher over the equator than the poles.",
+    "source": "NOAA",
+    "url": "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere"
+  },
+  {
+    "id": "v2-earth-medium-6",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "Where would you find most of the longest mountain range on Earth?",
+    "options": [
+      "Under the ocean",
+      "Across central Asia",
+      "Along western South America",
+      "Under Antarctic ice"
+    ],
+    "explanation": "About 90% of the 65,000-kilometer mid-ocean ridge lies underwater.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/midoceanridge.html"
+  },
+  {
+    "id": "v2-earth-hard-1",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "Which mountain peak lies farthest from the center of Earth?",
+    "options": ["Chimborazo", "Mount Everest", "Mauna Kea", "Aconcagua"],
+    "explanation": "Earth’s equatorial bulge puts Chimborazo’s peak over two kilometers farther from the center than Everest’s.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/highestpoint.html"
+  },
+  {
+    "id": "v2-earth-hard-2",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "Which sea has a boundary made entirely of ocean currents?",
+    "options": ["Sargasso Sea", "Coral Sea", "Arabian Sea", "Bering Sea"],
+    "explanation": "The Gulf Stream forms this North Atlantic sea’s western edge.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/sargassosea.html"
+  },
+  {
+    "id": "v2-earth-hard-3",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "Which intrusive igneous rock matches basalt in composition?",
+    "options": ["Gabbro", "Granite", "Diorite", "Granodiorite"],
+    "explanation": "Both rocks are rich in iron and magnesium and contain about 45% to 52% silica.",
+    "source": "National Park Service",
+    "url": "https://www.nps.gov/subjects/geology/igneous.htm"
+  },
+  {
+    "id": "v2-earth-hard-4",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "You travel due north by one degree of latitude. Roughly how far have you gone?",
+    "options": ["111 km", "60 km", "180 km", "360 km"],
+    "explanation": "A degree of latitude spans 60 minutes of arc, each a little under two kilometers.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/latitude.html"
+  },
+  {
+    "id": "v2-earth-hard-5",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "What name describes the smaller tidal range around a first or third quarter moon?",
+    "options": [
+      "Neap tide",
+      "Spring tide",
+      "King tide",
+      "Equinoctial spring tide"
+    ],
+    "explanation": "The Sun and Moon pull at right angles, so their tidal effects partly cancel.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/springtide.html"
+  },
+  {
+    "id": "v2-earth-hard-6",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "What is the boundary between the mesosphere and the stratosphere called?",
+    "options": ["Stratopause", "Mesopause", "Tropopause", "Thermopause"],
+    "explanation": "The stratopause marks the top of the stratosphere, about 50 kilometers above Earth.",
+    "source": "NOAA",
+    "url": "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere"
+  },
+  {
+    "id": "v2-science-easy-1",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Which gas makes a typical party balloon float in air?",
+    "options": ["Helium", "Oxygen", "Carbon dioxide", "Argon"],
+    "explanation": "Helium gives balloons lift because it’s much less dense than air.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/2/helium"
+  },
+  {
+    "id": "v2-science-easy-2",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Which shape gives DNA the look of a twisted ladder?",
+    "options": ["Double helix", "Flat sheet", "Single ring", "Hollow sphere"],
+    "explanation": "Two strands wind around one another, linked by pairs of chemical bases.",
+    "source": "NHGRI",
+    "url": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA"
+  },
+  {
+    "id": "v2-science-easy-3",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "What do we call the way light bounces off a mirror?",
+    "options": ["Reflection", "Absorption", "Refraction", "Diffraction"],
+    "explanation": "A smooth mirror sends almost all the light that hits it back into the room.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/ems/03_behaviors/"
+  },
+  {
+    "id": "v2-science-easy-4",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Which metal has the chemical symbol Au?",
+    "options": ["Gold", "Silver", "Copper", "Aluminum"],
+    "explanation": "Gold sits at number 79 on the periodic table.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/79/gold"
+  },
+  {
+    "id": "v2-science-easy-5",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Which light-absorbing pigment gives leaves their green color?",
+    "options": ["Chlorophyll", "Carotene", "Starch", "Cellulose"],
+    "explanation": "Chlorophyll absorbs light to power photosynthesis.",
+    "source": "University of Wisconsin–Madison",
+    "url": "https://hort.extension.wisc.edu/essentials-of-green-growing-plants/"
+  },
+  {
+    "id": "v2-science-easy-6",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Which of these cannot travel through a perfect vacuum?",
+    "options": ["Sound waves", "Radio waves", "Visible light", "Microwaves"],
+    "explanation": "Sound needs particles to vibrate and pass energy along.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/ems/02_anatomy/"
+  },
+  {
+    "id": "v2-science-medium-1",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "Which visible color has the shortest wavelength?",
+    "options": ["Violet", "Blue", "Green", "Red"],
+    "explanation": "At the violet end of the spectrum, wavelengths reach down to about 380 nanometers.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/ems/09_visiblelight/"
+  },
+  {
+    "id": "v2-science-medium-2",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "Which element makes up both diamonds and the graphite in pencils?",
+    "options": ["Carbon", "Silicon", "Calcium", "Lead"],
+    "explanation": "Carbon can form both soft graphite and extremely hard diamond.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/6/carbon"
+  },
+  {
+    "id": "v2-science-medium-3",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "A device uses one joule of energy every second. How much power does it draw?",
+    "options": ["One watt", "One volt", "One ampere", "One newton"],
+    "explanation": "A watt measures the rate of energy use in joules per second.",
+    "source": "NIST",
+    "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes"
+  },
+  {
+    "id": "v2-science-medium-4",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "What makes light change direction when it enters water at an angle?",
+    "options": ["Refraction", "Polarization", "Absorption", "Emission"],
+    "explanation": "Light slows as it enters water from air, bending its path.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/ems/03_behaviors/"
+  },
+  {
+    "id": "v2-science-medium-5",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "Which particles in an atom’s nucleus determine its atomic number?",
+    "options": ["Protons", "Neutrons", "Electrons", "Photons"],
+    "explanation": "Every gold atom has 79 protons, even when its neutron count varies.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/79/gold"
+  },
+  {
+    "id": "v2-science-medium-6",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "What do scientists call the change from a solid straight into a gas?",
+    "options": ["Sublimation", "Condensation", "Evaporation", "Deposition"],
+    "explanation": "A subliming solid skips the liquid phase entirely.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/6/carbon"
+  },
+  {
+    "id": "v2-science-hard-1",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "Which plant tissue carries sugars from leaves to growing roots?",
+    "options": ["Phloem", "Xylem", "Epidermis", "Cork"],
+    "explanation": "Phloem carries sugars alongside the water transport tubes of the xylem.",
+    "source": "University of Wisconsin–Madison",
+    "url": "https://hort.extension.wisc.edu/essentials-of-green-growing-plants/"
+  },
+  {
+    "id": "v2-science-hard-2",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "Which isotope gives us the international definition of one second?",
+    "options": ["Cesium-133", "Rubidium-87", "Strontium-87", "Carbon-12"],
+    "explanation": "The definition fixes one particular cesium-133 transition at exactly 9,192,631,770 hertz.",
+    "source": "NIST",
+    "url": "https://www.nist.gov/si-redefinition/definitions-si-base-units"
+  },
+  {
+    "id": "v2-science-hard-3",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "Which pure metal has the highest melting point?",
+    "options": ["Tungsten", "Platinum", "Titanium", "Iridium"],
+    "explanation": "Tungsten melts at about 3,414°C, making it useful in high-temperature furnaces.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/74/tungsten"
+  },
+  {
+    "id": "v2-science-hard-4",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "In a standard DNA base pair, which base sits opposite cytosine?",
+    "options": ["Guanine", "Adenine", "Thymine", "Uracil"],
+    "explanation": "Guanine pairs with cytosine, while adenine pairs with thymine.",
+    "source": "NHGRI",
+    "url": "https://www.genome.gov/genetics-glossary/Deoxyribonucleic-Acid-DNA"
+  },
+  {
+    "id": "v2-science-hard-5",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "Who discovered infrared light by placing a thermometer just beyond the red end of a spectrum?",
+    "options": [
+      "William Herschel",
+      "Isaac Newton",
+      "Heinrich Hertz",
+      "James Clerk Maxwell"
+    ],
+    "explanation": "In 1800, Herschel found that the temperature rose even beyond the last visible color.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/ems/07_infraredwaves/"
+  },
+  {
+    "id": "v2-science-hard-6",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "What is the SI unit of catalytic activity?",
+    "options": ["Katal", "Becquerel", "Siemens", "Weber"],
+    "explanation": "One katal represents catalytic activity of one mole per second.",
+    "source": "NIST",
+    "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes"
+  },
+  {
+    "id": "v2-animals-easy-1",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "Which plant does a giant panda spend much of the day eating?",
+    "options": ["Bamboo", "Eucalyptus", "Sugarcane", "Clover"],
+    "explanation": "A giant panda grips each stalk with a thumb-like bone in its wrist.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/giant-panda"
+  },
+  {
+    "id": "v2-animals-easy-2",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "Which land mammal can sprint the fastest?",
+    "options": ["Cheetah", "Pronghorn", "Lion", "Greyhound"],
+    "explanation": "A cheetah steers with its long tail during bursts of speed.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/cheetah"
+  },
+  {
+    "id": "v2-animals-easy-3",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "What’s the largest animal alive today?",
+    "options": ["Blue whale", "African elephant", "Whale shark", "Giant squid"],
+    "explanation": "Blue whales sustain their enormous bodies on a diet of tiny crustaceans called krill.",
+    "source": "NOAA Fisheries",
+    "url": "https://www.fisheries.noaa.gov/species/blue-whale"
+  },
+  {
+    "id": "v2-animals-easy-4",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "What do you call a baby kangaroo?",
+    "options": ["Joey", "Fawn", "Cub", "Kit"],
+    "explanation": "A joey spends months nursing inside its mother’s pouch.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/kangaroo-and-wallaby"
+  },
+  {
+    "id": "v2-animals-easy-5",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "Which living bird is the heaviest?",
+    "options": ["Ostrich", "Emu", "Emperor penguin", "Wandering albatross"],
+    "explanation": "An ostrich carries that weight on powerful legs with just two toes per foot.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/ostrich"
+  },
+  {
+    "id": "v2-animals-easy-6",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "What emerges from a butterfly egg?",
+    "options": [
+      "A caterpillar",
+      "A tiny winged butterfly",
+      "A chrysalis",
+      "A beetle"
+    ],
+    "explanation": "The newly hatched caterpillar often makes its first meal of the eggshell.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/butterfly-moth-and-skipper"
+  },
+  {
+    "id": "v2-animals-medium-1",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "What gives flamingos the pigments that turn their feathers pink?",
+    "options": [
+      "Their food",
+      "Sunlight",
+      "Salt in the water",
+      "Minerals in the mud"
+    ],
+    "explanation": "Flamingos get carotenoids from the algae and small crustaceans they eat.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/flamingo"
+  },
+  {
+    "id": "v2-animals-medium-2",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "How many vertebrae make up a giraffe’s neck?",
+    "options": ["Seven", "Twelve", "Eighteen", "Twenty-four"],
+    "explanation": "Giraffes have the same count as humans, but each neck bone can exceed 25 centimeters in length.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/giraffe"
+  },
+  {
+    "id": "v2-animals-medium-3",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "Which of these fish has a male that gives birth to live young?",
+    "options": ["Big-belly seahorse", "Clownfish", "Guppy", "Zebrafish"],
+    "explanation": "The female transfers eggs into the male’s pouch, where they develop into tiny seahorses.",
+    "source": "Monterey Bay Aquarium",
+    "url": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/big-belly-seahorse"
+  },
+  {
+    "id": "v2-animals-medium-4",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "Why does a sleeping snake appear to be staring at you?",
+    "options": [
+      "It has no movable eyelids",
+      "It sleeps one eye at a time",
+      "Its pupils glow in the dark",
+      "It sleeps for seconds at a time"
+    ],
+    "explanation": "A snake’s eyes stay open even in sleep because it can’t blink.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/snake"
+  },
+  {
+    "id": "v2-animals-medium-5",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "Why do young Japanese spider crabs attach bits of kelp and sponge to their shells?",
+    "options": [
+      "To blend into the seafloor",
+      "To float up to the surface",
+      "To lure fish within reach",
+      "To soften their next molt"
+    ],
+    "explanation": "The extra cover helps hide young crabs until they can rely on their size and claws.",
+    "source": "Monterey Bay Aquarium",
+    "url": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/japanese-spider-crab"
+  },
+  {
+    "id": "v2-animals-medium-6",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "Which bird has nostrils close to the very tip of its bill?",
+    "options": ["Kiwi", "Puffin", "Heron", "Toucan"],
+    "explanation": "A kiwi can sniff out worms in the soil and sneeze out any dirt it inhales.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/kiwi"
+  },
+  {
+    "id": "v2-animals-hard-1",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "Which type of armadillo can seal itself into a ball?",
+    "options": [
+      "Three-banded armadillo",
+      "Nine-banded armadillo",
+      "Giant armadillo",
+      "Pink fairy armadillo"
+    ],
+    "explanation": "A teardrop-shaped plate on its head plugs the last gap in the armor.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/armadillo"
+  },
+  {
+    "id": "v2-animals-hard-2",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "Which of these mammals naturally smells like freshly popped popcorn?",
+    "options": ["Binturong", "Coati", "Kinkajou", "Red panda"],
+    "explanation": "The binturong, a relative of civets, has a popcorn scent even on a diet rich in fruit.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/binturong"
+  },
+  {
+    "id": "v2-animals-hard-3",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "Where does a male leafy sea dragon carry its eggs?",
+    "options": [
+      "Under its tail",
+      "Inside a belly pouch",
+      "Between its gills",
+      "Inside its mouth"
+    ],
+    "explanation": "Each egg sits on a patch of tissue supplied with oxygen by tiny blood vessels.",
+    "source": "Monterey Bay Aquarium",
+    "url": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/leafy-sea-dragon"
+  },
+  {
+    "id": "v2-animals-hard-4",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "What are the bright, petal-shaped structures near the center of a moon jelly’s bell?",
+    "options": [
+      "Reproductive organs",
+      "Light sensors",
+      "Venom glands",
+      "Pumping chambers"
+    ],
+    "explanation": "The jelly’s gonads form the flower pattern visible through its translucent bell.",
+    "source": "Monterey Bay Aquarium",
+    "url": "https://www.montereybayaquarium.org/cams-videos/live-cams/moon-jelly-cam"
+  },
+  {
+    "id": "v2-animals-hard-5",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "Where do young Surinam toads develop after hatching?",
+    "options": [
+      "In the skin of their mother’s back",
+      "In their father’s vocal sac",
+      "In a floating nest of foam",
+      "Under a layer of river mud"
+    ],
+    "explanation": "The mother’s skin forms pockets that open when the tiny toads are ready to leave.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/surinam-toad"
+  },
+  {
+    "id": "v2-animals-hard-6",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "What’s the name of the helmet-like structure on a cassowary’s head?",
+    "options": ["Casque", "Wattle", "Cere", "Gorget"],
+    "explanation": "The casque has a spongy core under a thick layer of keratin.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/cassowary"
+  },
+  {
+    "id": "v2-food-easy-1",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "Which tree supplies the beans used to make chocolate?",
+    "options": ["Cacao", "Coffee", "Carob", "Cashew"],
+    "explanation": "The beans are seeds that grow inside pods, and the Aztecs once used them as money.",
+    "source": "Royal Botanic Gardens, Kew",
+    "url": "https://www.kew.org/plants/cacao-tree"
+  },
+  {
+    "id": "v2-food-easy-2",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "What do producers collect from maple trees to make syrup?",
+    "options": ["Sap", "Pollen", "Nectar", "Resin"],
+    "explanation": "It takes about 43 liters of sap at 2% sugar to make one liter of syrup.",
+    "source": "University of Minnesota Extension",
+    "url": "https://extension.umn.edu/natural-resources/forestry-and-wildlife/forestry/gathering-wild-grown-plants-and-fungi/homemade-maple-syrup"
+  },
+  {
+    "id": "v2-food-easy-3",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "Which legume forms the base of traditional hummus?",
+    "options": ["Chickpeas", "Red lentils", "Kidney beans", "Split peas"],
+    "explanation": "Chickpeas also go by the name garbanzo beans.",
+    "source": "Penn State Extension",
+    "url": "https://extension.psu.edu/legumes"
+  },
+  {
+    "id": "v2-food-easy-4",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "Which French loaf traditionally carries a baker’s signature in shallow cuts along its crust?",
+    "options": ["Baguette", "Naan", "Injera", "Pita"],
+    "explanation": "The baguette is France’s most popular bread and uses just four basic ingredients.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/artisanal-know-how-and-culture-of-baguette-bread-01883"
+  },
+  {
+    "id": "v2-food-easy-5",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "What grain forms the base of a piece of nigiri sushi?",
+    "options": ["Rice", "Barley", "Millet", "Quinoa"],
+    "explanation": "In nigiri, a small mound of vinegared rice supports a topping such as tuna or omelet.",
+    "source": "Japan’s Ministry of Agriculture, Forestry and Fisheries",
+    "url": "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/1121/index.html"
+  },
+  {
+    "id": "v2-food-easy-6",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "Which Korean dish consists of seasoned, preserved vegetables?",
+    "options": ["Kimchi", "Gimbap", "Bulgogi", "Bibimbap"],
+    "explanation": "In late autumn, communities gather for kimjang to make and share kimchi for winter.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/kimjang-00881"
+  },
+  {
+    "id": "v2-food-medium-1",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "Which Italian city is home to the traditional art of the Neapolitan pizza maker?",
+    "options": ["Naples", "Rome", "Palermo", "Milan"],
+    "explanation": "In Naples, the pizzaiuolo turns the pizza as it bakes in a wood-fired oven.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/art-of-neapolitan-pizzaiuolo-00722"
+  },
+  {
+    "id": "v2-food-medium-2",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "Which part of a tree gives us Ceylon cinnamon?",
+    "options": ["Inner bark", "Dried leaves", "Roots", "Seed pods"],
+    "explanation": "The tightly rolled sticks of cinnamon bark are called quills.",
+    "source": "Royal Botanic Gardens, Kew",
+    "url": "https://www.kew.org/plants/cinnamon"
+  },
+  {
+    "id": "v2-food-medium-3",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "Which flower produces the red threads sold as saffron?",
+    "options": ["Crocus", "Poppy", "Peony", "Marigold"],
+    "explanation": "Each flower yields only three red stigmas, which pickers gather by hand.",
+    "source": "University of Vermont Extension",
+    "url": "https://www.uvm.edu/extension/news/saffron-worlds-most-expensive-spice"
+  },
+  {
+    "id": "v2-food-medium-4",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "Which of these snack foods grows in pods underground?",
+    "options": ["Peanuts", "Pistachios", "Almonds", "Hazelnuts"],
+    "explanation": "After pollination, a stalk pushes into the soil where the peanut develops.",
+    "source": "Royal Botanic Gardens, Kew",
+    "url": "https://www.kew.org/plants/peanut"
+  },
+  {
+    "id": "v2-food-medium-5",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "Which flour gives traditional Japanese soba noodles their distinctive character?",
+    "options": ["Buckwheat", "Rice", "Chickpea", "Corn"],
+    "explanation": "The color of the buckwheat kernels helps determine the shade of the noodles.",
+    "source": "Japan’s Ministry of Agriculture, Forestry and Fisheries",
+    "url": "https://www.maff.go.jp/e/policies/market/dento_syoku/bunrui/kokurui.html"
+  },
+  {
+    "id": "v2-food-medium-6",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "In Turkish coffee tradition, what might someone read to tell your fortune?",
+    "options": [
+      "Grounds left in the cup",
+      "Bubbles in the foam",
+      "Cracks in the roasted beans",
+      "Steam above the pot"
+    ],
+    "explanation": "Fortune tellers interpret the patterns that fine coffee grounds leave inside the cup.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645"
+  },
+  {
+    "id": "v2-food-hard-1",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "What is the traditional Mexican process of treating maize with lime to loosen the hulls called?",
+    "options": ["Nixtamalization", "Maceration", "Parboiling", "Malting"],
+    "explanation": "Nixtamalization helps separate the tough outer hull from each kernel of corn.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/rl/traditional-mexican-cuisine-ancestral-ongoing-community-culture-the-milpa-system-00400"
+  },
+  {
+    "id": "v2-food-hard-2",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "Where did ceebu jën, a dish of fish and broken rice, originate?",
+    "options": ["Senegal", "Ghana", "Benin", "Sierra Leone"],
+    "explanation": "Fishing communities on the island of Saint-Louis developed the dish.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/ceebu-jen-a-culinary-art-of-senegal-01748"
+  },
+  {
+    "id": "v2-food-hard-3",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "Which tree supplies the leaves wrapped around kakinoha zushi in Japan’s Nara Prefecture?",
+    "options": ["Persimmon", "Cherry", "Fig", "Mulberry"],
+    "explanation": "The leaf wraps a pressed portion of rice topped with mackerel or salmon.",
+    "source": "Japan’s Ministry of Agriculture, Forestry and Fisheries",
+    "url": "https://www.maff.go.jp/e/policies/market/dento_syoku/menu/kakinoha_zusi.html"
+  },
+  {
+    "id": "v2-food-hard-4",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "Which spice comes from the lacy red covering around a nutmeg seed?",
+    "options": ["Mace", "Allspice", "Cardamom", "Sumac"],
+    "explanation": "Each fruit yields much less of this covering, called the aril, than it does nutmeg.",
+    "source": "University of Illinois Extension",
+    "url": "https://extension.illinois.edu/blogs/good-growing/2026-11-27-one-fruit-two-spices-nutmeg-and-mace"
+  },
+  {
+    "id": "v2-food-hard-5",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "Which Chinese province produces most pu-erh tea?",
+    "options": ["Yunnan", "Fujian", "Anhui", "Zhejiang"],
+    "explanation": "Tea makers in Yunnan use the large leaves of the assamica variety for pu-erh.",
+    "source": "Oregon State University",
+    "url": "https://lpi.oregonstate.edu/mic/food-beverages/tea"
+  },
+  {
+    "id": "v2-food-hard-6",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "What tool do inspectors tap against a wheel of Parmigiano Reggiano to judge its internal texture?",
+    "options": [
+      "A small hammer",
+      "A tuning fork",
+      "A wooden dowel",
+      "A metal spoon"
+    ],
+    "explanation": "At 12 months, wheels that pass the tapping test and visual inspection earn an oval brand.",
+    "source": "Parmigiano Reggiano Consortium",
+    "url": "https://www.parmigianoreggiano.com/faq"
+  },
+  {
+    "id": "v2-history-easy-1",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "What did brothers Orville and Wilbur Wright take turns piloting in December 1903?",
+    "options": [
+      "An airplane",
+      "A submarine",
+      "A hot-air balloon",
+      "A racing car"
+    ],
+    "explanation": "Orville’s first flight that morning lasted 12 seconds and covered 120 feet.",
+    "source": "Library of Congress",
+    "url": "https://www.loc.gov/item/today-in-history/december-17/"
+  },
+  {
+    "id": "v2-history-easy-2",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "Which empire built Machu Picchu high in the Andes?",
+    "options": ["Inca", "Roman", "Aztec", "Persian"],
+    "explanation": "Inca builders laid out the terraces on steep mountain slopes in the 1400s.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/274/"
+  },
+  {
+    "id": "v2-history-easy-3",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "Who became South Africa’s president after the country’s historic 1994 election?",
+    "options": ["Nelson Mandela", "Desmond Tutu", "Kofi Annan", "Thabo Mbeki"],
+    "explanation": "South Africans of all races voted together for the first time that April.",
+    "source": "South African History Online",
+    "url": "https://sahistory.org.za/classroom/grade-6/democracy-and-citizenship-south-africa"
+  },
+  {
+    "id": "v2-history-easy-4",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "Where was the Statue of Liberty built before it was shipped to New York?",
+    "options": ["France", "Italy", "Spain", "Britain"],
+    "explanation": "Workers took the statue apart in France and shipped it to New York in 1885.",
+    "source": "National Park Service",
+    "url": "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+  },
+  {
+    "id": "v2-history-easy-5",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "Who took the first human steps on the Moon in 1969?",
+    "options": ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "John Glenn"],
+    "explanation": "Armstrong commanded Apollo 11 on his second trip into space.",
+    "source": "NASA",
+    "url": "https://www.nasa.gov/mission/apollo-11/"
+  },
+  {
+    "id": "v2-history-easy-6",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "Which European city saw the wall between its eastern and western sectors fall in 1989?",
+    "options": ["Berlin", "Vienna", "Prague", "Warsaw"],
+    "explanation": "The wall had divided Berlin since 1961.",
+    "source": "HISTORY",
+    "url": "https://www.history.com/articles/berlin-wall"
+  },
+  {
+    "id": "v2-history-medium-1",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "How many provinces did Canada have at Confederation in 1867?",
+    "options": ["Four", "Six", "Eight", "Ten"],
+    "explanation": "Ontario, Quebec, New Brunswick and Nova Scotia formed the original union.",
+    "source": "Government of Canada",
+    "url": "https://www.canada.ca/en/intergovernmental-affairs/services/provinces-territories.html"
+  },
+  {
+    "id": "v2-history-medium-2",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "When Mansa Musa handed out gold in Cairo on his pilgrimage to Mecca, which empire did he rule?",
+    "options": ["Mali", "Songhai", "Ghana", "Aksum"],
+    "explanation": "His caravan spent and gave away enough gold to lower its value in Egypt.",
+    "source": "National Geographic",
+    "url": "https://education.nationalgeographic.org/resource/mansa-musa-musa-i-mali/"
+  },
+  {
+    "id": "v2-history-medium-3",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "Mexico City rose on the ruins of which Aztec capital?",
+    "options": ["Tenochtitlan", "Teotihuacan", "Chichén Itzá", "Tikal"],
+    "explanation": "Spanish settlers built the city over Tenochtitlan in the 1500s.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/412"
+  },
+  {
+    "id": "v2-history-medium-4",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "Which country gave women the vote in parliamentary elections in 1893?",
+    "options": ["New Zealand", "Australia", "Canada", "Ireland"],
+    "explanation": "Women voted in New Zealand’s general election just ten weeks after the law passed.",
+    "source": "NZ History",
+    "url": "https://nzhistory.govt.nz/page/women-vote-first-general-election"
+  },
+  {
+    "id": "v2-history-medium-5",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "Which emperor commissioned the Taj Mahal in memory of his wife?",
+    "options": ["Shah Jahan", "Akbar", "Jahangir", "Babur"],
+    "explanation": "The white marble mausoleum in Agra honours Mumtaz Mahal.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/252/"
+  },
+  {
+    "id": "v2-history-medium-6",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "In what language did Gutenberg print his famous Bible in Mainz?",
+    "options": ["Latin", "German", "Greek", "Hebrew"],
+    "explanation": "Gutenberg used a translation known as the Vulgate.",
+    "source": "Library of Congress",
+    "url": "https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html"
+  },
+  {
+    "id": "v2-history-hard-1",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "Where was the first version of Magna Carta issued in 1215?",
+    "options": ["Runnymede", "Windsor", "Westminster", "Hampton Court"],
+    "explanation": "Runnymede is a field on the Thames between Windsor and Staines.",
+    "source": "UK Parliament",
+    "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/originsofparliament/birthofparliament/overview/magnacarta/"
+  },
+  {
+    "id": "v2-history-hard-2",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "Which pharaoh does the decree on the Rosetta Stone praise?",
+    "options": ["Ptolemy V", "Ptolemy I", "Ramesses II", "Thutmose III"],
+    "explanation": "Egyptian priests drew up the decree in Memphis in 196 BCE.",
+    "source": "British Museum",
+    "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=22"
+  },
+  {
+    "id": "v2-history-hard-3",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "Where did Donald Smith drive the last spike of the Canadian Pacific Railway in 1885?",
+    "options": ["Craigellachie", "Kamloops", "Revelstoke", "Banff"],
+    "explanation": "Smith completed the railway in British Columbia on November 7.",
+    "source": "Canadian Museum of History",
+    "url": "https://www.historymuseum.ca/teachers-zone/history-box/colonial-canada/last-spike/"
+  },
+  {
+    "id": "v2-history-hard-4",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "Which people developed Petra into a caravan city linking Arabia, Egypt and Syria?",
+    "options": ["Nabataeans", "Hittites", "Sumerians", "Minoans"],
+    "explanation": "The Nabataeans carved part of Petra directly into rock between the Red Sea and the Dead Sea.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/326/"
+  },
+  {
+    "id": "v2-history-hard-5",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "Which ship made the official opening transit of the Panama Canal in 1914?",
+    "options": ["SS Ancon", "SS Great Eastern", "RMS Olympic", "RMS Aquitania"],
+    "explanation": "The Ancon carried 200 people from the Atlantic to the Pacific, including Panama’s president.",
+    "source": "Panama Canal Authority",
+    "url": "https://pancanal.com/en/history-in-pictures-107-years-of-the-panama-canal/"
+  },
+  {
+    "id": "v2-history-hard-6",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "The ruins of Great Zimbabwe preserve the history of which people?",
+    "options": ["Shona", "Zulu", "Xhosa", "Tswana"],
+    "explanation": "The Shona settlement included a large oval enclosure dating to the 1300s.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/00364"
+  },
+  {
+    "id": "v2-culture-easy-1",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "Who painted the swirling sky of The Starry Night in 1889?",
+    "options": [
+      "Vincent van Gogh",
+      "Claude Monet",
+      "Pablo Picasso",
+      "Henri Matisse"
+    ],
+    "explanation": "Van Gogh worked on the night scene in daylight over several sessions.",
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/collection/works/79802"
+  },
+  {
+    "id": "v2-culture-easy-2",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "Who played drums alongside John Lennon, Paul McCartney and George Harrison in the Beatles?",
+    "options": ["Ringo Starr", "Charlie Watts", "Keith Moon", "John Bonham"],
+    "explanation": "Starr played drums while McCartney usually handled the bass.",
+    "source": "Rock & Roll Hall of Fame",
+    "url": "https://library.rockhall.com/beatles"
+  },
+  {
+    "id": "v2-culture-easy-3",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "Which museum displays Leonardo’s Mona Lisa in its Salle des États?",
+    "options": ["The Louvre", "The Prado", "The Uffizi", "The British Museum"],
+    "explanation": "The Louvre chose its largest room to accommodate the crowds.",
+    "source": "Musée du Louvre",
+    "url": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana"
+  },
+  {
+    "id": "v2-culture-easy-4",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "Which Caribbean island gave the world reggae music?",
+    "options": ["Jamaica", "Cuba", "Barbados", "Martinique"],
+    "explanation": "Reggae took shape in communities in western Kingston.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/decisions/13.COM/10.B.18"
+  },
+  {
+    "id": "v2-culture-easy-5",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "Which instrument did jazz singer Louis Armstrong famously play?",
+    "options": ["Trumpet", "Clarinet", "Double bass", "Piano"],
+    "explanation": "The New Orleans musician nicknamed Satchmo also played the cornet.",
+    "source": "Jazz in America",
+    "url": "https://jazzinamerica.org/JazzResources/MusiciansDetail/474/True"
+  },
+  {
+    "id": "v2-culture-easy-6",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "Which country is home to the Andalusian tradition of flamenco?",
+    "options": ["Spain", "Italy", "Greece", "Portugal"],
+    "explanation": "Flamenco brings singing, dancing and guitar playing together.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/decisions/5.COM/6.39"
+  },
+  {
+    "id": "v2-culture-medium-1",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "Whose painting The Persistence of Memory shows watches draping over objects as if melting?",
+    "options": ["Salvador Dalí", "René Magritte", "Max Ernst", "Joan Miró"],
+    "explanation": "Dalí compared the softness of the watches to Camembert cheese.",
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/collection/works/79018"
+  },
+  {
+    "id": "v2-culture-medium-2",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "Tango developed in Buenos Aires and which city across the Río de la Plata?",
+    "options": ["Montevideo", "Santiago", "Lima", "São Paulo"],
+    "explanation": "Working communities in Argentina and Uruguay shaped the music and dance.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/tango-00258"
+  },
+  {
+    "id": "v2-culture-medium-3",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "In Self-Portrait with Cropped Hair, what does Frida Kahlo hold in her hand?",
+    "options": ["Scissors", "A hand mirror", "A paintbrush", "A comb"],
+    "explanation": "Kahlo sits in an oversized suit with cut locks of hair scattered around her.",
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/collection/works/78333"
+  },
+  {
+    "id": "v2-culture-medium-4",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "Which Beethoven symphony features singers performing the Ode to Joy?",
+    "options": ["Ninth", "Third", "Fifth", "Seventh"],
+    "explanation": "The symphony premiered in Vienna in 1824 with singers performing Schiller’s words.",
+    "source": "Boston Symphony Orchestra",
+    "url": "https://www.bso.org/works/beethoven-symphony-no-9-in-d-minor-op-125-cho"
+  },
+  {
+    "id": "v2-culture-medium-5",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "In traditional Indonesian batik, what do artisans use to keep dye off parts of the cloth?",
+    "options": ["Hot wax", "Rice flour", "Charcoal", "Chalk"],
+    "explanation": "Artists draw lines and dots in wax, then remove it with boiling water after dyeing.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/batik-indonesian-00170"
+  },
+  {
+    "id": "v2-culture-medium-6",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "Which artist dressed a wax sculpture of a young dancer in a real tutu for an 1881 exhibition?",
+    "options": [
+      "Edgar Degas",
+      "Auguste Rodin",
+      "Édouard Manet",
+      "Camille Claudel"
+    ],
+    "explanation": "The dancer also wore ballet slippers and a wig made of human hair.",
+    "source": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/196439"
+  },
+  {
+    "id": "v2-culture-hard-1",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "What Dutch term describes an imagined character study like Vermeer’s Girl with a Pearl Earring?",
+    "options": ["Tronie", "Vanitas", "Stilleven", "Landschap"],
+    "explanation": "A tronie depicts a type of person, here a girl in a turban with an enormous pearl.",
+    "source": "Mauritshuis",
+    "url": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/"
+  },
+  {
+    "id": "v2-culture-hard-2",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "Which instrument gives the Sugar Plum Fairy her distinctive sound in Tchaikovsky’s The Nutcracker?",
+    "options": ["Celesta", "Glockenspiel", "Harpsichord", "Dulcimer"],
+    "explanation": "The celesta accompanies the fairy’s entrance in the second act.",
+    "source": "New York City Ballet",
+    "url": "https://podcast.nycballet.com/website/episode-35-see-the-music-george-balanchines-the-nutcracker"
+  },
+  {
+    "id": "v2-culture-hard-3",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "Whose design won the international competition for the Sydney Opera House in 1957?",
+    "options": ["Jørn Utzon", "Eero Saarinen", "Alvar Aalto", "Arne Jacobsen"],
+    "explanation": "Utzon set the concert halls side by side beneath shell-shaped roofs.",
+    "source": "Sydney Opera House",
+    "url": "https://www.sydneyoperahouse.com/our-story/jorn-utzon"
+  },
+  {
+    "id": "v2-culture-hard-4",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "In Japanese kabuki theatre, what is an onnagata?",
+    "options": [
+      "A male actor in female roles",
+      "An actor holding a fixed pose",
+      "A musician behind a screen",
+      "A narrator of comic scenes"
+    ],
+    "explanation": "An onnagata specializes in female roles, while a dramatic held pose is called a mie.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/kabuki-theatre-00163?RL=00163"
+  },
+  {
+    "id": "v2-culture-hard-5",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "Which enormous canvas by Veronese hangs opposite the Mona Lisa?",
+    "options": [
+      "The Wedding Feast at Cana",
+      "The Feast in the House of Levi",
+      "The Family of Darius",
+      "The Adoration of the Magi"
+    ],
+    "explanation": "Veronese’s banquet fills the facing wall in the Salle des États.",
+    "source": "Musée du Louvre",
+    "url": "https://www.louvre.fr/en/explore/the-palace/from-the-mona-lisa-to-the-wedding-feast-at-cana"
+  },
+  {
+    "id": "v2-culture-hard-6",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "What is Papageno’s job in Mozart’s opera The Magic Flute?",
+    "options": ["Bird catcher", "Bell maker", "Beekeeper", "Court musician"],
+    "explanation": "Papageno joins Prince Tamino on a quest to rescue Pamina.",
+    "source": "English National Opera",
+    "url": "https://www.eno.org/operas/the-magic-flute/"
+  },
+  {
+    "id": "v2-books-easy-1",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "Which animal does Alice chase after seeing it check a pocket watch?",
+    "options": [
+      "A white rabbit",
+      "A dormouse",
+      "A striped cat",
+      "A brown hare"
+    ],
+    "explanation": "The rabbit pulls the watch from its waistcoat just before Alice follows it down a hole.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/11/pg11-images.html"
+  },
+  {
+    "id": "v2-books-easy-2",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "Who wrote Frankenstein?",
+    "options": [
+      "Mary Shelley",
+      "Charlotte Brontë",
+      "Bram Stoker",
+      "Edgar Allan Poe"
+    ],
+    "explanation": "Shelley gave the novel the subtitle The Modern Prometheus.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/84/pg84-images.html"
+  },
+  {
+    "id": "v2-books-easy-3",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "In which Jane Austen novel do Elizabeth Bennet and Mr Darcy fall in love?",
+    "options": [
+      "Pride and Prejudice",
+      "Sense and Sensibility",
+      "Persuasion",
+      "Emma"
+    ],
+    "explanation": "Elizabeth’s early dislike of Darcy gives way to love as she learns more about him.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html"
+  },
+  {
+    "id": "v2-books-easy-4",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "Which doctor helps Sherlock Holmes solve cases in Arthur Conan Doyle’s stories?",
+    "options": ["Dr Watson", "Dr Jekyll", "Dr Seward", "Dr Lanyon"],
+    "explanation": "Holmes introduces Watson as both a friend and a colleague in A Scandal in Bohemia.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/1661/pg1661-images.html"
+  },
+  {
+    "id": "v2-books-easy-5",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "What is the name of Dorothy’s dog in The Wonderful Wizard of Oz?",
+    "options": ["Toto", "Buster", "Rover", "Sandy"],
+    "explanation": "The little black dog makes Dorothy laugh on the grey Kansas prairie.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/55/pg55-images.html"
+  },
+  {
+    "id": "v2-books-easy-6",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "How many March sisters are at the heart of Little Women?",
+    "options": ["Four", "Three", "Five", "Six"],
+    "explanation": "Meg, Jo, Beth and Amy spend the opening chapter worrying about Christmas.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/514/pg514-images.html"
+  },
+  {
+    "id": "v2-books-medium-1",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "What name does the narrator of Moby-Dick ask readers to call him?",
+    "options": ["Ishmael", "Ahab", "Starbuck", "Queequeg"],
+    "explanation": "Ishmael introduces himself before explaining why he wanted to go to sea.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/2701/pg2701-images.html"
+  },
+  {
+    "id": "v2-books-medium-2",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "In The Great Gatsby, where does Nick Carraway live next door to Jay Gatsby?",
+    "options": ["West Egg", "East Egg", "Great Neck", "Port Washington"],
+    "explanation": "Nick lives between two huge houses in the less fashionable of the two Eggs.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/64317/pg64317-images.html"
+  },
+  {
+    "id": "v2-books-medium-3",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "Whose journal opens Bram Stoker’s Dracula?",
+    "options": [
+      "Jonathan Harker",
+      "Mina Murray",
+      "John Seward",
+      "Lucy Westenra"
+    ],
+    "explanation": "Harker describes researching Transylvania at the British Museum before his trip.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/345/pg345-images.html"
+  },
+  {
+    "id": "v2-books-medium-4",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "Who travels with Don Quixote as his squire in the novel by Cervantes?",
+    "options": [
+      "Sancho Panza",
+      "Dulcinea del Toboso",
+      "Rocinante",
+      "Sansón Carrasco"
+    ],
+    "explanation": "Don Quixote later advises Sancho on how to govern an island.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/996/pg996-images.html"
+  },
+  {
+    "id": "v2-books-medium-5",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "What is Gregor Samsa’s job before his strange transformation in Kafka’s Metamorphosis?",
+    "options": [
+      "Travelling salesman",
+      "Bank clerk",
+      "Schoolteacher",
+      "Railway conductor"
+    ],
+    "explanation": "A collection of textile samples still lies on his table when he wakes up.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/5200/pg5200-images.html"
+  },
+  {
+    "id": "v2-books-medium-6",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "Which fictional village is home to Anne of Green Gables?",
+    "options": ["Avonlea", "Cranford", "Highbury", "Middlemarch"],
+    "explanation": "The Cuthberts’ house is barely visible from the main road through Avonlea.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/45/pg45-images.html"
+  },
+  {
+    "id": "v2-books-hard-1",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "What is young Jane reading in the window seat in the opening chapter of Jane Eyre?",
+    "options": [
+      "Bewick’s History of British Birds",
+      "The Pilgrim’s Progress",
+      "Gulliver’s Travels",
+      "Robinson Crusoe"
+    ],
+    "explanation": "Jane picks a book with pictures and lingers over Bewick’s descriptions of seabirds.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/1260/pg1260-images.html"
+  },
+  {
+    "id": "v2-books-hard-2",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "In Wuthering Heights, which property does Mr Lockwood rent from Heathcliff?",
+    "options": [
+      "Thrushcross Grange",
+      "Wuthering Heights",
+      "Thornfield Hall",
+      "Gateshead Hall"
+    ],
+    "explanation": "Lockwood introduces himself as the new tenant when he visits his landlord.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/768/pg768-images.html"
+  },
+  {
+    "id": "v2-books-hard-3",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "Who paints the portrait in Oscar Wilde’s The Picture of Dorian Gray?",
+    "options": [
+      "Basil Hallward",
+      "Henry Wotton",
+      "Alan Campbell",
+      "James Vane"
+    ],
+    "explanation": "Lord Henry urges Basil to exhibit the portrait at the Grosvenor.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/174/pg174-images.html"
+  },
+  {
+    "id": "v2-books-hard-4",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "What is the name of the inn run by Jim Hawkins’s father at the start of Treasure Island?",
+    "options": [
+      "The Admiral Benbow",
+      "The Spy-glass",
+      "The Jolly Roger",
+      "The Hispaniola"
+    ],
+    "explanation": "An old sailor takes a room at the inn in the opening chapter.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/120/pg120-images.html"
+  },
+  {
+    "id": "v2-books-hard-5",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "In Around the World in Eighty Days, which card game does Phileas Fogg play?",
+    "options": ["Whist", "Piquet", "Écarté", "Cribbage"],
+    "explanation": "Fogg sets his winnings aside for charity.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/103/pg103-images.html"
+  },
+  {
+    "id": "v2-books-hard-6",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "What is Pip’s full name in Charles Dickens’s Great Expectations?",
+    "options": [
+      "Philip Pirrip",
+      "Peter Pocket",
+      "Philip Pumblechook",
+      "Peregrine Pipkin"
+    ],
+    "explanation": "As a child, Philip shortens his own name to the one syllable he can manage.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/1400/pg1400-images.html"
+  },
+  {
+    "id": "v2-space-easy-7",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "Which former ninth planet became a dwarf planet in 2006?",
+    "options": ["Pluto", "Neptune", "Uranus", "Saturn"],
+    "explanation": "Astronomers adopted a new definition of a planet that left eight in our solar system.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/planets/"
+  },
+  {
+    "id": "v2-space-easy-8",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "Which force keeps Earth in orbit around the Sun?",
+    "options": ["Gravity", "Magnetism", "Friction", "Buoyancy"],
+    "explanation": "The Sun’s gravity holds everything from planets to tiny bits of dust in orbit.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/sun/facts/"
+  },
+  {
+    "id": "v2-space-easy-9",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "Which icy visitor can grow a long, bright tail as it approaches the Sun?",
+    "options": ["A comet", "A planet", "A black hole", "A star"],
+    "explanation": "Sunlight and the solar wind push dust and gas away from a comet.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "id": "v2-space-easy-10",
+    "topic": "Space",
+    "difficulty": "Easy",
+    "prompt": "Which planet has room for about a thousand Earths by volume?",
+    "options": ["Jupiter", "Mars", "Neptune", "Saturn"],
+    "explanation": "The biggest planet in our solar system also spins once in just under ten hours.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  {
+    "id": "v2-space-medium-7",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "Which planet has a surface hot enough to melt lead thanks to a runaway greenhouse effect?",
+    "options": ["Venus", "Mercury", "Mars", "Earth"],
+    "explanation": "Venus traps so much heat that its surface temperature reaches about 467°C.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  {
+    "id": "v2-space-medium-8",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "Which star is the Sun’s closest stellar neighbor?",
+    "options": ["Proxima Centauri", "Sirius", "Barnard’s Star", "Vega"],
+    "explanation": "This red dwarf is about 4.24 light-years from the Sun.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/sun/facts/"
+  },
+  {
+    "id": "v2-space-medium-9",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "What makes up the bright rings of Saturn?",
+    "options": [
+      "Chunks of ice and rock",
+      "Bands of hot gas",
+      "Liquid metal droplets",
+      "Clouds of water vapor"
+    ],
+    "explanation": "The particles range from grains of dust to pieces as big as mountains.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/saturn/facts/"
+  },
+  {
+    "id": "v2-space-medium-10",
+    "topic": "Space",
+    "difficulty": "Medium",
+    "prompt": "What kind of stellar remnant will the Sun eventually leave behind?",
+    "options": [
+      "A white dwarf",
+      "A black hole",
+      "A neutron star",
+      "A brown dwarf"
+    ],
+    "explanation": "After the Sun sheds its outer layers, its exposed core will gradually cool.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/universe/stars/types/"
+  },
+  {
+    "id": "v2-space-hard-7",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "Which large moon orbits Neptune in the opposite direction to the planet’s spin?",
+    "options": ["Triton", "Titan", "Callisto", "Europa"],
+    "explanation": "Triton’s unusual orbit suggests Neptune may have captured it long ago.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/neptune/neptune-facts/"
+  },
+  {
+    "id": "v2-space-hard-8",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "Which two liquids carve channels and fill lakes on Saturn’s moon Titan?",
+    "options": [
+      "Methane and ethane",
+      "Water and ammonia",
+      "Nitrogen and oxygen",
+      "Hydrogen and helium"
+    ],
+    "explanation": "Titan is so cold that water ice acts like rock while liquid hydrocarbons flow over it.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/saturn/moons/titan/facts/"
+  },
+  {
+    "id": "v2-space-hard-9",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "What shape does the jet stream around Saturn’s north pole trace?",
+    "options": ["A hexagon", "An octagon", "A pentagon", "A triangle"],
+    "explanation": "The six-sided wind pattern surrounds a huge storm and spans about 30,000 kilometers.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/saturn/facts/"
+  },
+  {
+    "id": "v2-space-hard-10",
+    "topic": "Space",
+    "difficulty": "Hard",
+    "prompt": "Which comet supplied the dust that NASA’s Stardust mission brought back to Earth in 2006?",
+    "options": ["Wild 2", "Tempel 1", "Borrelly", "Hartley 2"],
+    "explanation": "Stardust collected the particles as it flew within about 236 kilometers of the comet’s nucleus.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/solar-system/comets/facts/"
+  },
+  {
+    "id": "v2-earth-easy-7",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "Which continent holds the vast majority of Earth’s glacier ice?",
+    "options": ["Antarctica", "Asia", "Europe", "North America"],
+    "explanation": "Antarctica accounts for roughly nine tenths of the world’s glacial ice.",
+    "source": "USGS",
+    "url": "https://www.usgs.gov/faqs/what-a-glacier"
+  },
+  {
+    "id": "v2-earth-easy-8",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "When molten rock flows out of a volcano onto the ground, what do we call it?",
+    "options": ["Lava", "Magma", "Granite", "Ash"],
+    "explanation": "Magma becomes lava when it reaches the surface.",
+    "source": "USGS",
+    "url": "https://www.usgs.gov/programs/vhp/about-volcanoes"
+  },
+  {
+    "id": "v2-earth-easy-9",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "The Great Barrier Reef stretches along the coast of which country?",
+    "options": ["Australia", "South Africa", "Brazil", "Indonesia"],
+    "explanation": "Nearly 3,000 reefs make up this enormous coral system off Queensland.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/gbrlargeststructure.html"
+  },
+  {
+    "id": "v2-earth-easy-10",
+    "topic": "Earth",
+    "difficulty": "Easy",
+    "prompt": "Which part of the water cycle includes rain, hail and snow falling from clouds?",
+    "options": ["Precipitation", "Evaporation", "Condensation", "Infiltration"],
+    "explanation": "Gravity pulls these forms of water back to Earth’s surface.",
+    "source": "USGS",
+    "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-cycle"
+  },
+  {
+    "id": "v2-earth-medium-7",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "Which of Earth’s four main layers is the thickest?",
+    "options": ["Mantle", "Inner core", "Outer core", "Crust"],
+    "explanation": "The mantle stretches about 2,900 kilometers from the crust to the outer core.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/earth/facts/"
+  },
+  {
+    "id": "v2-earth-medium-8",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "What do we call a coastal body of water where river water mixes with seawater?",
+    "options": ["An estuary", "An aquifer", "An oxbow lake", "A glacier"],
+    "explanation": "Chesapeake Bay is one example of this meeting place for fresh and salt water.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/estuary.html"
+  },
+  {
+    "id": "v2-earth-medium-9",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "Where did the 1884 International Meridian Conference place the prime meridian?",
+    "options": ["Greenwich", "Paris", "Lisbon", "Rome"],
+    "explanation": "The chosen line passed through a telescope at the Royal Observatory.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/longitude.html"
+  },
+  {
+    "id": "v2-earth-medium-10",
+    "topic": "Earth",
+    "difficulty": "Medium",
+    "prompt": "Which sedimentary rock forms from layers of compressed plant remains?",
+    "options": ["Coal", "Sandstone", "Coquina", "Rock salt"],
+    "explanation": "Layers of dead plants compact over time to form this carbon-rich rock.",
+    "source": "National Park Service",
+    "url": "https://www.nps.gov/subjects/geology/sedimentary.htm"
+  },
+  {
+    "id": "v2-earth-hard-7",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "Which strait hides an enormous underwater waterfall between Greenland and Iceland?",
+    "options": [
+      "Denmark Strait",
+      "Davis Strait",
+      "Bering Strait",
+      "Hudson Strait"
+    ],
+    "explanation": "Cold, dense water sinks beneath warmer water and pours over a drop in the seafloor.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/largest-waterfall.html"
+  },
+  {
+    "id": "v2-earth-hard-8",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "What collective term covers volcanic rock fragments ranging from tiny ash to large blocks?",
+    "options": ["Tephra", "Moraine", "Alluvium", "Loess"],
+    "explanation": "Ash consists of the smallest fragments of tephra that a volcano ejects.",
+    "source": "USGS",
+    "url": "https://www.usgs.gov/programs/vhp/about-volcanoes"
+  },
+  {
+    "id": "v2-earth-hard-9",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "Which Canadian bay has record tidal ranges at Burntcoat Head?",
+    "options": ["Bay of Fundy", "Hudson Bay", "Georgian Bay", "Ungava Bay"],
+    "explanation": "The Bay of Fundy separates New Brunswick from Nova Scotia.",
+    "source": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/highesttide.html"
+  },
+  {
+    "id": "v2-earth-hard-10",
+    "topic": "Earth",
+    "difficulty": "Hard",
+    "prompt": "What do geologists call the alignment of minerals into parallel layers in metamorphic rock?",
+    "options": ["Foliation", "Grading", "Vesiculation", "Cross-bedding"],
+    "explanation": "Pressure can line up flat or elongated minerals, giving rocks such as slate their layered texture.",
+    "source": "National Park Service",
+    "url": "https://www.nps.gov/subjects/geology/metamorphic.htm"
+  },
+  {
+    "id": "v2-science-easy-7",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Which reddish metal commonly carries electricity through household wiring?",
+    "options": ["Copper", "Aluminum", "Tin", "Silver"],
+    "explanation": "Copper conducts electricity well and bends easily into wire.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/29/copper"
+  },
+  {
+    "id": "v2-science-easy-8",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Why does an ordinary ice cube float in a glass of water?",
+    "options": [
+      "It’s less dense than water",
+      "It’s denser than water",
+      "It’s exactly as dense as water",
+      "It contains no water molecules"
+    ],
+    "explanation": "Water molecules spread farther apart as they form ice crystals.",
+    "source": "USGS",
+    "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-density"
+  },
+  {
+    "id": "v2-science-easy-9",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Which gas do green leaves release as a byproduct of photosynthesis?",
+    "options": ["Oxygen", "Helium", "Hydrogen", "Neon"],
+    "explanation": "The oxygen escapes through tiny openings in the leaves.",
+    "source": "University of Wisconsin–Madison",
+    "url": "https://hort.extension.wisc.edu/essentials-of-green-growing-plants/"
+  },
+  {
+    "id": "v2-science-easy-10",
+    "topic": "Science",
+    "difficulty": "Easy",
+    "prompt": "Which element combines with oxygen to form water?",
+    "options": ["Hydrogen", "Nitrogen", "Carbon", "Sulfur"],
+    "explanation": "Antoine Lavoisier named hydrogen for its ability to form water.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/1/hydrogen"
+  },
+  {
+    "id": "v2-science-medium-7",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "What invisible light do traditional TV remotes use to change channels?",
+    "options": ["Infrared", "Ultraviolet", "X-rays", "Gamma rays"],
+    "explanation": "A typical remote emits light with a wavelength around 940 nanometers.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/ems/07_infraredwaves/"
+  },
+  {
+    "id": "v2-science-medium-8",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "What are the tiny pores that let carbon dioxide enter a leaf?",
+    "options": ["Stomata", "Chloroplasts", "Root hairs", "Petals"],
+    "explanation": "The same openings also let water vapor escape.",
+    "source": "University of Wisconsin–Madison",
+    "url": "https://hort.extension.wisc.edu/essentials-of-green-growing-plants/"
+  },
+  {
+    "id": "v2-science-medium-9",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "What property of a wave do you measure by counting how many crests pass each second?",
+    "options": ["Frequency", "Wavelength", "Amplitude", "Speed"],
+    "explanation": "One crest per second corresponds to a frequency of one hertz.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/ems/02_anatomy/"
+  },
+  {
+    "id": "v2-science-medium-10",
+    "topic": "Science",
+    "difficulty": "Medium",
+    "prompt": "What color does a glass sign tube filled with pure neon glow when switched on?",
+    "options": ["Reddish orange", "Bright blue", "Pale green", "Deep purple"],
+    "explanation": "Sign makers use other gases to produce different colors.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/10/neon"
+  },
+  {
+    "id": "v2-science-hard-7",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "Which metal melts just below 30°C at normal atmospheric pressure?",
+    "options": ["Gallium", "Indium", "Mercury", "Tin"],
+    "explanation": "Gallium changes from solid to liquid at about 29.76°C.",
+    "source": "Royal Society of Chemistry",
+    "url": "https://periodic-table.rsc.org/element/31/gallium"
+  },
+  {
+    "id": "v2-science-hard-8",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "Which particle carries the strong force between quarks?",
+    "options": ["Gluon", "Photon", "Z boson", "Muon"],
+    "explanation": "Physicists group gluons and other force carriers together as bosons.",
+    "source": "CERN",
+    "url": "https://home.cern/science/physics/standard-model"
+  },
+  {
+    "id": "v2-science-hard-9",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "Which kind of pressure keeps hydrated plant cells expanded and leaves firm?",
+    "options": [
+      "Turgor pressure",
+      "Vapor pressure",
+      "Partial pressure",
+      "Atmospheric pressure"
+    ],
+    "explanation": "As cells lose water, turgor pressure drops and the plant wilts.",
+    "source": "University of Wisconsin–Madison",
+    "url": "https://hort.extension.wisc.edu/essentials-of-green-growing-plants/"
+  },
+  {
+    "id": "v2-science-hard-10",
+    "topic": "Science",
+    "difficulty": "Hard",
+    "prompt": "Which constant has a fixed value in joule-seconds that defines the modern kilogram?",
+    "options": [
+      "Planck constant",
+      "Boltzmann constant",
+      "Avogadro constant",
+      "Gravitational constant"
+    ],
+    "explanation": "The definition links mass to the meter and second by fixing the value of Planck’s constant.",
+    "source": "NIST",
+    "url": "https://www.nist.gov/si-redefinition/definitions-si-base-units"
+  },
+  {
+    "id": "v2-animals-easy-7",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "How many legs does a spider normally have?",
+    "options": ["Eight", "Six", "Ten", "Twelve"],
+    "explanation": "Spiders have four pairs of legs, while insects have three.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/spider"
+  },
+  {
+    "id": "v2-animals-easy-8",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "Which of these flying animals is a mammal?",
+    "options": ["Bat", "Swift", "Flying fish", "Dragonfly"],
+    "explanation": "Many bats hunt insects by listening for the echoes of their own high-pitched calls.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/bat"
+  },
+  {
+    "id": "v2-animals-easy-9",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "Which big cat has a coat of dark stripes that scientists use to tell individuals apart?",
+    "options": ["Tiger", "Jaguar", "Leopard", "Cheetah"],
+    "explanation": "Each tiger has a unique stripe pattern that also helps it hide in tall grass.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/tiger"
+  },
+  {
+    "id": "v2-animals-easy-10",
+    "topic": "Animals",
+    "difficulty": "Easy",
+    "prompt": "Which part of an elephant’s face acts as both its nose and its upper lip?",
+    "options": ["Its trunk", "Its tusk", "Its cheek", "Its lower jaw"],
+    "explanation": "The muscular trunk can lift a log or pick up a single piece of straw.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/elephant"
+  },
+  {
+    "id": "v2-animals-medium-7",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "What does a camel store in its hump for times when food is scarce?",
+    "options": ["Fat", "Water", "Starch", "Undigested grass"],
+    "explanation": "A camel’s hump can start to droop as the animal uses up its reserves.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/camel"
+  },
+  {
+    "id": "v2-animals-medium-8",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "Which is the largest living species of lizard?",
+    "options": [
+      "Komodo dragon",
+      "Green iguana",
+      "Gila monster",
+      "Nile monitor"
+    ],
+    "explanation": "The Komodo dragon belongs to an ancient group of reptiles called monitor lizards.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/komodo-dragon"
+  },
+  {
+    "id": "v2-animals-medium-9",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "Where does a male emperor penguin balance its egg while it incubates?",
+    "options": [
+      "On its feet",
+      "On its back",
+      "In a nest of stones",
+      "Between its flippers"
+    ],
+    "explanation": "A fold of skin covers the egg and keeps it warm above the Antarctic ice.",
+    "source": "Australian Antarctic Program",
+    "url": "https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/breeding-cycle/"
+  },
+  {
+    "id": "v2-animals-medium-10",
+    "topic": "Animals",
+    "difficulty": "Medium",
+    "prompt": "Which animal provides shelter for clownfish among its tentacles?",
+    "options": ["Sea anemone", "Moon jelly", "Reef octopus", "Cuttlefish"],
+    "explanation": "Clownfish find both food and protection among the tentacles of their host.",
+    "source": "Monterey Bay Aquarium",
+    "url": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/clownfish"
+  },
+  {
+    "id": "v2-animals-hard-7",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "What nickname is given to a newly hatched echidna?",
+    "options": ["Puggle", "Leveret", "Hoglet", "Cria"],
+    "explanation": "A puggle leaves its mother’s pouch when its spines start to emerge.",
+    "source": "San Diego Zoo",
+    "url": "https://animals.sandiegozoo.org/animals/echidna"
+  },
+  {
+    "id": "v2-animals-hard-8",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "What does a vampire squid gather with its two long, sticky feeding filaments?",
+    "options": [
+      "Marine snow",
+      "Blood from fish",
+      "Live squid",
+      "Seaweed fronds"
+    ],
+    "explanation": "Marine snow consists of tiny bits of organic debris drifting down from above.",
+    "source": "Monterey Bay Aquarium",
+    "url": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/vampire-squid"
+  },
+  {
+    "id": "v2-animals-hard-9",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "What do ornithologists call a tree where acorn woodpeckers store nuts in thousands of drilled holes?",
+    "options": [
+      "A granary tree",
+      "A lek tree",
+      "A drumming tree",
+      "A midden tree"
+    ],
+    "explanation": "A single granary can hold as many as 50,000 acorns, each in its own hole.",
+    "source": "Cornell Lab of Ornithology",
+    "url": "https://www.allaboutbirds.org/guide/Acorn_Woodpecker/overview"
+  },
+  {
+    "id": "v2-animals-hard-10",
+    "topic": "Animals",
+    "difficulty": "Hard",
+    "prompt": "Which animal is more closely related to a horseshoe crab than a blue crab is?",
+    "options": ["Scorpion", "Lobster", "Hermit crab", "Shrimp"],
+    "explanation": "Horseshoe crabs are close relatives of arachnids such as scorpions, ticks and spiders.",
+    "source": "Smithsonian Ocean",
+    "url": "https://ocean.si.edu/ocean-life/invertebrates/creature-feature-amazing-horseshoe-crab"
+  },
+  {
+    "id": "v2-food-easy-7",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "Which fruit becomes a raisin when dried?",
+    "options": ["Grape", "Plum", "Apricot", "Cherry"],
+    "explanation": "Thompson Seedless is one of the grape varieties used to make raisins.",
+    "source": "USDA",
+    "url": "https://www.ams.usda.gov/sites/default/files/media/Raisin_Standard.pdf#page=4"
+  },
+  {
+    "id": "v2-food-easy-8",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "What sweet liquid do bees gather from flowers to make honey?",
+    "options": ["Nectar", "Pollen", "Dew", "Sap"],
+    "explanation": "A foraging bee carries nectar back to the hive in a special honey stomach.",
+    "source": "Washington State University",
+    "url": "https://askdruniverse.wsu.edu/2018/06/01/bees-make-honey/"
+  },
+  {
+    "id": "v2-food-easy-9",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "Which fruit gives guacamole its creamy green base?",
+    "options": ["Avocado", "Lime", "Tomatillo", "Kiwi"],
+    "explanation": "The avocado, also known as an alligator pear, has a single large pit.",
+    "source": "Harvard T.H. Chan School of Public Health",
+    "url": "https://nutritionsource.hsph.harvard.edu/avocados/"
+  },
+  {
+    "id": "v2-food-easy-10",
+    "topic": "Food",
+    "difficulty": "Easy",
+    "prompt": "Which part of the coffee plant do we roast to make coffee?",
+    "options": ["Seeds", "Leaves", "Roots", "Flowers"],
+    "explanation": "An arabica coffee fruit usually holds two green seeds that turn brown during roasting.",
+    "source": "Royal Botanic Gardens, Kew",
+    "url": "https://www.kew.org/plants/arabica-coffee"
+  },
+  {
+    "id": "v2-food-medium-7",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "What kind of bean are you eating when you order edamame?",
+    "options": ["Soybean", "Lima bean", "Fava bean", "Mung bean"],
+    "explanation": "Farmers harvest edamame when the pods have filled out but are still bright green.",
+    "source": "University of Illinois Extension",
+    "url": "https://extension.illinois.edu/blogs/ilriverhort/2014-06-06-cultur-vatingconnecting-food-and-culture"
+  },
+  {
+    "id": "v2-food-medium-8",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "What gives sweet paprika its vivid red color?",
+    "options": [
+      "Dried red peppers",
+      "Ground sumac berries",
+      "Dried beetroot",
+      "Powdered tomatoes"
+    ],
+    "explanation": "Different pepper varieties give paprika its range of flavors and heat levels.",
+    "source": "University of Illinois Extension",
+    "url": "https://extension.illinois.edu/blogs/healthy-eats-and-repeat/2019-07-17-paprika-story-behind-spice"
+  },
+  {
+    "id": "v2-food-medium-9",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "Which two animals can supply the milk used in Greek feta with protected origin status?",
+    "options": [
+      "Sheep and goats",
+      "Cows and goats",
+      "Sheep and buffalo",
+      "Cows and sheep"
+    ],
+    "explanation": "Hardy local breeds thrive on the native plants of Greece’s steep hillsides.",
+    "source": "European Commission",
+    "url": "https://agriculture.ec.europa.eu/farming/geographical-indications-and-quality-schemes/geographical-indications-food-and-drink/feta-pdo_en"
+  },
+  {
+    "id": "v2-food-medium-10",
+    "topic": "Food",
+    "difficulty": "Medium",
+    "prompt": "What is whole allspice?",
+    "options": [
+      "A dried berry",
+      "A blend of four spices",
+      "A seed pod",
+      "A piece of bark"
+    ],
+    "explanation": "One berry carries notes of cinnamon, nutmeg, cloves and black pepper.",
+    "source": "Royal Botanic Gardens, Kew",
+    "url": "https://www.kew.org/read-and-watch/christmas-spices"
+  },
+  {
+    "id": "v2-food-hard-7",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "Which part of the clove tree becomes the spice sold as whole cloves?",
+    "options": [
+      "Unopened flower buds",
+      "Ripe seed capsules",
+      "Dried leaf tips",
+      "Young root shoots"
+    ],
+    "explanation": "Pickers harvest the buds while four overlapping petals still form a tiny ball.",
+    "source": "Royal Botanic Gardens, Kew",
+    "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:601421-1/general-information"
+  },
+  {
+    "id": "v2-food-hard-8",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "Which grain forms the base of nsima, the thick porridge central to Malawian cuisine?",
+    "options": ["Maize", "Millet", "Sorghum", "Teff"],
+    "explanation": "In Malawi, the word nsima also describes a wider tradition of preparing and sharing food.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/nsima-culinary-tradition-of-malawi-01292"
+  },
+  {
+    "id": "v2-food-hard-9",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "What do Armenian bakers traditionally use to press lavash dough onto a hot clay oven wall?",
+    "options": [
+      "An oval cushion",
+      "A wooden paddle",
+      "A copper plate",
+      "A woven reed mat"
+    ],
+    "explanation": "The thin flatbread bakes on the wall in as little as 30 seconds.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985"
+  },
+  {
+    "id": "v2-food-hard-10",
+    "topic": "Food",
+    "difficulty": "Hard",
+    "prompt": "Which vegetable is traditionally pickled to make Japanese takuan?",
+    "options": ["Daikon radish", "Napa cabbage", "Lotus root", "Cucumber"],
+    "explanation": "Traditional takuan gets its distinctive flavor from fermentation in rice bran paste.",
+    "source": "Japan’s Ministry of Agriculture, Forestry and Fisheries",
+    "url": "https://www.maff.go.jp/e/policies/market/dento_syoku/bunrui/tukemono.html"
+  },
+  {
+    "id": "v2-history-easy-7",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "Which volcano buried the Roman town of Pompeii in 79 CE?",
+    "options": ["Vesuvius", "Etna", "Stromboli", "Krakatoa"],
+    "explanation": "The same eruption also buried nearby Herculaneum.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/829"
+  },
+  {
+    "id": "v2-history-easy-8",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "In which year did the United States adopt the Declaration of Independence?",
+    "options": ["1776", "1492", "1812", "1865"],
+    "explanation": "Thomas Jefferson drafted the text that June, with edits from John Adams and Benjamin Franklin.",
+    "source": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/declaration-of-independence"
+  },
+  {
+    "id": "v2-history-easy-9",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "What is the city once called Constantinople known as today?",
+    "options": ["Istanbul", "Athens", "Ankara", "Alexandria"],
+    "explanation": "The Ottomans took control of Constantinople in 1453.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/documents/9454"
+  },
+  {
+    "id": "v2-history-easy-10",
+    "topic": "History",
+    "difficulty": "Easy",
+    "prompt": "Who became the first person to orbit Earth in 1961?",
+    "options": [
+      "Yuri Gagarin",
+      "Alan Shepard",
+      "John Glenn",
+      "Valentina Tereshkova"
+    ],
+    "explanation": "Gagarin’s historic flight lasted 108 minutes.",
+    "source": "NASA",
+    "url": "https://science.nasa.gov/resource/yuri-gagarin-first-human-in-space/"
+  },
+  {
+    "id": "v2-history-medium-7",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "How much did the United States pay France for the Louisiana Purchase in 1803?",
+    "options": ["$15 million", "$5 million", "$50 million", "$100 million"],
+    "explanation": "The deal covered about 530 million acres.",
+    "source": "Office of the Historian",
+    "url": "https://history.state.gov/milestones/1801-1829/louisiana-purchase"
+  },
+  {
+    "id": "v2-history-medium-8",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "Which empire built a succession of capitals at Angkor in Cambodia?",
+    "options": ["Khmer", "Mongol", "Maurya", "Srivijaya"],
+    "explanation": "The remains span the ninth to the fifteenth centuries.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/668"
+  },
+  {
+    "id": "v2-history-medium-9",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "Which country formed a Commonwealth on January 1, 1901, when six colonies united?",
+    "options": ["Australia", "Canada", "South Africa", "New Zealand"],
+    "explanation": "An act of the British Parliament allowed the six Australian colonies to govern together.",
+    "source": "National Museum of Australia",
+    "url": "https://www.nma.gov.au/defining-moments/resources/federation"
+  },
+  {
+    "id": "v2-history-medium-10",
+    "topic": "History",
+    "difficulty": "Medium",
+    "prompt": "The Terracotta Army was made for the tomb complex of which Chinese ruler?",
+    "options": ["Qin Shi Huang", "Han Wudi", "Kublai Khan", "Yongle"],
+    "explanation": "The figures came to light in 1974 near the mausoleum of China’s first emperor.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/documents/6448"
+  },
+  {
+    "id": "v2-history-hard-7",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "Which Persian ruler founded Persepolis in 518 BCE?",
+    "options": ["Darius I", "Cyrus II", "Xerxes I", "Artaxerxes I"],
+    "explanation": "Darius built his palace complex on a vast terrace at the foot of a mountain.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/114"
+  },
+  {
+    "id": "v2-history-hard-8",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "In 1921, who became the first woman elected to Canada’s House of Commons?",
+    "options": [
+      "Agnes Macphail",
+      "Nellie McClung",
+      "Emily Murphy",
+      "Cairine Wilson"
+    ],
+    "explanation": "Macphail organized for the United Farmers of Ontario before her election.",
+    "source": "Government of Canada",
+    "url": "https://www.canada.ca/en/women-gender-equality/commemorations-celebrations/women-impact/politics/agnes-macphail.html"
+  },
+  {
+    "id": "v2-history-hard-9",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "Which city was home to Sankore University, a major centre of Islamic scholarship in West Africa?",
+    "options": ["Timbuktu", "Gao", "Djenné", "Kano"],
+    "explanation": "Timbuktu flourished as a centre of learning in the 1400s and 1500s.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/119"
+  },
+  {
+    "id": "v2-history-hard-10",
+    "topic": "History",
+    "difficulty": "Hard",
+    "prompt": "Which caliph founded Baghdad in 762 as the new Abbasid capital?",
+    "options": ["Al-Mansur", "Harun al-Rashid", "Al-Ma’mun", "Al-Mutawakkil"],
+    "explanation": "Al-Mansur established Baghdad as the political centre of the Abbasid Caliphate.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/archive/2007/whc07-31com-inf8b1e.pdf#page=49"
+  },
+  {
+    "id": "v2-culture-easy-7",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "Freddie Mercury sang Bohemian Rhapsody with which band?",
+    "options": ["Queen", "Pink Floyd", "The Rolling Stones", "Led Zeppelin"],
+    "explanation": "The Rock & Roll Hall of Fame inducted Queen in 2001.",
+    "source": "Rock & Roll Hall of Fame",
+    "url": "https://rockhall.com/inductees/queen/"
+  },
+  {
+    "id": "v2-culture-easy-8",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "What flowers did Claude Monet paint over and over in his pond at Giverny?",
+    "options": ["Water lilies", "Sunflowers", "Poppies", "Tulips"],
+    "explanation": "Monet had the pond dug and planted in 1893.",
+    "source": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/437137"
+  },
+  {
+    "id": "v2-culture-easy-9",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "Mariachi music, with its violins and trumpets, comes from which country?",
+    "options": ["Mexico", "Argentina", "Brazil", "Colombia"],
+    "explanation": "Modern mariachi groups also play a large bass guitar called the guitarrón.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/mariachi-string-music-song-and-trumpet-00575?RL=00575"
+  },
+  {
+    "id": "v2-culture-easy-10",
+    "topic": "Culture",
+    "difficulty": "Easy",
+    "prompt": "What grocery item did Andy Warhol paint on 32 canvases in 1962?",
+    "options": [
+      "Campbell’s soup cans",
+      "Heinz ketchup bottles",
+      "Kellogg’s cereal boxes",
+      "Coca-Cola bottles"
+    ],
+    "explanation": "Each canvas represents a different soup flavour available at the time.",
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/andy-warhol-campbells-soup-cans-1962/"
+  },
+  {
+    "id": "v2-culture-medium-7",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "Which film earned Bong Joon Ho the Oscar for Best Director in 2020?",
+    "options": ["Parasite", "Snowpiercer", "Okja", "The Host"],
+    "explanation": "Parasite also took home Best Picture that night.",
+    "source": "Academy Awards",
+    "url": "https://www.oscars.org/oscars/ceremonies/2020"
+  },
+  {
+    "id": "v2-culture-medium-8",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "Which architect designed both Park Güell and the Nativity façade of Barcelona’s Sagrada Família?",
+    "options": [
+      "Antoni Gaudí",
+      "Santiago Calatrava",
+      "Frank Gehry",
+      "Renzo Piano"
+    ],
+    "explanation": "UNESCO groups seven of Gaudí’s works in and around Barcelona into one World Heritage site.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/320"
+  },
+  {
+    "id": "v2-culture-medium-9",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "What food do Korean communities prepare and share during the autumn tradition of kimjang?",
+    "options": ["Kimchi", "Tteokbokki", "Bibimbap", "Japchae"],
+    "explanation": "Families make large batches together to last through winter.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/kimjang-00881"
+  },
+  {
+    "id": "v2-culture-medium-10",
+    "topic": "Culture",
+    "difficulty": "Medium",
+    "prompt": "In René Magritte’s The Lovers, what covers the heads of the kissing couple?",
+    "options": ["Cloth", "Flowers", "Clouds", "Paper masks"],
+    "explanation": "The Belgian artist wraps the couple’s faces in cloth, hiding both expressions.",
+    "source": "Museum of Modern Art",
+    "url": "https://www.moma.org/magazine/articles/1018"
+  },
+  {
+    "id": "v2-culture-hard-7",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "Who drew up the Plano Piloto for Brasília, the city known for Oscar Niemeyer’s architecture?",
+    "options": [
+      "Lúcio Costa",
+      "Roberto Burle Marx",
+      "Lina Bo Bardi",
+      "Paulo Mendes da Rocha"
+    ],
+    "explanation": "Costa’s plan organizes the city around two intersecting axes.",
+    "source": "UNESCO",
+    "url": "https://whc.unesco.org/en/list/445"
+  },
+  {
+    "id": "v2-culture-hard-8",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "In Indonesian wayang theatre, what is the role of the dalang?",
+    "options": [
+      "Master puppeteer",
+      "Gong player",
+      "Costume maker",
+      "Lead dancer"
+    ],
+    "explanation": "The dalang controls the puppets’ moving arms with slender sticks.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/wayang-kulit-puppet-theatre-00063"
+  },
+  {
+    "id": "v2-culture-hard-9",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "Which Roman emperor appears as a pharaoh in the carvings on the Temple of Dendur?",
+    "options": ["Augustus", "Nero", "Trajan", "Hadrian"],
+    "explanation": "The temple honoured the goddess Isis and two sons of a local Nubian ruler.",
+    "source": "The Metropolitan Museum of Art",
+    "url": "https://www.metmuseum.org/art/collection/search/547802"
+  },
+  {
+    "id": "v2-culture-hard-10",
+    "topic": "Culture",
+    "difficulty": "Hard",
+    "prompt": "What does a musician pluck on a traditional mbira from Zimbabwe?",
+    "options": ["Metal keys", "Silk strings", "Bamboo reeds", "Animal hide"],
+    "explanation": "The keys sit on a wooden board, sometimes fitted to a hollow gourd for resonance.",
+    "source": "UNESCO",
+    "url": "https://ich.unesco.org/en/Decisions/15.COM/8.b.38"
+  },
+  {
+    "id": "v2-books-easy-7",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "What is Scrooge’s first name in A Christmas Carol?",
+    "options": ["Ebenezer", "Jacob", "Oliver", "Edwin"],
+    "explanation": "The ghost of Jacob Marley, his former business partner, calls him Ebenezer.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/46/pg46-images.html"
+  },
+  {
+    "id": "v2-books-easy-8",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "Which magical island does Wendy travel to with Peter Pan?",
+    "options": ["Neverland", "Wonderland", "Narnia", "Oz"],
+    "explanation": "Peter makes up his directions, but the island itself is looking for them.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/16/pg16-images.html"
+  },
+  {
+    "id": "v2-books-easy-9",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "What does Geppetto carve Pinocchio from in Carlo Collodi’s story?",
+    "options": ["Wood", "Ivory", "Marble", "Soap"],
+    "explanation": "The block of firewood can already laugh and cry before Geppetto starts carving.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/500/pg500-images.html"
+  },
+  {
+    "id": "v2-books-easy-10",
+    "topic": "Books",
+    "difficulty": "Easy",
+    "prompt": "What kind of animal narrates Anna Sewell’s Black Beauty?",
+    "options": ["A horse", "A dog", "A bear", "A cat"],
+    "explanation": "The horse’s earliest memory is a meadow with a clear pond.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/271/pg271-images.html"
+  },
+  {
+    "id": "v2-books-medium-7",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "In Homer’s Odyssey, which island is Odysseus trying to get home to?",
+    "options": ["Ithaca", "Crete", "Rhodes", "Corfu"],
+    "explanation": "Poseidon keeps up his grudge against Odysseus until the hero reaches home.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/1727/pg1727-images.html"
+  },
+  {
+    "id": "v2-books-medium-8",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "What is Captain Nemo’s submarine called in Twenty Thousand Leagues Under the Sea?",
+    "options": ["Nautilus", "Argonaut", "Endeavour", "Calypso"],
+    "explanation": "Nemo calls the newcomers his passengers and shows them an electrically lit passage.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/164/pg164-images.html"
+  },
+  {
+    "id": "v2-books-medium-9",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "What is Ichabod Crane’s occupation in The Legend of Sleepy Hollow?",
+    "options": ["Schoolteacher", "Blacksmith", "Surveyor", "Mill owner"],
+    "explanation": "Crane comes from Connecticut to teach the local children.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/41/pg41-images.html"
+  },
+  {
+    "id": "v2-books-medium-10",
+    "topic": "Books",
+    "difficulty": "Medium",
+    "prompt": "Where does Gulliver wash ashore and encounter people less than six inches tall?",
+    "options": ["Lilliput", "Brobdingnag", "Laputa", "Glubbdubdrib"],
+    "explanation": "The first tiny person Gulliver spots climbs up his leg and almost reaches his chin.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/829/pg829-images.html"
+  },
+  {
+    "id": "v2-books-hard-7",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "Which bank employs Jarvis Lorry in A Tale of Two Cities?",
+    "options": [
+      "Tellson’s Bank",
+      "Dombey’s Bank",
+      "Murdstone’s Bank",
+      "Gradgrind’s Bank"
+    ],
+    "explanation": "At the Royal George Hotel, Lorry says a visitor may ask for him by his bank’s name.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/98/pg98-images.html"
+  },
+  {
+    "id": "v2-books-hard-8",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "In The Time Machine, which group has lived underground for so long that daylight is unbearable?",
+    "options": ["The Morlocks", "The Eloi", "The Selenites", "The Martians"],
+    "explanation": "The Time Traveller suspects the Morlocks make clothes for the surface dwellers.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/35/pg35-images.html"
+  },
+  {
+    "id": "v2-books-hard-9",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "In The Secret Garden, where does Mary Lennox go to live with her uncle?",
+    "options": [
+      "Misselthwaite Manor",
+      "Manderley",
+      "Mansfield Park",
+      "Pemberley"
+    ],
+    "explanation": "Mary leaves India for the English home of her uncle Archibald Craven.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/113/pg113-images.html"
+  },
+  {
+    "id": "v2-books-hard-10",
+    "topic": "Books",
+    "difficulty": "Hard",
+    "prompt": "In The War of the Worlds, where does the astronomer Ogilvy find the first cylinder?",
+    "options": [
+      "Horsell Common",
+      "Wimbledon Common",
+      "Hampstead Heath",
+      "Richmond Park"
+    ],
+    "explanation": "Ogilvy goes looking for a meteorite near the sand pits just after dawn.",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/cache/epub/36/pg36-images.html"
+  }
+]

@@ -16,6 +16,7 @@ import {
   Repeat2,
   Bookmark,
   PenLine,
+  Trophy,
   UserPlus,
 } from "lucide-react";
 import { channels } from "../model";
@@ -36,6 +37,7 @@ const metrics = [
   ["shares", "Reposts", Repeat2],
   ["follows", "Follows", UserPlus],
   ["submissions", "Submissions", PenLine],
+  ["trivia", "Trivia answers", Trophy],
 ] as const;
 function date(time: number | null, long = false) {
   return time

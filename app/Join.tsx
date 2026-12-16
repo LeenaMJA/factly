@@ -57,7 +57,10 @@ export default function Join({ authenticated, previous }: Props) {
       const path =
         "/" +
         (via === "direct" ? "" : "?via=" + via) +
-        (/^#(?:fact|topic|profile)\/[a-zA-Z0-9-]+$/.test(hash) ? hash : "");
+        (hash === "#trivia" ||
+        /^#(?:fact|topic|profile|trivia|invite)\/[a-zA-Z0-9-]+$/.test(hash)
+          ? hash
+          : "");
       setLogin("/signin-with-chatgpt?return_to=" + encodeURIComponent(path));
     }
     update();

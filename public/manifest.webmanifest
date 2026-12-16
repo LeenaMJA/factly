@@ -18,6 +18,7 @@
     }
   ],
   "shortcuts": [
+    { "name": "Trivia", "url": "/#trivia" },
     { "name": "Explore", "url": "/#explore" },
     { "name": "Bookmarks", "url": "/#bookmarks" }
   ]

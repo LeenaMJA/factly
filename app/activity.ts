@@ -9,6 +9,7 @@ type Metric =
   | "replies"
   | "shares"
   | "follows"
+  | "trivia"
   | "submissions"
   | "visit";
 
@@ -38,17 +39,21 @@ export function activity(user: string, metric: Metric, time: number) {
 // Upsert and check the counter in the same D1 statement. One row per account and class.
 export async function limitWrites(id: string, kind: unknown) {
   const [category, cap] =
-    kind === "register"
-      ? (["join", 8] as const)
-      : kind === "comment" || kind === "challenge"
-        ? (["discussion", 8] as const)
-        : kind === "submit"
-          ? (["publish", 3] as const)
-          : kind === "profile" || kind === "interests"
-            ? (["settings", 10] as const)
-            : kind === "visit"
-              ? (["visit", 20] as const)
-              : (["social", 60] as const);
+    kind === "createGroup"
+      ? (["createGroup", 4] as const)
+      : kind === "joinGroup"
+        ? (["joinGroup", 10] as const)
+        : kind === "register"
+          ? (["join", 8] as const)
+          : kind === "comment" || kind === "challenge"
+            ? (["discussion", 8] as const)
+            : kind === "submit"
+              ? (["publish", 3] as const)
+              : kind === "profile" || kind === "interests"
+                ? (["settings", 10] as const)
+                : kind === "visit"
+                  ? (["visit", 20] as const)
+                  : (["social", 60] as const);
   const key = category + ":" + id,
     window = Math.floor(Date.now() / 60000);
   const db = getDb();

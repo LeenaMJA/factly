@@ -78,6 +78,7 @@ export const daily = sqliteTable(
     replies: integer().notNull().default(0),
     shares: integer().notNull().default(0),
     follows: integer().notNull().default(0),
+    trivia: integer().notNull().default(0),
     submissions: integer().notNull().default(0),
     firstSaveOrComment: integer(),
   },
@@ -94,4 +95,21 @@ export const limits = sqliteTable(
     count: integer().notNull(),
   },
   (t) => [index("rate_window").on(t.window)],
+);
+
+// The server replaces a small, bounded group snapshot using a version check.
+// Only the current game is retained. Never return raw state or the deck to clients.
+export const games = sqliteTable(
+  "trivia_groups",
+  {
+    id: text().primaryKey(),
+    code: text().unique().notNull(),
+    name: text().notNull(),
+    listed: integer({ mode: "boolean" }).notNull().default(false),
+    players: text().notNull(),
+    state: text().notNull(),
+    version: integer().notNull().default(1),
+    updated: integer().notNull(),
+  },
+  (t) => [index("trivia_public").on(t.listed, t.updated)],
 );

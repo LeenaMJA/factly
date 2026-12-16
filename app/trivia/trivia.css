@@ -1,0 +1,499 @@
+.tr-space {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.tr-top h1,
+.tr-space h2,
+.tr-space b,
+.tr-space code {
+  overflow-wrap: anywhere;
+}
+.tr-top > .icon:last-child {
+  margin-left: auto;
+}
+.tr-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #efeaff, #e8e0ff 68%, #e0d7ff);
+  border: 1px solid #e0d8f9;
+}
+.tr-hero:after {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  width: 51%;
+  aspect-ratio: 1;
+  right: -13%;
+  top: -34%;
+  border: 2px dashed #cdbcf9;
+  border-radius: 50%;
+  transform: rotate(25deg);
+}
+.tr-hero img {
+  position: absolute;
+  width: 26%;
+  max-width: 136px;
+  right: 4%;
+  top: 22px;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 8px 1px #cbbaf078);
+  z-index: -1;
+}
+.tr-kicker,
+.tr-info,
+.tr-info span,
+.tr-player,
+.tr-card,
+.tr-empty,
+.tr-form > div,
+.tr-buttons,
+.tr-share,
+.tr-share > div button,
+.tr-exit,
+.tr-switch,
+.tr-reveal a,
+.tr-panel h2 span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tr-kicker {
+  color: #5f37c7;
+  font-size: 0.94rem;
+  font-weight: 760;
+  gap: 7px;
+}
+.tr-kicker svg {
+  width: 19px;
+  height: 19px;
+}
+.tr-hero h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 850;
+  letter-spacing: -0.052em;
+  line-height: 1.1;
+  margin: 13px 0 9px;
+  max-width: 74%;
+}
+.tr-hero p {
+  max-width: 66%;
+  color: #4e4366;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.tr-buttons {
+  gap: 11px;
+  margin-top: 22px;
+}
+.tr-buttons button {
+  padding: 0 19px;
+  min-height: 46px;
+}
+.tr-buttons .outline,
+.tr-share .outline {
+  background: white;
+  border: 1px solid #ddd5f7;
+  color: #5026c5;
+}
+.tr-panel {
+  padding: 22px 24px;
+}
+.tr-panel h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tr-panel h2 span {
+  font-size: 0.91rem;
+  color: #736d81;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+.tr-empty,
+.tr-player,
+.tr-card {
+  gap: 13px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.tr-player:nth-child(2),
+.tr-card:nth-child(2),
+.tr-empty {
+  margin-top: 15px;
+}
+.tr-empty,
+.tr-player:last-child,
+.tr-card:last-child {
+  padding-bottom: 0;
+}
+.tr-empty {
+  align-items: flex-start;
+}
+.tr-empty svg {
+  color: var(--purple);
+  margin-top: 3px;
+}
+.tr-empty p {
+  margin-top: 3px;
+  color: var(--grey);
+  font-size: 0.95rem;
+}
+.tr-player small,
+.tr-card small,
+.tr-ready small,
+.tr-reveal small {
+  display: block;
+  margin-top: 2px;
+}
+.tr-card {
+  width: 100%;
+}
+.tr-card strong,
+.tr-player strong,
+.tr-player > svg:last-child {
+  margin-left: auto;
+}
+.tr-card strong {
+  color: var(--accent);
+  background: #f2efff;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.92rem;
+}
+.tr-card:hover strong {
+  background: var(--purple);
+  color: white;
+}
+.tr-card > span:nth-child(2),
+.tr-player > div {
+  min-width: 0;
+  flex: 1;
+}
+.tr-card small,
+.tr-player b,
+.tr-player small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.tr-avatar {
+  width: 42px;
+  height: 42px;
+  font-size: 1.4rem;
+  background: #f0edff;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #6437ce;
+  border-radius: 50%;
+}
+.tr-player svg {
+  color: #078660;
+}
+.tr-player:first-of-type svg:last-child {
+  color: #bb7906;
+}
+.tr-player strong {
+  font-size: 1.16rem;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+.tr-place {
+  width: 18px;
+  font-size: 0.95rem;
+  color: var(--grey);
+  text-align: center;
+  font-weight: 690;
+}
+.tr-form,
+.tr-ready {
+  display: grid;
+  gap: 15px;
+}
+.tr-form > div,
+.tr-info,
+.tr-share {
+  justify-content: space-between;
+}
+.tr-form label {
+  font-weight: 670;
+}
+.tr-form .tr-switch {
+  gap: 10px;
+  font-size: 0.97rem;
+}
+.tr-form .tr-switch input {
+  margin: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--purple);
+}
+.tr-form small {
+  margin-top: -9px;
+}
+.tr-form .primary,
+.tr-ready .primary,
+.tr-reveal .primary {
+  width: 100%;
+}
+.tr-ready small {
+  text-align: center;
+  margin-top: -6px;
+}
+.tr-share {
+  flex-wrap: wrap;
+}
+.tr-share > div span {
+  font-size: 0.875rem;
+  color: var(--grey);
+}
+.tr-share > div button {
+  color: var(--accent);
+}
+.tr-share code {
+  font:
+    800 1.35rem/1.4 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.08em;
+}
+.tr-share .outline {
+  padding: 0 15px;
+  font-size: 0.93rem;
+}
+.tr-share p {
+  font-size: 0.88rem;
+  color: #067856;
+  flex-basis: 100%;
+}
+.tr-exit {
+  margin: 0 auto;
+  padding: 10px;
+  font-size: 0.94rem;
+  color: #706d7c;
+  justify-content: center;
+  font-weight: 620;
+}
+.tr-exit:hover {
+  color: #a72646;
+}
+.tr-confirm .tr-buttons {
+  margin-top: 14px;
+}
+.tr-info {
+  font-weight: 720;
+  color: var(--accent);
+  font-size: 0.93rem;
+}
+.tr-info span:nth-child(2) {
+  color: var(--grey);
+  font-weight: 540;
+}
+.tr-danger {
+  color: #be3049;
+}
+.tr-progress {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0 21px;
+}
+.tr-progress i {
+  flex: 1;
+  background: #eeebf7;
+  height: 6px;
+  border-radius: 6px;
+}
+.tr-progress i.filled {
+  background: var(--purple);
+}
+.tr-match h2 {
+  font-size: clamp(1.24rem, 2.1vw, 1.54rem);
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+}
+.trivia-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin: 21px 0 16px;
+}
+.trivia-options button {
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fcfbff;
+  padding: 14px 12px;
+  border: 1.5px solid #e2deef;
+  min-height: 64px;
+  font-weight: 660;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+.trivia-options button > span {
+  display: grid;
+  place-items: center;
+  font-size: 0.84rem;
+  background: #eee9ff;
+  border-radius: 9px;
+  color: var(--accent);
+  font-weight: 780;
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.trivia-options button svg {
+  margin-left: auto;
+}
+.trivia-options button:disabled {
+  opacity: 1;
+}
+.trivia-options button.picked,
+.trivia-options button:not(:disabled):hover {
+  color: #5123bc;
+  background: #f0ebff;
+  border-color: #8759fa;
+}
+.trivia-options button.picked span {
+  background: var(--purple);
+  color: white;
+}
+.trivia-options button.correct {
+  background: #e5faf1;
+  color: #056b4d;
+  border-color: #6ac3a6;
+}
+.trivia-options button.correct span {
+  background: #078660;
+  color: white;
+}
+.trivia-options button.wrong {
+  background: #fff1ef;
+  color: #9f3442;
+  border-color: #f2aca3;
+}
+.trivia-options button.wrong span {
+  background: #ffdfdc;
+  color: #ab3142;
+}
+.tr-status,
+.tr-reveal small {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.94rem;
+}
+.tr-reveal {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.tr-reveal p {
+  margin: 6px 0;
+  color: #413c50;
+}
+.tr-reveal a {
+  display: inline-flex;
+  font-weight: 690;
+  color: var(--accent);
+  font-size: 0.91rem;
+  margin: 4px 0 16px;
+}
+.tr-reveal a:hover {
+  text-decoration: underline;
+}
+.tr-error {
+  background: #fff0eb;
+  border-radius: 13px;
+  color: #9e2d3d;
+  padding: 12px 16px;
+}
+@media (max-width: 640px) {
+  .tr-space {
+    gap: 12px;
+  }
+  .tr-panel {
+    padding: 17px;
+  }
+  .tr-hero {
+    padding: 20px 17px;
+    border-radius: 19px;
+  }
+  .tr-hero h2 {
+    max-width: 74%;
+    font-size: 1.55rem;
+  }
+  .tr-hero img {
+    width: 24%;
+    right: 3.7%;
+    top: 35px;
+  }
+  .tr-hero p {
+    font-size: 0.96rem;
+    max-width: 70%;
+  }
+  .tr-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 19px;
+  }
+  .tr-buttons button {
+    font-size: 0.92rem;
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .trivia-options {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 15px 0 13px;
+  }
+  .trivia-options button {
+    font-size: 1rem;
+    min-height: 51px;
+    padding: 9px 12px;
+  }
+  .tr-info span {
+    gap: 5px;
+  }
+  .tr-info {
+    font-size: 0.89rem;
+  }
+  .tr-progress {
+    margin: 13px 0 16px;
+  }
+  .tr-player,
+  .tr-card {
+    gap: 10px;
+  }
+  .tr-share .outline {
+    padding: 0 12px;
+    font-size: 0.895rem;
+    min-height: 41px;
+  }
+  .tr-share code {
+    font-size: 1.16rem;
+  }
+}
+@media (max-width: 370px) {
+  .tr-buttons button svg {
+    display: none;
+  }
+  .tr-info span:first-child {
+    max-width: 49%;
+  }
+  .tr-share .outline {
+    width: 100%;
+  }
+  .dock {
+    padding-inline: 8px;
+  }
+  .tr-hero h2 {
+    font-size: 1.45rem;
+  }
+}

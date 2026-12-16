@@ -1,0 +1,132 @@
+[
+  {
+    "id": "fact1",
+    "prompt": "How many hearts pump an octopus’s blue blood?",
+    "options": ["Three", "One", "Two", "Eight"]
+  },
+  {
+    "id": "fact2",
+    "prompt": "Venus orbits the Sun in 225 Earth days. How long does one full spin take?",
+    "options": [
+      "243 Earth days",
+      "24 Earth days",
+      "150 Earth days",
+      "225 Earth days"
+    ]
+  },
+  {
+    "id": "fact3",
+    "prompt": "In a clay tablet complaint from around 1750 BCE, what did Nanni say was poor quality?",
+    "options": ["Copper", "Grain", "Silver", "Wool"]
+  },
+  {
+    "id": "fact4",
+    "prompt": "About how much water is in one cubic kilometer of a typical cumulus cloud?",
+    "options": ["500,000 kg", "500 kg", "5,000 kg", "50,000 kg"]
+  },
+  {
+    "id": "fact5",
+    "prompt": "A vanilla bean is actually the fruit of which flower?",
+    "options": ["Orchid", "Lily", "Jasmine", "Hibiscus"]
+  },
+  {
+    "id": "fact6",
+    "prompt": "Where are a sea otter’s built-in snack pockets?",
+    "options": [
+      "Under its forearms",
+      "Inside its cheeks",
+      "Behind its ears",
+      "Under its tail"
+    ]
+  },
+  {
+    "id": "fact7",
+    "prompt": "Which mountain peeks out from the curl of Hokusai’s Great Wave?",
+    "options": [
+      "Mount Fuji",
+      "Mount Everest",
+      "Mount Kilimanjaro",
+      "Mount Chimborazo"
+    ]
+  },
+  {
+    "id": "fact8",
+    "prompt": "Three identical clocks sit at different heights on a staircase. Which ticks fastest?",
+    "options": [
+      "The top one",
+      "The bottom one",
+      "The middle one",
+      "They’re all tied"
+    ]
+  },
+  {
+    "id": "fact9",
+    "prompt": "Where would you find the world’s largest waterfall?",
+    "options": [
+      "Under the ocean",
+      "Inside a cave",
+      "In a rainforest",
+      "On a glacier"
+    ]
+  },
+  {
+    "id": "fact10",
+    "prompt": "About how much farther from Earth does the Moon drift each year?",
+    "options": [
+      "3.8 centimeters",
+      "3.8 millimeters",
+      "3.8 meters",
+      "3.8 kilometers"
+    ]
+  },
+  {
+    "id": "fact11",
+    "prompt": "In 1913, an Ohio couple mailed their baby to Grandma. What did postage cost?",
+    "options": ["15 cents", "50 cents", "$1", "$5"]
+  },
+  {
+    "id": "fact12",
+    "prompt": "Which of these fruits fails the botanical berry test?",
+    "options": ["Strawberry", "Banana", "Grape", "Tomato"]
+  },
+  {
+    "id": "fact13",
+    "prompt": "How many piano notes did David Tudor play at the premiere of John Cage’s 4′33″?",
+    "options": ["Zero", "Three", "Four", "Thirty-three"]
+  },
+  {
+    "id": "fact14",
+    "prompt": "Which summit beats Everest when you measure from Earth’s center?",
+    "options": ["Mount Chimborazo", "Mount Fuji", "K2", "Mont Blanc"]
+  },
+  {
+    "id": "fact15",
+    "prompt": "What happens to water molecules as they freeze into a floating ice cube?",
+    "options": [
+      "They spread out",
+      "They pack tighter",
+      "They stop moving",
+      "They lose mass"
+    ]
+  },
+  {
+    "id": "fact16",
+    "prompt": "Which bird can hover by a flower and then fly backward?",
+    "options": ["Hummingbird", "Sparrow", "Robin", "Goldfinch"]
+  },
+  {
+    "id": "fact17",
+    "prompt": "What builds up inside a popcorn kernel until the shell bursts?",
+    "options": [
+      "Steam pressure",
+      "Melted sugar",
+      "Trapped oxygen",
+      "Liquid oil"
+    ]
+  },
+  {
+    "id": "fact18",
+    "prompt": "What color glow can fine dust create around the setting Sun on Mars?",
+    "options": ["Blue", "Green", "Purple", "Yellow"]
+  }
+]

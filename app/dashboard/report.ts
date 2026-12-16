@@ -4,6 +4,7 @@ export type Counts = {
   replies: number;
   shares: number;
   follows: number;
+  trivia: number;
   submissions: number;
 };
 export type Account = Counts & {

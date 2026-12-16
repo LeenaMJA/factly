@@ -53,3 +53,16 @@ Apply the next pending local migration once after building.
 ```sh
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0003_sudden_james_howlett.sql
 ```
+
+## Group trivia
+
+Open /#trivia or use the trophy tab. Create an invite-only group, list a group for other registered players, or use a code or /#invite/CODE link. Players can re-open groups from My groups, including a match in progress. Each group supports 12 members. New players can join between games. Groups marked open appear in the directory for a day after their latest update. Leaving transfers hosting to the next member and removes the departing player’s score. The last departure closes the group.
+
+Five questions are drawn from the reviewed starter collection, skipping withdrawn facts at the start. Rematches use fresh questions where possible. The Worker shuffles options and scores one point per correct answer. No answer key goes to the client before all players have answered or the 30-second deadline passes. A versioned conditional update protects concurrent answers. The host advances after the reveal. Another member can advance five seconds after the deadline if necessary. If a lobby is inactive for a minute, a member can start. The latest game replaces the previous one. Owner analytics count submitted answers without copying the choices.
+
+Apply the next local migration once on a database already at 0003.
+```sh
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0004_clever_deathstrike.sql
+```
+
+`node tests/trivia.local.cjs` runs a synthetic multiplayer integration test against a local Worker on port 8795. Only use an isolated, migrated local test database. The script creates local fixture records, plays a round and checks a real 30-second timeout.

@@ -41,6 +41,7 @@ export async function GET(req: Request) {
     "shares",
     "follows",
     "submissions",
+    "trivia",
   ]
     .map((c) => "coalesce(sum(d." + c + "),0) AS " + c)
     .join(", ");

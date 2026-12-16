@@ -1,9 +1,11 @@
 "use client";
+import Trivia from "./trivia/Trivia";
 import Interests, { personalize } from "./Interests";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ChartNoAxesCombined,
   House,
+  Trophy,
   Compass,
   Bell,
   Bookmark,
@@ -66,6 +68,7 @@ type AppInstallEvent = Event & { prompt: () => Promise<void> };
 const nav = [
   ["home", "Home", House],
   ["explore", "Explore", Compass],
+  ["trivia", "Trivia", Trophy],
   ["notifications", "Notifications", Bell],
   ["bookmarks", "Bookmarks", Bookmark],
   ["profile", "Profile", CircleUserRound],
@@ -134,7 +137,12 @@ export default function Factly({
     setFilter("");
     setPhotos(false);
     setError("");
-    if (route !== "home") go("home");
+    if (
+      route !== "home" &&
+      !route.startsWith("invite/") &&
+      !route.startsWith("trivia")
+    )
+      go("home");
     window.scrollTo(0, 0);
   }
 
@@ -901,6 +909,16 @@ export default function Factly({
     );
   }
   function content() {
+    if (view === "trivia" || view === "invite")
+      return (
+        <Trivia
+          key={route}
+          me={data.me}
+          roomId={view === "trivia" ? id : undefined}
+          invite={view === "invite" ? id : undefined}
+          go={go}
+        />
+      );
     if (!me && ["profile", "bookmarks", "notifications"].includes(view) && !id)
       return (
         <>
@@ -1222,9 +1240,10 @@ export default function Factly({
               and aren’t checked.
             </p>
             <p className="muted">
-              The owner sees your profile, signup source, days active and daily
-              counts of actions. Interests and the facts you bookmark stay
-              private.
+              Trivia group members see each other’s names and scores.
+              Invite-only groups require a code. The owner sees your profile,
+              signup source, days active and daily counts of actions. Interests
+              and the facts you bookmark stay private.
             </p>
             <p className="muted">
               The starter collection uses fictional profiles, example reactions
@@ -1429,7 +1448,11 @@ export default function Factly({
     <a
       href={"#" + path}
       key={path}
-      aria-current={view === path ? "page" : undefined}
+      aria-current={
+        view === path || (view === "invite" && path === "trivia")
+          ? "page"
+          : undefined
+      }
       aria-label={title}
       title={title}
       className={"navItem " + path}
@@ -1607,7 +1630,7 @@ export default function Factly({
         >
           <Plus size={26} />
         </button>
-        {navigation.slice(2, 4)}
+        {navigation.slice(2, 5)}
       </nav>
       {popup && (
         <Modal
